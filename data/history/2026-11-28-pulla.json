@@ -1,0 +1,170 @@
+{
+  "date": "2026-11-28",
+  "session_type": "PullA",
+  "phase": "meso3",
+  "week": 9,
+  "exercises": [
+    {
+      "id": "deadlift",
+      "name": "Deadlift",
+      "sets": [
+        {
+          "weight": 205,
+          "reps": 6,
+          "at": 1795911660357
+        },
+        {
+          "weight": 235,
+          "reps": 6,
+          "at": 1795911953109,
+          "restEndedAt": 1795911928765
+        },
+        {
+          "weight": 245,
+          "reps": 6,
+          "at": 1795912131224
+        },
+        {
+          "weight": 250,
+          "reps": 6,
+          "at": 1795912420076,
+          "restEndedAt": 1795912371247
+        }
+      ]
+    },
+    {
+      "id": "lat-pulldown-wide",
+      "name": "Lat Pulldown (wide)",
+      "sets": [
+        {
+          "weight": 112.5,
+          "reps": 10,
+          "at": 1795913516237,
+          "restEndedAt": 1795913469098
+        },
+        {
+          "weight": 127.5,
+          "reps": 10,
+          "at": 1795913683229,
+          "restEndedAt": 1795913636297
+        },
+        {
+          "weight": 135,
+          "reps": 10,
+          "at": 1795913891044,
+          "restEndedAt": 1795913803336
+        }
+      ]
+    },
+    {
+      "id": "seated-cable-row-wide",
+      "name": "Seated Cable Row (wide)",
+      "as": "Smith bent over row",
+      "sets": [
+        {
+          "weight": 135,
+          "reps": 10,
+          "at": 1795912724096,
+          "restEndedAt": 1795912660096
+        },
+        {
+          "weight": 135,
+          "reps": 10,
+          "at": 1795912898575,
+          "restEndedAt": 1795912844107
+        },
+        {
+          "weight": 135,
+          "reps": 10,
+          "at": 1795913062794,
+          "restEndedAt": 1795913018584
+        },
+        {
+          "weight": 135,
+          "reps": 10,
+          "at": 1795913349040,
+          "restEndedAt": 1795913182803
+        }
+      ],
+      "note": "Cable row was taken"
+    },
+    {
+      "id": "db-curl",
+      "name": "DB Curl",
+      "as": "Reverse smith barbell curl",
+      "sets": [
+        {
+          "weight": 65,
+          "reps": 10,
+          "at": 1795914119793,
+          "restEndedAt": 1795914011089
+        },
+        {
+          "weight": 75,
+          "reps": 10,
+          "at": 1795914218263,
+          "restEndedAt": 1795914194804
+        },
+        {
+          "weight": 80,
+          "reps": 10,
+          "at": 1795914365059,
+          "restEndedAt": 1795914293272
+        }
+      ],
+      "note": "Wrist hurts, changing lift"
+    },
+    {
+      "id": "cable-hammer-curl",
+      "name": "Cable Hammer Curl",
+      "sets": [
+        {
+          "weight": 42.5,
+          "reps": 12,
+          "at": 1795914547728,
+          "restEndedAt": 1795914440071
+        },
+        {
+          "weight": 44,
+          "reps": 12,
+          "at": 1795914674115,
+          "restEndedAt": 1795914622744
+        },
+        {
+          "weight": 44,
+          "reps": 10,
+          "at": 1795914802922,
+          "restEndedAt": 1795914749126
+        }
+      ]
+    },
+    {
+      "id": "face-pulls",
+      "name": "Face Pulls",
+      "sets": [
+        {
+          "weight": 32.5,
+          "reps": 15,
+          "at": 1795914958768,
+          "restEndedAt": 1795914877931
+        },
+        {
+          "weight": 32.5,
+          "reps": 15,
+          "at": 1795915105964,
+          "restEndedAt": 1795915018778
+        }
+      ]
+    },
+    {
+      "id": "cable-lateral-raise",
+      "name": "Cable Lateral Raise",
+      "sets": [],
+      "note": "I'm doing lateral raises every single push/pull day. Is that deliberate or a mistake?"
+    }
+  ],
+  "world": "reef",
+  "gym": "NYC",
+  "mins": 57,
+  "startedAt": 1795911171741
+}
