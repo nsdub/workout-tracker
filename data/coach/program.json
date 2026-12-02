@@ -1,6 +1,6 @@
 {
-  "version": 20,
-  "date": "2026-11-29",
+  "version": 21,
+  "date": "2026-12-02",
   "written_by": "daily-training-brief",
   "note": "v1 is the snapshot of plan.json with every decision the athlete accepted through 2026-10-13. From here the daily review owns this file.",
   "sessions": {
@@ -46,6 +46,15 @@
           "repMax": 15,
           "rest": 90,
           "seed": 0
+        },
+        {
+          "id": "overhead-cable-triceps",
+          "sets": 2,
+          "repMin": 10,
+          "repMax": 12,
+          "rest": 75,
+          "seed": 30,
+          "seedNote": "Rope on a cable, back to the stack, rope behind your head. 30 is a starting guess for this gym, not a measurement: pick the weight where 10 is hard."
         },
         {
           "id": "plate-neck-flexion",
@@ -2910,6 +2919,29 @@
         "2026-11-10:cable-lateral-raise",
         "2026-11-02:cable-lateral-raise",
         "2026-11-28:note"
+      ]
+    },
+    {
+      "version": 21,
+      "date": "2026-12-02",
+      "session": "PushA",
+      "exercise": "overhead-cable-triceps",
+      "kind": "add",
+      "before": null,
+      "after": {
+        "id": "overhead-cable-triceps",
+        "sets": 2,
+        "repMin": 10,
+        "repMax": 12,
+        "rest": 75
+      },
+      "why": "Push A gets triceps isolation work. On 15 November you asked whether it was deliberate that Push A has no direct triceps work. Honest answer: I removed it on 1 November (version 6, dips took the slot) and on 18 November kept it that way, saying an isolation lift would come back on Push A only if the pushdown and the extension stopped going up. They have not stopped, and there is no new training since 18 November to point at, so this reverses my own 18 November condition on the merits, not on new evidence: triceps isolation was 5 sets a week, all on one day (Push B), dips on Push A count for chest and triceps both, and arms are scored on stage. Two sets of overhead cable triceps extension go in straight after the dips, ahead of the neck work, so isolation work is now 7 sets over both push days. It is the long head again (Push B already has a dumbbell overhead extension), so it is more of the same stretch position on a second day, not a new angle; Push B keeps the rope pushdown for the other heads. Counted with half credit for helper muscles, triceps go from 16.5 to 18.5 a week (direct sets from 8 to 10), inside the 10 to 20 range the research supports for a trained lifter. No other muscle changes, because the lift is triceps only. Push A goes from 18 to 20 sets, the same as Push B and well under the 28 cap. The lift is not new to you but it is new at New York: you ran it for months at your old gym at about 55 lb on a different stack (and 100 to 115 on Singapore's), and at New York it has only appeared under other names (28 October dips, 31 October rope pushdown). Cable stacks do not carry over 1:1, so the card starts low at 30 lb, a guess and not a measurement: pick the weight where 10 is hard and the card learns from that.",
+      "evidence": [
+        "2026-11-15:note",
+        "2026-11-27:chest-dip",
+        "2026-11-23:rope-pushdown",
+        "2026-10-06:overhead-cable-triceps",
+        "2026-09-30:overhead-cable-triceps"
       ]
     }
   ]
