@@ -1,0 +1,179 @@
+{
+  "date": "2026-12-02",
+  "session_type": "PullB",
+  "phase": "meso3",
+  "week": 10,
+  "exercises": [
+    {
+      "id": "chest-supported-db-row",
+      "name": "Chest-Supported DB Row",
+      "sets": [
+        {
+          "weight": 60,
+          "reps": 12,
+          "at": 1796259980782
+        },
+        {
+          "weight": 60,
+          "reps": 12,
+          "at": 1796260181811,
+          "restEndedAt": 1796260130997
+        },
+        {
+          "weight": 60,
+          "reps": 11,
+          "at": 1796260360357,
+          "restEndedAt": 1796260331862
+        }
+      ],
+      "note": "Does the scienece support doing this many sets per day? This many sets of the same exercise? I've seen data that shows dramatic diminishing returns for multiple sets of the same exercise. All your plans are supposed to be evidenced backed. Don't fuck me."
+    },
+    {
+      "id": "lat-pulldown-close",
+      "name": "Lat Pulldown (close)",
+      "sets": [
+        {
+          "weight": 142.5,
+          "reps": 8,
+          "at": 1796260545736,
+          "restEndedAt": 1796260510374
+        },
+        {
+          "weight": 142.5,
+          "reps": 8,
+          "at": 1796260628218
+        },
+        {
+          "weight": 142.5,
+          "reps": 8,
+          "at": 1796260778331,
+          "restEndedAt": 1796260748363
+        }
+      ]
+    },
+    {
+      "id": "straight-arm-pulldown",
+      "name": "Straight-Arm Pulldown",
+      "sets": [
+        {
+          "weight": 52.5,
+          "reps": 10,
+          "at": 1796260910429,
+          "restEndedAt": 1796260898395
+        },
+        {
+          "weight": 52.5,
+          "reps": 12,
+          "at": 1796261055039,
+          "restEndedAt": 1796260985443
+        },
+        {
+          "weight": 52.5,
+          "reps": 10,
+          "at": 1796261185674,
+          "restEndedAt": 1796261130144
+        }
+      ]
+    },
+    {
+      "id": "db-shrug",
+      "name": "DB Shrug",
+      "sets": [
+        {
+          "weight": 80,
+          "reps": 20,
+          "at": 1796261384031,
+          "restEndedAt": 1796261260683
+        },
+        {
+          "weight": 80,
+          "reps": 20,
+          "at": 1796261517926,
+          "restEndedAt": 1796261459143
+        },
+        {
+          "weight": 80,
+          "reps": 20,
+          "at": 1796261729519,
+          "restEndedAt": 1796261593086
+        }
+      ]
+    },
+    {
+      "id": "plate-neck-extension",
+      "name": "Lying Plate Neck Extension",
+      "sets": [
+        {
+          "weight": 10,
+          "reps": 20,
+          "at": 1796261806909,
+          "restEndedAt": 1796261804593
+        },
+        {
+          "weight": 10,
+          "reps": 20,
+          "at": 1796262038695,
+          "restEndedAt": 1796261945773
+        }
+      ]
+    },
+    {
+      "id": "incline-db-curl",
+      "name": "Incline DB Curl",
+      "sets": [
+        {
+          "weight": 35,
+          "reps": 8,
+          "at": 1796262192249,
+          "restEndedAt": 1796262098708
+        },
+        {
+          "weight": 35,
+          "reps": 8,
+          "at": 1796262365966,
+          "restEndedAt": 1796262267276
+        }
+      ]
+    },
+    {
+      "id": "cable-reverse-curl",
+      "name": "Cable Reverse Curl",
+      "sets": [
+        {
+          "weight": 37.5,
+          "reps": 12,
+          "at": 1796262505684,
+          "restEndedAt": 1796262440979
+        },
+        {
+          "weight": 37.5,
+          "reps": 12,
+          "at": 1796262655976,
+          "restEndedAt": 1796262580697
+        }
+      ]
+    },
+    {
+      "id": "face-pulls",
+      "name": "Face Pulls",
+      "sets": [
+        {
+          "weight": 37.5,
+          "reps": 12,
+          "at": 1796262759906,
+          "restEndedAt": 1796262731003
+        },
+        {
+          "weight": 37.5,
+          "reps": 12,
+          "at": 1796262887991,
+          "restEndedAt": 1796262819919
+        }
+      ]
+    }
+  ],
+  "world": "skull",
+  "gym": "NYC",
+  "mins": 48,
+  "startedAt": 1796259722097
+}
