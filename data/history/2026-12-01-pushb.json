@@ -1,0 +1,133 @@
+{
+  "date": "2026-12-01",
+  "session_type": "PushB",
+  "phase": "meso3",
+  "week": 10,
+  "exercises": [
+    {
+      "id": "db-shoulder-press",
+      "name": "DB Shoulder Press",
+      "sets": [
+        {
+          "weight": 50,
+          "reps": 10,
+          "at": 1796180153782
+        },
+        {
+          "weight": 50,
+          "reps": 10,
+          "at": 1796180381845,
+          "restEndedAt": 1796180333802
+        },
+        {
+          "weight": 50,
+          "reps": 10,
+          "at": 1796180505650
+        }
+      ]
+    },
+    {
+      "id": "machine-chest-press",
+      "name": "Machine Chest Press",
+      "sets": [
+        {
+          "weight": 172.5,
+          "reps": 10,
+          "at": 1796180615136
+        },
+        {
+          "weight": 172.5,
+          "reps": 10,
+          "at": 1796180765757,
+          "restEndedAt": 1796180735146
+        },
+        {
+          "weight": 172.5,
+          "reps": 10,
+          "at": 1796181015018,
+          "restEndedAt": 1796180885770
+        }
+      ]
+    },
+    {
+      "id": "db-lateral-raise",
+      "name": "DB Lateral Raise",
+      "sets": [
+        {
+          "weight": 17.5,
+          "reps": 15,
+          "at": 1796181287046,
+          "restEndedAt": 1796181135033
+        },
+        {
+          "weight": 17.5,
+          "reps": 15,
+          "at": 1796181368573,
+          "restEndedAt": 1796181362094
+        },
+        {
+          "weight": 17.5,
+          "reps": 15,
+          "at": 1796181554479,
+          "restEndedAt": 1796181443631
+        }
+      ]
+    },
+    {
+      "id": "cable-crossover-high-low",
+      "name": "Cable Crossover (high→low)",
+      "sets": [
+        {
+          "weight": 35.5,
+          "reps": 12,
+          "at": 1796181651679,
+          "restEndedAt": 1796181629531
+        },
+        {
+          "weight": 35.5,
+          "reps": 10,
+          "at": 1796181721153
+        }
+      ]
+    },
+    {
+      "id": "reverse-pec-deck",
+      "name": "Reverse Pec Deck",
+      "sets": [
+        {
+          "weight": 97.5,
+          "reps": 15,
+          "at": 1796181817959,
+          "restEndedAt": 1796181796162
+        },
+        {
+          "weight": 105,
+          "reps": 13,
+          "at": 1796181964159,
+          "restEndedAt": 1796181893017
+        }
+      ]
+    },
+    {
+      "id": "rope-pushdown",
+      "name": "Rope Pushdown",
+      "sets": [
+        {
+          "weight": 50.5,
+          "reps": 12,
+          "at": 1796182035992
+        },
+        {
+          "weight": 50.5,
+          "reps": 12,
+          "at": 1796182113978,
+          "restEndedAt": 1796182111000
+        }
+      ]
+    }
+  ],
+  "world": "asteroids",
+  "gym": "NYC",
+  "mins": 33,
+  "startedAt": 1796179284076
+}
