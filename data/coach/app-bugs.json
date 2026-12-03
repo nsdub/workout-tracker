@@ -31,5 +31,13 @@
     "where": "scripts/coach-dossier.mjs muscle_week: lastFour = lastEight.slice(-4) includes weekKey(today)",
     "consequence": "Early in each week the done averages the review is told to copy read far too low for muscles not yet trained that week, which can make a muscle look under-served and push a set increase on evidence that is only the calendar.",
     "status": "open"
+  },
+  {
+    "id": "leg-press-off-stack",
+    "found": "2026-12-03",
+    "what": "With the phase lock set aside the packet, the app's own Legs B card asks leg press 210 for 10, a weight a 20-lb-step machine cannot load.",
+    "where": "js/engine.js build progression (no machine ladder since v84)",
+    "consequence": "He sees a number with no pin behind it and picks 200 or 220 himself.",
+    "status": "open"
   }
 ]
