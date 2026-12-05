@@ -1,0 +1,190 @@
+{
+  "date": "2026-12-03",
+  "session_type": "LegsB",
+  "phase": "meso3",
+  "week": 10,
+  "exercises": [
+    {
+      "id": "barbell-rdl",
+      "name": "Barbell RDL",
+      "sets": [
+        {
+          "weight": 195,
+          "reps": 9,
+          "at": 1796349648000
+        },
+        {
+          "weight": 195,
+          "reps": 8,
+          "at": 1796349827572
+        },
+        {
+          "weight": 195,
+          "reps": 8,
+          "at": 1796350001307
+        }
+      ]
+    },
+    {
+      "id": "leg-extension",
+      "name": "Leg Extension",
+      "sets": [
+        {
+          "weight": 165,
+          "reps": 10,
+          "at": 1796350198416,
+          "restEndedAt": 1796350181337
+        },
+        {
+          "weight": 165,
+          "reps": 10,
+          "at": 1796350371244,
+          "restEndedAt": 1796350288435
+        },
+        {
+          "weight": 165,
+          "reps": 10,
+          "at": 1796350478940,
+          "restEndedAt": 1796350461255
+        }
+      ]
+    },
+    {
+      "id": "leg-press-low",
+      "name": "Leg Press (feet low)",
+      "sets": [
+        {
+          "weight": 220,
+          "reps": 10,
+          "at": 1796350663957,
+          "restEndedAt": 1796350568950
+        },
+        {
+          "weight": 220,
+          "reps": 10,
+          "at": 1796350881802,
+          "restEndedAt": 1796350843973
+        },
+        {
+          "weight": 220,
+          "reps": 10,
+          "at": 1796351080800,
+          "restEndedAt": 1796351061812
+        }
+      ],
+      "note": "Leg press is in 20 lb increments"
+    },
+    {
+      "id": "leg-curl",
+      "name": "Leg Curl",
+      "sets": [
+        {
+          "weight": 165,
+          "reps": 10,
+          "at": 1796351213006
+        },
+        {
+          "weight": 165,
+          "reps": 10,
+          "at": 1796351342921,
+          "restEndedAt": 1796351303053
+        },
+        {
+          "weight": 165,
+          "reps": 10,
+          "at": 1796351487879,
+          "restEndedAt": 1796351432930
+        }
+      ]
+    },
+    {
+      "id": "standing-calf-raise",
+      "name": "Calf Press (leg press)",
+      "sets": [
+        {
+          "weight": 300,
+          "reps": 15,
+          "at": 1796351657670,
+          "restEndedAt": 1796351577890
+        },
+        {
+          "weight": 300,
+          "reps": 15,
+          "at": 1796351776335,
+          "restEndedAt": 1796351732679
+        },
+        {
+          "weight": 300,
+          "reps": 15,
+          "at": 1796351950196,
+          "restEndedAt": 1796351851347
+        }
+      ]
+    },
+    {
+      "id": "single-leg-calf-raise",
+      "name": "Single-Leg DB Calf Raise",
+      "sets": [
+        {
+          "weight": 30,
+          "reps": 12,
+          "at": 1796352073577,
+          "restEndedAt": 1796352025265
+        },
+        {
+          "weight": 30,
+          "reps": 12,
+          "at": 1796352199905,
+          "restEndedAt": 1796352133611
+        }
+      ],
+      "note": "Calves are a small muscle group and you have me doing five sets..is that deliberate"
+    },
+    {
+      "id": "ab-wheel-rollout",
+      "name": "Ab Wheel Rollout",
+      "sets": [
+        {
+          "weight": 0,
+          "reps": 11,
+          "at": 1796352305930,
+          "restEndedAt": 1796352259915
+        },
+        {
+          "weight": 0,
+          "reps": 10,
+          "at": 1796352433909,
+          "restEndedAt": 1796352365938
+        }
+      ]
+    },
+    {
+      "id": "ab-crunch-machine",
+      "name": "Ab Crunch Machine",
+      "sets": [
+        {
+          "weight": 70,
+          "reps": 12,
+          "at": 1796352612125,
+          "restEndedAt": 1796352493916
+        },
+        {
+          "weight": 70,
+          "reps": 12,
+          "at": 1796352736730,
+          "restEndedAt": 1796352672154
+        },
+        {
+          "weight": 70,
+          "reps": 12,
+          "at": 1796352885815,
+          "restEndedAt": 1796352796741
+        }
+      ]
+    }
+  ],
+  "world": "village",
+  "gym": "NYC",
+  "mins": 54,
+  "startedAt": 1796348631709
+}
