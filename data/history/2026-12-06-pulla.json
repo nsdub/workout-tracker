@@ -1,0 +1,163 @@
+{
+  "date": "2026-12-06",
+  "session_type": "PullA",
+  "phase": "meso3",
+  "week": 10,
+  "exercises": [
+    {
+      "id": "deadlift",
+      "name": "Deadlift",
+      "sets": [
+        {
+          "weight": 215,
+          "reps": 5,
+          "at": 1796576818580
+        },
+        {
+          "weight": 245,
+          "reps": 5,
+          "at": 1796577001835
+        },
+        {
+          "weight": 255,
+          "reps": 5,
+          "at": 1796577260105,
+          "restEndedAt": 1796577241847
+        },
+        {
+          "weight": 260,
+          "reps": 5,
+          "at": 1796577526952,
+          "restEndedAt": 1796577500121
+        }
+      ]
+    },
+    {
+      "id": "lat-pulldown-wide",
+      "name": "Lat Pulldown (wide)",
+      "sets": [
+        {
+          "weight": 120,
+          "reps": 8,
+          "at": 1796577754503
+        },
+        {
+          "weight": 135,
+          "reps": 8,
+          "at": 1796577899758,
+          "restEndedAt": 1796577874560
+        },
+        {
+          "weight": 142.5,
+          "reps": 8,
+          "at": 1796578057784,
+          "restEndedAt": 1796578019767
+        }
+      ]
+    },
+    {
+      "id": "seated-cable-row-wide",
+      "name": "Seated Cable Row (wide)",
+      "as": "Seated cable row wide",
+      "sets": [
+        {
+          "weight": 112.5,
+          "reps": 10,
+          "at": 1796578297883,
+          "restEndedAt": 1796578177794
+        },
+        {
+          "weight": 105,
+          "reps": 10,
+          "at": 1796578446482,
+          "restEndedAt": 1796578417902
+        },
+        {
+          "weight": 105,
+          "reps": 12,
+          "at": 1796578606492,
+          "restEndedAt": 1796578566490
+        }
+      ],
+      "note": "I SWAPPED IT OUT BECAUSE IT WAS BEING USED BY SOMEONE ELSE..WHY THE FUCK WOULD YOU MAKE THIS A PERMANENT CHANGE.\n\n\nAnd now I can't see the correct weight for the correct exercise"
+    },
+    {
+      "id": "cable-lateral-raise",
+      "name": "Cable Lateral Raise",
+      "sets": [
+        {
+          "weight": 12.5,
+          "reps": 10,
+          "at": 1796578883043,
+          "restEndedAt": 1796578726575
+        },
+        {
+          "weight": 12.5,
+          "reps": 10,
+          "at": 1796579035958,
+          "restEndedAt": 1796578943060
+        }
+      ]
+    },
+    {
+      "id": "db-curl",
+      "name": "DB Curl",
+      "as": "Db curl",
+      "sets": [
+        {
+          "weight": 35,
+          "reps": 10,
+          "at": 1796579158030,
+          "restEndedAt": 1796579104734
+        },
+        {
+          "weight": 35,
+          "reps": 10,
+          "at": 1796579278097,
+          "restEndedAt": 1796579233047
+        }
+      ],
+      "note": "Stupid app design"
+    },
+    {
+      "id": "cable-hammer-curl",
+      "name": "Cable Hammer Curl",
+      "sets": [
+        {
+          "weight": 42.5,
+          "reps": 11,
+          "at": 1796579419863,
+          "restEndedAt": 1796579353108
+        },
+        {
+          "weight": 44,
+          "reps": 11,
+          "at": 1796579554453,
+          "restEndedAt": 1796579494876
+        }
+      ]
+    },
+    {
+      "id": "face-pulls",
+      "name": "Face Pulls",
+      "sets": [
+        {
+          "weight": 37.5,
+          "reps": 12,
+          "at": 1796579759827,
+          "restEndedAt": 1796579629462
+        },
+        {
+          "weight": 37.5,
+          "reps": 12,
+          "at": 1796579834880,
+          "restEndedAt": 1796579819841
+        }
+      ]
+    }
+  ],
+  "world": "kelp",
+  "gym": "NYC",
+  "mins": 50,
+  "startedAt": 1796576312968
+}
