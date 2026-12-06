@@ -13,7 +13,7 @@
     "found": "2026-11-27",
     "what": "His phone's phase has been locked by hand to Meso 3 since at least 28 October (every log stamped meso3, weeks 5 to 9). validate-coach requires a packet's review.block.phase to equal the calendar's phase, and the app sets aside any packet whose phase type differs from a locked phase. In a calendar deload, assessment or prep week, no packet the trainer is allowed to commit can reach his card, and the app runs its own build progression instead.",
     "where": "js/engine.js coachPhaseMatches / coachPhaseFor; scripts/validate-coach.mjs block.phase check; settings.phaseOverride",
-    "consequence": "From 25 November the daily review stopped reaching his card: the 25 November lighter-week numbers were set aside (he trained the app's build card), and while the lock stays the same holds for assessment (2 to 8 December) and all of prep (from 9 December). Four of the lighter week's nights (25, 27, 28 and 30 November) ran on the app's build card instead of the review's numbers.",
+    "consequence": "From 25 November the daily review stopped reaching his card: the 25 November lighter-week numbers were set aside (he trained the app's build card), and while the lock stays the same holds for assessment (2 to 8 December) and all of prep (from 9 December). Four of the lighter week's nights (25, 27, 28 and 30 November) ran on the app's build card instead of the review's numbers. On 5 December Push A ran on the app’s build card again (his log is stamped Meso 3 week 10) and four of his five notes that night were about its numbers: the stepped smith press, crossover 17.5 for 15, lateral raise 22.5, neck flexion 20 reps.",
     "status": "open"
   },
   {
@@ -38,6 +38,30 @@
     "what": "With the phase lock set aside the packet, the app's own Legs B card asks leg press 210 for 10, a weight a 20-lb-step machine cannot load.",
     "where": "js/engine.js build progression (no machine ladder since v84)",
     "consequence": "He sees a number with no pin behind it and picks 200 or 220 himself.",
+    "status": "open"
+  },
+  {
+    "id": "card-shows-old-substitute-name",
+    "found": "2026-12-05",
+    "what": "The session card names a slot by the substitute name entered on its last same-day visit (the `as` field) even when the trainer has since put that lift back in the program. Push A overhead-cable-triceps was last logged on 28 October as \"Dips\", so after it was re-added on 2 December the card would have shown \"Dips\" directly after \"Chest Dip\", and under the phase lock asked 120 lb from the Singapore stack.",
+    "where": "js/views/session.js card name (lastSameDay.as); the dossier reproduces it as tonight_card_names[].shown",
+    "consequence": "Any lift that comes back into the program after a night he substituted something else shows up under the old substitute name, so the card can show one movement twice or a weight under the wrong lift. On 5 December the Push A slot was logged as \"Rope pushdown\", most likely because the card called it \"Dips\" right after Chest Dip. On 6 December the Pull A card calls the seated cable row \"Smith bent over row\" and the dumbbell curl \"Reverse smith barbell curl\" (both from 28 November), with the app’s own numbers for the cable row and the dumbbell curl underneath. The Push A slot was moved to a new entry (cable-overhead-rope-extension, program v22); the Pull A slots were not, so their history stays attached.",
+    "status": "open"
+  },
+  {
+    "id": "held-lift-asks-top-of-range",
+    "found": "2026-12-06",
+    "what": "When the app’s own build card holds a weight, it asks the top of the slot’s rep range on every set, whatever he did last time (engine.js askReps returns slot.repMax outside prep). After neck flexion 10 lb for 12, 12 it asked 20, 20; after crossover 17.5 for 10 then 15.5 for 12, 12 it asked 17.5 for 15 on all three.",
+    "where": "js/engine.js prescribe(), askReps (comment \"THE ASK, not the memory of last time\")",
+    "consequence": "A held lift shows a rep count he has never done at that weight, sometimes eight reps above his last visit. On 5 December he wrote \"From 12 reps to 20 reps?!?!?\" and \"What the fuck is this suggested weight/rep\". It runs whenever the review’s numbers are not in force, which is every night while his phase is locked.",
+    "status": "open"
+  },
+  {
+    "id": "light-dumbbell-step-too-big",
+    "found": "2026-12-06",
+    "what": "The app’s build card raises any upper-body lift by the program’s 5 lb step when it tops its range, including a light dumbbell isolation lift. After lateral raise 17.5 for 15 on all three (1 December) it asked 22.5 for 12; the 20 lb dumbbell between them exists and he used it.",
+    "where": "js/engine.js prescribe(), jump = increment(plan, slot.id) for db-lateral-raise",
+    "consequence": "A 5 lb jump on a 17.5 lb dumbbell is a weight he cannot do clean reps with; on 5 December he wrote \"Idiotic weight suggestion\" and took 20 instead. The same will happen on every light dumbbell isolation lift that tops its range while the phase is locked.",
     "status": "open"
   }
 ]

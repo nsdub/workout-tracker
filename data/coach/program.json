@@ -1,6 +1,6 @@
 {
-  "version": 21,
-  "date": "2026-12-02",
+  "version": 22,
+  "date": "2026-12-06",
   "written_by": "daily-training-brief",
   "note": "v1 is the snapshot of plan.json with every decision the athlete accepted through 2026-10-13. From here the daily review owns this file.",
   "sessions": {
@@ -48,7 +48,7 @@
           "seed": 0
         },
         {
-          "id": "overhead-cable-triceps",
+          "id": "cable-overhead-rope-extension",
           "sets": 2,
           "repMin": 10,
           "repMax": 12,
@@ -472,6 +472,24 @@
         "Lie face down on a flat bench with your head and neck off the end, fold a towel over the back of your head and hold a plate on it with both hands.",
         "Let your chin drop slowly toward your chest until you feel a stretch in the back of your neck.",
         "Lift your head back up until your face points forward, pause for a beat, and lower again under control; no jerking."
+      ]
+    },
+    "cable-overhead-rope-extension": {
+      "name": "Overhead Rope Triceps Extension",
+      "role": "hypertrophy",
+      "compound": false,
+      "muscles": {
+        "primary": [
+          "triceps"
+        ],
+        "secondary": []
+      },
+      "equipment": "cable",
+      "pattern": "isolation",
+      "howto": [
+        "Set a rope on the cable at about chest height, take one end in each hand, turn your back to the stack and step forward until the rope is behind your head with your elbows pointing up.",
+        "Keep your elbows close to your head and still, and let the rope pull your hands down behind your head until you feel a deep stretch in the back of your arms.",
+        "Straighten your arms forward and up until they are locked out over your head, then lower slowly; only your forearms move."
       ]
     }
   },
@@ -2942,6 +2960,37 @@
         "2026-11-23:rope-pushdown",
         "2026-10-06:overhead-cable-triceps",
         "2026-09-30:overhead-cable-triceps"
+      ]
+    },
+    {
+      "version": 22,
+      "date": "2026-12-06",
+      "session": "PushA",
+      "exercise": "overhead-cable-triceps",
+      "kind": "swap",
+      "before": {
+        "id": "overhead-cable-triceps",
+        "sets": 2,
+        "repMin": 10,
+        "repMax": 12,
+        "rest": 75,
+        "seed": 30,
+        "seedNote": "Rope on a cable, back to the stack, rope behind your head. 30 is a starting guess for this gym, not a measurement: pick the weight where 10 is hard."
+      },
+      "after": {
+        "id": "cable-overhead-rope-extension",
+        "sets": 2,
+        "repMin": 10,
+        "repMax": 12,
+        "rest": 75,
+        "seed": 30,
+        "seedNote": "Rope on a cable, back to the stack, rope behind your head. 30 is a starting guess for this gym, not a measurement: pick the weight where 10 is hard."
+      },
+      "why": "Same lift, new name, so the card shows what the slot is. The Push A slot added on 2 December (overhead cable triceps extension) takes its card name from the last night you logged something in it: on 28 October that was dips, so on 5 December the card most likely showed “Dips” right after Chest Dip; you logged that slot as a rope pushdown instead (49 for 11, 52.5 for 10). Left as it is, the next Push A card would call it “Rope pushdown”, the Push B lift, and under your Meso 3 phase lock ask a number from that pushdown. The new entry is the same overhead movement with the rope behind your head (the stretch the pushdown does not give), the same two sets of 10 to 12, the same rest and the same 30 lb starting guess; it has no history, so the card shows its real name. Triceps counts do not change (18.5 counted, 10 direct a week); Push A stays at 20 sets. Written on 5 December but that review never reached the app, so it ships today. The card carrying an old substitute name is filed as app bug card-shows-old-substitute-name.",
+      "evidence": [
+        "2026-12-05:overhead-cable-triceps",
+        "2026-10-28:overhead-cable-triceps",
+        "2026-12-05:chest-dip"
       ]
     }
   ]
