@@ -1,0 +1,174 @@
+{
+  "date": "2026-12-05",
+  "session_type": "PushA",
+  "phase": "meso3",
+  "week": 10,
+  "exercises": [
+    {
+      "id": "smith-incline-press",
+      "name": "Smith Incline Press",
+      "sets": [
+        {
+          "weight": 170,
+          "reps": 7,
+          "at": 1796513693091
+        },
+        {
+          "weight": 185,
+          "reps": 6,
+          "at": 1796513815076
+        },
+        {
+          "weight": 190,
+          "reps": 6,
+          "at": 1796513972680
+        },
+        {
+          "weight": 190,
+          "reps": 7,
+          "at": 1796514185081,
+          "restEndedAt": 1796514152692
+        }
+      ],
+      "note": "Why are we doing this weird step up of weight across the four sets"
+    },
+    {
+      "id": "machine-chest-press",
+      "name": "Machine Chest Press",
+      "sets": [
+        {
+          "weight": 172.5,
+          "reps": 10,
+          "at": 1796514385378
+        },
+        {
+          "weight": 172.5,
+          "reps": 12,
+          "at": 1796514512000,
+          "restEndedAt": 1796514505389
+        },
+        {
+          "weight": 172.5,
+          "reps": 12,
+          "at": 1796514675851,
+          "restEndedAt": 1796514632011
+        }
+      ]
+    },
+    {
+      "id": "cable-crossover-low-high",
+      "name": "Cable Crossover (low→high)",
+      "sets": [
+        {
+          "weight": 17.5,
+          "reps": 10,
+          "at": 1796514878980,
+          "restEndedAt": 1796514795862
+        },
+        {
+          "weight": 17.5,
+          "reps": 10,
+          "at": 1796515003370,
+          "restEndedAt": 1796514953989
+        },
+        {
+          "weight": 17.5,
+          "reps": 10,
+          "at": 1796515164277,
+          "restEndedAt": 1796515078379
+        }
+      ],
+      "note": "What the fuck is this suggested weight/rep. I did 15.5 last week"
+    },
+    {
+      "id": "db-lateral-raise",
+      "name": "DB Lateral Raise",
+      "sets": [
+        {
+          "weight": 17.5,
+          "reps": 15,
+          "at": 1796515340278,
+          "restEndedAt": 1796515239289
+        },
+        {
+          "weight": 17.5,
+          "reps": 15,
+          "at": 1796515492715,
+          "restEndedAt": 1796515415284
+        },
+        {
+          "weight": 20,
+          "reps": 10,
+          "at": 1796515743597,
+          "restEndedAt": 1796515567721
+        }
+      ],
+      "note": "Idiotic weight suggestion"
+    },
+    {
+      "id": "chest-dip",
+      "name": "Chest Dip",
+      "sets": [
+        {
+          "weight": 0,
+          "reps": 12,
+          "at": 1796515821478,
+          "restEndedAt": 1796515818610
+        },
+        {
+          "weight": 0,
+          "reps": 12,
+          "at": 1796515955660,
+          "restEndedAt": 1796515911489
+        },
+        {
+          "weight": 0,
+          "reps": 12,
+          "at": 1796516083369,
+          "restEndedAt": 1796516045669
+        }
+      ]
+    },
+    {
+      "id": "overhead-cable-triceps",
+      "name": "Overhead Cable Triceps Ext",
+      "as": "Rope pushdown",
+      "sets": [
+        {
+          "weight": 49,
+          "reps": 11,
+          "at": 1796516227533,
+          "restEndedAt": 1796516173480
+        },
+        {
+          "weight": 52.5,
+          "reps": 10,
+          "at": 1796516333833,
+          "restEndedAt": 1796516302556
+        }
+      ]
+    },
+    {
+      "id": "plate-neck-flexion",
+      "name": "Lying Plate Neck Flexion",
+      "sets": [
+        {
+          "weight": 10,
+          "reps": 15,
+          "at": 1796516459916,
+          "restEndedAt": 1796516408844
+        },
+        {
+          "weight": 10,
+          "reps": 15,
+          "at": 1796530927847
+        }
+      ],
+      "note": "How is there no field guide??? From 12 reps to 20 reps?!?!?"
+    }
+  ],
+  "world": "torii",
+  "gym": "NYC",
+  "mins": 287,
+  "startedAt": 1796510883027
+}
