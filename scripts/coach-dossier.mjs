@@ -35,11 +35,13 @@ const programPath = join(root, 'data/coach/program.json');
 const program = existsSync(programPath) ? JSON.parse(readFileSync(programPath, 'utf8')) : null;
 // The program he ACTUALLY RUNS: the trainer's file, or (before one exists)
 // plan.json with every accepted decision applied.
-const plan = E.effectivePlan(signed, decisions, program);
+const basePlan = E.effectivePlan(signed, decisions, program);
 const history = readdirSync(join(root, 'data/history'))
   .filter((f) => f.endsWith('.json'))
   .map((f) => JSON.parse(readFileSync(join(root, 'data/history', f), 'utf8')))
   .sort((a, b) => a.date.localeCompare(b.date));
+// The machine steps of the gym he trains at now, exactly as the card applies them.
+const plan = E.applyGymSteps(basePlan, [...history].reverse().find((e) => !e.supplemental && e.gym)?.gym ?? '');
 
 const lifting = history.filter((e) => !e.supplemental);
 const latest = lifting[lifting.length - 1] ?? null;

@@ -509,6 +509,20 @@ export function lastPerformanceAnywhere(history, exId, opts = {}) {
 // on it, so the card can show a weight he has done instead of a guess.
 // Between July and December he wrote nine notes that a machine was taken or
 // a lift hurt; every one was a free-text swap the card then had no numbers for.
+// His most recent night on a lift: done under its own id, or banked as a
+// swap in another slot under its name (a tonight-only swap is filed under
+// the slot it replaced, with `as` = this lift's name).
+function lastAsAlternate(history, id, name) {
+  const sorted = sortedHistory(history);
+  for (let i = sorted.length - 1; i >= 0; i--) {
+    for (const ex of sorted[i].exercises) {
+      if (!ex.sets?.length) continue;
+      if ((ex.id === id && asOf(ex) === null) || (typeof ex.as === 'string' && sameLiftName(ex.as, name))) return { entry: sorted[i], ex };
+    }
+  }
+  return null;
+}
+
 export function alternatesFor(plan, slot, history, { limit = 6, exclude = [] } = {}) {
   const me = exMeta(plan, slot.id);
   const first = me.muscles?.primary?.[0] ?? null;
@@ -519,7 +533,7 @@ export function alternatesFor(plan, slot, history, { limit = 6, exclude = [] } =
     const m = plan.exercises?.[id];
     if (!m) return;
     seen.add(id);
-    const last = lastPerformanceAnywhere(history, id, { as: null });
+    const last = lastAsAlternate(history, id, m.name ?? id);
     out.push({ id, name: m.name ?? id, picked, bodyweight: !!m.bodyweight, last: last ? { date: last.entry.date, gym: last.entry.gym ?? null, sets: performedOrder(last.ex.sets) } : null });
   };
   for (const id of Array.isArray(slot.alternates) ? slot.alternates : []) add(id, true);
@@ -527,7 +541,7 @@ export function alternatesFor(plan, slot, history, { limit = 6, exclude = [] } =
     const pool = Object.entries(plan.exercises ?? {})
       .filter(([id, m]) => !seen.has(id) && m?.muscles?.primary?.[0] === first && (m.compound === true) === (me.compound === true))
       .map(([id]) => id);
-    const loggedAt = (id) => lastPerformanceAnywhere(history, id, { as: null })?.entry.date ?? '';
+    const loggedAt = (id) => lastAsAlternate(history, id, plan.exercises[id]?.name ?? id)?.entry.date ?? '';
     pool.sort((a, b) => loggedAt(b).localeCompare(loggedAt(a)));
     for (const id of pool) { if (out.length >= limit) break; add(id, false); }
   }
@@ -733,7 +747,9 @@ function coachCap(plan, history, slot, inc) {
   }
   if (!base && slot.seed != null) base = slot.seed;
   if (!base) return Infinity;
-  return roundW(base + 2 * inc);
+  // the step AT that weight: a 60 lb dumbbell shrug steps in 5s, not 2.5s
+  const step = increment(plan, slot.id, base) || inc;
+  return roundW(base + 2 * step);
 }
 
 // The one weight a prescription asks on every set (see prescribe).
@@ -819,7 +835,7 @@ export function prescribe(plan, history, sessionType, slot, phaseInfo, coach = n
 
   if (phase?.type === 'calibration') {
     if (slot.seed == null) return { sets: mk(null, slot.repMin), basis: 'verify', prevTop: null, note: slot.seedNote };
-    const bo = backoffInfo(slot.seed, phase.loadFactor ?? 0.9, inc);
+    const bo = backoffInfo(slot.seed, phase.loadFactor ?? 0.9, increment(plan, slot.id, slot.seed) || inc);
     return { sets: mk(bo.weight, slot.repMin), basis: 'calibration', prevTop: slot.seed, pct: bo.pct };
   }
 
@@ -843,14 +859,14 @@ export function prescribe(plan, history, sessionType, slot, phaseInfo, coach = n
     const sets = Array.from({ length: nSets }, (_, i) => {
       const src = baseSets[Math.min(i + off, baseSets.length - 1)];
       return {
-        weight: src.weight > 0 ? backoffInfo(src.weight, factor, inc).weight : src.weight,
+        weight: src.weight > 0 ? backoffInfo(src.weight, factor, increment(plan, slot.id, src.weight) || inc).weight : src.weight,
         reps: slot.repMin,
       };
     });
     // pct describes the TOP set — a ramped base means every set carries its
     // own ratio, and the headline should match the heaviest bar of the day.
     const top = topSet(baseSets);
-    return { sets, basis: 'deload', prevTop: top?.weight ?? null, pct: top ? backoffInfo(top.weight, factor, inc).pct : null };
+    return { sets, basis: 'deload', prevTop: top?.weight ?? null, pct: top ? backoffInfo(top.weight, factor, increment(plan, slot.id, top.weight) || inc).pct : null };
   }
 
   // The floor set elsewhere in the rotation: face pulls close four different
@@ -926,7 +942,7 @@ export function prescribe(plan, history, sessionType, slot, phaseInfo, coach = n
   // Progressing out of calibration returns at least to the seed, but only if
   // the calibration top actually landed at its reduced ask.
   const seedEarned = fromCalibration && slot.seed != null && prevTop != null
-    && prevTop >= backoffInfo(slot.seed, lastPhase?.loadFactor ?? 0.9, inc).weight;
+    && prevTop >= backoffInfo(slot.seed, lastPhase?.loadFactor ?? 0.9, increment(plan, slot.id, slot.seed) || inc).weight;
   // THE REP ASK while the weight holds: one rep more than his weakest set at
   // the working weight, inside the slot's range. Asking the top of the range
   // on every set took neck flexion from 12 to 20 reps and the crossover from

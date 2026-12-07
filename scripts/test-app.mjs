@@ -1207,6 +1207,39 @@ await ok('accepting a program change keeps every logged set, even on a dropped l
   store.clearDraft();
 });
 
+// 7 Dec review finding: a tonight-only swap whose sets were prefilled from the
+// substitute's last visit looked untouched, so a rebase refilled them with the
+// program lift's numbers under the substitute's name.
+await ok('a rebase keeps a tonight-only swap and the substitute\'s numbers whole', async () => {
+  const { readFileSync, readdirSync } = await import('node:fs');
+  const { rebaseDraft } = await import('../js/views/session.js');
+  const read = (p) => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
+  store.plan = read('data/plan.json');
+  store.coach = null;
+  store.setDecisions([]);
+  store.setProgram(read('data/coach/program.json'));
+  store.replaceHistory(readdirSync(new URL('../data/history', import.meta.url))
+    .filter((f) => f.endsWith('.json')).map((f) => read(`data/history/${f}`)));
+  store.saveSettings({ phaseOverride: null });
+  const slots = store.livePlan().sessions.PullA.exercises;
+  const row = slots.find((x) => x.id === 'seated-cable-row-wide');
+  assert.ok(row, 'Pull A has no seated row any more — re-point this test');
+  store.saveDraft({
+    date: '2026-11-28', session_type: 'PullA', world: 'w1', phase: 'deload4', week: 1, startedAt: 1_700_000_000_000,
+    exercises: slots.map((slot) => ({
+      id: slot.id, name: slot.id, repMin: slot.repMin, repMax: slot.repMax, inc: 5,
+      ...(slot.id === row.id ? { asTonight: 'Smith bent over row' } : {}),
+      sets: Array.from({ length: slot.sets }, () => (slot.id === row.id
+        ? { weight: 135, reps: 10, rxWeight: 135, rxReps: 10, done: false }
+        : { weight: 50, reps: 10, rxWeight: 50, rxReps: 10, done: false })),
+    })),
+  });
+  rebaseDraft();
+  const x = store.draft.exercises.find((e) => e.id === row.id);
+  assert.equal(x.asTonight, 'Smith bent over row');
+  assert.ok(x.sets.every((q) => q.weight === 135), `the substitute's 135 was refilled: ${x.sets.map((q) => q.weight).join('/')}`);
+});
+
 // 2026-10-29, at the gym: Meso 3 was restarted on the calendar while Push A
 // was open. The night had been built as a deload, so it showed deload numbers
 // and would have banked as a deload night, which progression skips. The
@@ -1477,6 +1510,12 @@ await ok('the card never shows one movement twice: the 31 October two-dips card 
   assert.equal(oct.last_as, 'Dips');
   assert.equal(names.find((n) => n.id === 'assisted-dips').shown, 'Assisted Dips');
   assert.equal(L.duplicateMovements(names).length, 0, 'a one-night substitute no longer makes a duplicate');
+  // a swap he KEPT (banked with as_kept) is what the next card shows, so it
+  // still counts for duplicates
+  const keptH = [{ ...h[0], exercises: [{ ...h[0].exercises[0], as_kept: true }] }, h[1]];
+  const kn = L.cardNames(plan, keptH, 'PushB');
+  assert.equal(kn.find((n) => n.id === 'overhead-cable-triceps').shown, 'Dips');
+  assert.equal(L.duplicateMovements(kn).length, 1, 'a kept "Dips" beside Assisted Dips is caught');
   // the real 31 October card: two dip lifts IN THE PROGRAM is still caught
   const two = { ...plan, sessions: { PushB: { exercises: [{ id: 'assisted-dips' }, { id: 'chest-dip' }, { id: 'db-curl' }, { id: 'cable-hammer-curl' }] } },
     exercises: { ...plan.exercises, 'chest-dip': { name: 'Chest Dip' } } };

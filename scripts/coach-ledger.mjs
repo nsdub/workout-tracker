@@ -95,17 +95,18 @@ export function cardNames(plan, history, sessionType) {
   const gym = lifting[lifting.length - 1]?.gym ?? null;
   return (plan.sessions[sessionType]?.exercises ?? []).map((slot) => {
     let as = null;
+    let kept = false;
     for (let i = lifting.length - 1; i >= 0; i--) {
       const e = lifting[i];
       if ((e.gym ?? null) !== gym || e.session_type !== sessionType) continue;
       const x = (e.exercises ?? []).find((q) => q.id === slot.id);
-      if (x) { as = x.as && !sameLiftName(x.as, x.name) ? x.as : null; break; }
+      if (x) { as = x.as && !sameLiftName(x.as, x.name) ? x.as : null; kept = !!(as && x.as_kept); break; }
     }
-    // Since 7 Dec a swap is tonight-only unless he keeps it, so the card
-    // shows the program's lift; `last_as` is what he did on its last visit
-    // here, for the trainer to read, not a name the card will show.
+    // Since 7 Dec a swap is tonight-only unless he keeps it. A kept swap
+    // (banked with as_kept) is what the next card shows; otherwise the card
+    // shows the program's lift and `last_as` is only for the trainer to read.
     const name = plan.exercises[slot.id]?.name ?? slot.id;
-    return { id: slot.id, name, last_as: as, shown: name };
+    return { id: slot.id, name, last_as: as, kept, shown: kept ? as : name };
   });
 }
 

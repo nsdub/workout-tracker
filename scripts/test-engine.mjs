@@ -1293,6 +1293,20 @@ ok('a substitute named the same as the lift is the lift (6 Dec "Seated cable row
   assert.equal(E.applyGymProfile(plan, { 'db-curl': { as: 'Db curl' } }).exercises['db-curl'].as, undefined);
 });
 
+ok('dumbbell steps follow the weight in deloads and the coach cap too (60 lb shrug)', () => {
+  const s = slot('PullB', 'db-shrug');
+  const h = [...history, mkEntry('2026-07-21', 'PullB', 'db-shrug', mkSets(60, 12, 3))];
+  const dl = E.prescribe(plan, h, 'PullB', s, E.phaseForDate(plan, '2026-09-23'));
+  assert.equal(dl.basis, 'deload');
+  assert.equal(dl.sets[0].weight % 5, 0, `a 60 lb dumbbell deloads onto a 5 lb rack step, got ${dl.sets[0].weight}`);
+});
+ok('the swap sheet shows the night he did an alternate AS a swap', () => {
+  const s = { id: 'seated-cable-row-wide', alternates: ['smith-bent-over-row'] };
+  const night = { date: '2026-11-28', session_type: 'PullA', phase: 'meso1', exercises: [{ id: 'seated-cable-row-wide', name: 'Seated Cable Row (wide)', as: plan.exercises['smith-bent-over-row'].name, sets: mkSets(135, 10, 4) }] };
+  const a = E.alternatesFor(plan, s, [...history, night]).find((x) => x.id === 'smith-bent-over-row');
+  assert.equal(a.last?.date, '2026-11-28');
+});
+
 // ——— 7 Dec: gym machine grids ———
 ok('a gym step puts a lift on that machine’s grid (20 lb leg press)', () => {
   const s = { id: 'leg-press-low', sets: 3, repMin: 8, repMax: 10 };

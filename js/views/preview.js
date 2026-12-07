@@ -66,7 +66,14 @@ function repeatDeltas(x) {
   const out = [];
   const w = x.sets[0]?.weight ?? 0;
   if (prevSets.some((q) => (q.weight ?? 0) !== w)) {
-    out.push(`one working weight on every set, <span class="num">${W(x, w)}</span>, the heaviest you held inside the range`);
+    // Say only what is true of THIS weight (engine.workingWeight's three cases).
+    const atW = prevSets.filter((q) => q.weight === w && (q.reps ?? 0) >= x.repMin).length;
+    const heavierInRange = prevSets.some((q) => (q.weight ?? 0) > w && (q.reps ?? 0) >= x.repMin);
+    const why = atW >= 2
+      ? (heavierInRange ? 'the heaviest you held for two or more sets inside the range (a heavier single set is not yet your working weight)' : 'the heaviest you held for two or more sets inside the range')
+      : atW === 1 ? 'your heaviest set inside the range'
+        : 'your heaviest set (none reached the bottom of the range)';
+    out.push(`one working weight on every set, <span class="num">${W(x, w)}</span>, ${why}`);
   }
   if (x.sets.length > prevSets.length) {
     out.push(`padded back to the planned ${x.sets.length} sets (you logged ${prevSets.length})`);

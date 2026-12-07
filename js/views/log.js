@@ -340,6 +340,9 @@ function draftFromEntry(entry) {
       // re-finishing silently deletes it from the record (found by the v45
       // adversarial review): finishSession persists only logNote.
       logNote: x.note ?? null,
+      // the night's own swap (or none) comes back as tonight's, so re-finishing
+      // neither erases a one-night swap nor stamps a standing one on the night
+      asTonight: typeof x.as === 'string' ? x.as : '',
       // inc drives the numpad's ± stepper: resolve the real per-exercise step
       // (5/10 lb on the barbells) exactly like buildDraft, never a flat 2.5.
       bump: 0, pct: null, stalled: false, inc: (slot && increment(store.plan, slot.id)) || 2.5, adhoc: !slot,

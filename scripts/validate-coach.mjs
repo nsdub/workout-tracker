@@ -22,11 +22,13 @@ const signed = JSON.parse(readFileSync(join(root, 'data/plan.json'), 'utf8'));
 const decisions = JSON.parse(readFileSync(join(root, 'data/coach/decisions.json'), 'utf8'));
 const programPath = join(root, 'data/coach/program.json');
 const program = existsSync(programPath) ? JSON.parse(readFileSync(programPath, 'utf8')) : null;
-const plan = E.effectivePlan(signed, decisions, program);
+const basePlan = E.effectivePlan(signed, decisions, program);
 const history = readdirSync(join(root, 'data/history'))
   .filter((f) => f.endsWith('.json'))
   .map((f) => JSON.parse(readFileSync(join(root, 'data/history', f), 'utf8')))
   .sort((a, b) => a.date.localeCompare(b.date));
+// The machine steps of the gym he trains at now, exactly as the card applies them.
+const plan = E.applyGymSteps(basePlan, [...history].reverse().find((e) => !e.supplemental && e.gym)?.gym ?? '');
 
 const fail = (msg) => { console.error(`✗ ${msg}`); process.exitCode = 1; };
 const warn = (msg) => console.warn(`⚠ ${msg}`);

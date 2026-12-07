@@ -250,7 +250,7 @@ function ensureDraft(today, phaseInfo) {
     // message and no undo — the user's own number, gone. The `!= null` guards
     // keep drafts written by older builds (rxWeight but no rxReps) working.
     const touched = dirty
-      || d.exercises?.some((x) => x.adhoc || x.logNote || x.sets.some((s) => s.skipped
+      || d.exercises?.some((x) => x.adhoc || x.logNote || typeof x.asTonight === 'string' || x.sets.some((s) => s.skipped
         || (s.rxWeight != null && s.weight !== s.rxWeight)
         || (s.rxReps != null && s.reps !== s.rxReps)));
     // Never rebuild underneath an open sheet either: the numpad's confirm
@@ -406,7 +406,7 @@ function buildDraft(date, sessionType, phaseInfo, world = null) {
       day: store.plan.sessions[perf.entry.session_type]?.name ?? perf.entry.session_type,
       sets: engine.performedOrder(perf.ex.sets),
       gym: perf.entry.gym ?? null, // where that night was lifted, if the app knew
-      as: perf.ex.as ?? null,      // what he actually did in the slot that night
+      as: perf.ex.as && !engine.sameLiftName(perf.ex.as, perf.ex.name) ? perf.ex.as : null, // what he did in the slot that night
       tag: store.plan.phases.find((p) => p.id === perf.entry.phase)?.type === 'deload' ? 'deload' : null,
     } : null;
     const prev = strip(sameDay);
@@ -494,7 +494,11 @@ export function rebaseDraft() {
     || (s.rxReps != null && s.reps !== s.rxReps);
   // Sets up to and including the last one he touched. Filtering instead would
   // slide set 3 into set 1's place when only set 3 was edited.
-  const his = (x) => x.sets.slice(0, x.sets.reduce((n, s, i) => (touched(s) ? i : n), -1) + 1);
+  // A lift swapped tonight keeps ALL its sets: they are the substitute's
+  // numbers, and refilling them from the program's lift put one lift's
+  // weights under another's name.
+  const his = (x) => (typeof x.asTonight === 'string' ? x.sets
+    : x.sets.slice(0, x.sets.reduce((n, s, i) => (touched(s) ? i : n), -1) + 1));
   // Same lift twice in one night (a superset pairs by slot) matches by
   // occurrence, so the second pairing never inherits the first one's sets.
   const seen = new Map();
@@ -747,7 +751,12 @@ function renderWorldScreen(draft, phaseInfo) {
       if (!phaseInfo.override || !phase) return null;
       const cal = engine.phaseForDate(store.plan, draft.date).phase;
       if (!cal || cal.id === phase.id) return null;
-      return { p: 2, k: 'lock', ic: 'gauge', txt: `Phase locked by hand to ${phase.name}; the calendar says ${cal.name}. The trainer’s review still sets tonight’s numbers. Tap the phase tag to go back to Automatic.` };
+      const pkt0 = store.coach;
+      const inForce = !!pkt0 && engine.coachFresh(store.history, pkt0, draft.date) && engine.coachPhaseMatches(store.plan, pkt0, phaseInfo);
+      const tail = inForce ? 'The trainer’s review still sets tonight’s numbers.'
+        : phase.type === 'deload' && pkt0 && engine.coachFresh(store.history, pkt0, draft.date) ? 'A lock to a deload sets the trainer’s review aside: tonight is the lighter week.'
+          : 'No fresh trainer review tonight, so the numbers come from the app’s rules for the locked phase.';
+      return { p: 2, k: 'lock', ic: 'gauge', txt: `Phase locked by hand to ${phase.name}; the calendar says ${cal.name}. ${tail} Tap the phase tag to go back to Automatic.` };
     })(),
     streak >= 6 ? { p: 3, k: 'streak', ic: 'moon', txt: `${streak} straight nights — take the rest day. The rotation pauses, nothing is lost.` } : null,
     isNext ? null : { p: 4, k: 'offrot', ic: 'compass', txt: 'Off the rotation tonight — allowed. Days get pushed, never skipped.' },
@@ -1116,7 +1125,8 @@ function editValue(x, s, si, field) {
     value: isW ? (s.weight == null ? 0 : (unit === 'kg' ? Math.round(engine.toKg(s.weight) * 100) / 100 : s.weight)) : s.reps,
     unit: isW ? unit : (x.repUnit === 'sec' ? 's' : ''),
     units: isW ? ['lb', 'kg'] : null,
-    step: isW ? x.inc : 1,
+    // the step at THIS set's weight (a 60 lb dumbbell walks in 5s, 15 lb in 2.5s)
+    step: isW ? (engine.increment(store.livePlan(), x.id, s.weight ?? null) || x.inc) : 1,
     stepKg: isW ? engine.DEFAULT_KG_STEP : 1,
     decimals: isW,
     max: isW ? 9999 : 999,
@@ -1720,7 +1730,7 @@ function addExerciseSheet() {
           day: store.plan.sessions[past.entry.session_type]?.name ?? past.entry.session_type,
           sets: engine.performedOrder(past.ex.sets),
           gym: past.entry.gym ?? null,
-          as: past.ex.as ?? null,
+          as: past.ex.as && !engine.sameLiftName(past.ex.as, past.ex.name) ? past.ex.as : null,
           tag: store.plan.phases.find((p) => p.id === past.entry.phase)?.type === 'deload' ? 'deload' : null,
         } : null;
         const top = past ? engine.topSet(past.ex.sets) : null;
@@ -1863,6 +1873,9 @@ function finishSession() {
         // unit the machine read in — `weight` stays lb for every reader, the
         // kg figure rides beside it so a human reading the file sees the dial.
         ...(as ? { as } : {}),
+        // a swap he chose to KEEP at this gym, so the trainer's printout can
+        // tell the next card will show it (a tonight-only swap will not)
+        ...(as && typeof x.asTonight !== 'string' ? { as_kept: true } : {}),
         ...(unit === 'kg' ? { unit: 'kg' } : {}),
         sets: x.sets.filter((s) => s.done).map((s) => ({
           weight: s.weight ?? 0, reps: s.reps,
