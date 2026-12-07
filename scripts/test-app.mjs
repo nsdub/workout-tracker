@@ -669,7 +669,11 @@ await ok('pullRemote stores the trainer’s program and the live plan runs it; w
   await pullRemote();
   assert.deepEqual(store.program, program, 'the committed program must reach the store');
   assert.deepEqual(store.livePlan().sessions.PushA.exercises.map((x) => x.id), ['machine-chest-press'], 'the live plan must run the program file');
-  assert.equal(store.livePlan().sessions.PullA.exercises.length, plan.sessions.PullA.exercises.length, 'days the program does not restate come from the plan');
+  // Since 7 Dec the program's days ARE the days: a day it leaves out is not
+  // revived from plan.json (it would have brought back a day the trainer
+  // dropped), and the rotation runs what the program has.
+  assert.equal(store.livePlan().sessions.PullA, undefined, 'a day the program does not have is not a day');
+  assert.deepEqual(store.livePlan().rotation, ['PushA']);
   // the dot: what this phone has not shown him yet
   store.settings.seenProgramVersion = 0;
   assert.equal(store.unseenProgramChanges().length, 1);
@@ -744,7 +748,7 @@ await ok('importSeedBundle validates and enqueues everything', () => {
 });
 
 // ——— universes: the world pool ———
-const { UNIVERSES, pickWorld, worldDef } = await import('../js/worlds.js');
+const { UNIVERSES, pickWorld, worldDef, universeOf } = await import('../js/worlds.js');
 
 await ok('every session type has a universe with 8+ worlds and full copy', () => {
   const types = ['PushA', 'PullA', 'LegsA', 'PushB', 'PullB', 'LegsB'];
@@ -795,7 +799,14 @@ await ok('pickWorld survives a corrupted pool and unknown ids', () => {
   assert.ok(UNIVERSES.PullA.worlds.some((w) => w.id === b));
   localStorage.setItem('p3.worldPools', '{not json');
   assert.ok(pickWorld('LegsB'));
-  assert.equal(pickWorld('NotASession'), null);
+  // A day the trainer named itself borrows one of the six universes, the same
+  // one every time (2026-12-07: the trainer may name any day it likes).
+  const u1 = universeOf('Upper1'), u2 = universeOf('Upper1');
+  assert.ok(u1 && u1 === u2, 'stable universe for a trainer-named day');
+  const drawn = pickWorld('Upper1'); // draw once: each call takes a new world off the deck
+  assert.ok(u1.worlds.some((w) => w.id === drawn));
+  assert.equal(universeOf(''), undefined);
+  assert.equal(pickWorld(''), null);
 });
 await ok('worldDef resolves saved ids and falls back for unknown/legacy entries', () => {
   assert.equal(worldDef('PullA', 'whalefall').name, 'Whale-Fall City');

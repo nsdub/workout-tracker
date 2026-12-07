@@ -205,7 +205,7 @@ const muscleWeek = (() => {
     ? Math.round((lastFour.reduce((t, k) => t + (done[k][m] ?? 0), 0) / lastFour.length) * 10) / 10 : 0]));
   const untagged = Object.keys(plan.exercises).filter((id) => Object.values(plan.sessions).some((s) => s.exercises.some((x) => x.id === id)) && !plan.exercises[id].muscles?.primary?.length);
   return {
-    convention: 'a set credits 1 to each primary mover and 0.5 to each secondary; planned = one pass through the six-day rotation; done = sets with reps ≥ 1 in that ISO week',
+    convention: `a set credits 1 to each primary mover and 0.5 to each secondary; planned = one pass through the rotation scaled to sessions per week (${E.sessionsPerWeek(plan).toFixed(1)}; one rest day after each pass unless the program sets sessions_per_week); done = sets with reps ≥ 1 in that ISO week`,
     targets: program?.targets ?? null,
     planned,
     // Primary movers only. The targets judge the weighted figure above; this
@@ -218,7 +218,8 @@ const muscleWeek = (() => {
 })();
 
 // ——— every lift in the program ———
-const programLiftIds = [...new Set(Object.values(plan.sessions).flatMap((s) => s.exercises.map((x) => x.id)))];
+// The lifts of the days the program runs (its rotation), not every day ever defined.
+const programLiftIds = [...new Set(plan.rotation.flatMap((t) => (plan.sessions[t]?.exercises ?? []).map((x) => x.id)))];
 const lifts = Object.fromEntries(programLiftIds.map((id) => {
   const meta = E.exMeta(plan, id);
   const traj = trajectoryOf(id);
@@ -302,8 +303,10 @@ const dossier = {
     version: program.version,
     date: program.date,
     written_by: program.written_by,
-    sessions: Object.fromEntries(Object.entries(plan.sessions).map(([t, s]) => [t, { name: s.name, sets_total: s.exercises.reduce((n, x) => n + x.sets, 0),
-      exercises: s.exercises.map((x) => `${x.id} ${x.sets}×${x.repMin}-${x.repMax}${x.repUnit === 'sec' ? 's' : ''}${x.superset ? ` (superset:${x.superset})` : ''}`) }])),
+    rotation: plan.rotation, // the order of days the app runs
+    phases: plan.phases.map((p) => ({ id: p.id, type: p.type, start: p.start, end: p.end })), // the calendar the app runs
+    sessions: Object.fromEntries(Object.entries(plan.sessions).map(([t, s]) => [t, { name: s.name, in_rotation: plan.rotation.includes(t), sets_total: s.exercises.reduce((n, x) => n + x.sets, 0),
+      exercises: s.exercises.map((x) => `${x.id} ${x.sets}×${x.repMin}-${x.repMax}${x.repUnit === 'sec' ? 's' : ''}${x.superset ? ` (superset:${x.superset})` : ''}${x.note ? ` — "${x.note}"` : ''}`) }])),
     targets: program.targets ?? null,
     exercises_added: Object.keys(program.exercises ?? {}),
     changes,

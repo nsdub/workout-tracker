@@ -8,7 +8,7 @@ import * as engine from '../engine.js';
 // ICONS lives in components.js — util.js has its own smaller set without
 // pencil/warn, and importing from there rendered a literal "undefined".
 import { openSheet, ICONS } from '../components.js';
-import { UNIVERSES } from '../worlds.js';
+import { universeOf } from '../worlds.js';
 
 const repsWord = (x) => (x.repUnit === 'sec' ? 'seconds' : 'reps');
 // The step a lift moves in, in the unit its machine reads — a kg stack is
@@ -19,7 +19,7 @@ const W = (x, w) => fmtWU(w, x.unit ?? 'lb');
 const WU = (x, w) => fmtWUnit(w, x.unit ?? 'lb');
 // The `?.` has to reach `sessions` too — a cached plan without it (a partial
 // or failed load) turned a cross-day card into a thrown render, not a fallback.
-const dayName = (t) => store.plan?.sessions?.[t]?.name ?? t;
+const dayName = (t) => store.livePlan()?.sessions?.[t]?.name ?? store.plan?.sessions?.[t]?.name ?? t;
 // The heaviest weight the card is SHOWING. On a live session card that is the
 // number he dialled in, not the engine's opening bid — quoting rxWeight put a
 // weight in the sentence that appeared nowhere else on screen the moment he
@@ -87,16 +87,26 @@ function repeatDeltas(x) {
 // WHY this number — one plain-English sentence per prescription. Lives here
 // (not in session.js) so the preview and the exercise card always tell the
 // same story; session.js imports this map.
+// When tonight's set count differs from the last visit's, the sentence says
+// so (the strip right above it shows the old count).
+function setCountNote(x, tail = '', whose = 'the planned') {
+  const n = (x.last ?? x.prev)?.sets?.length ?? 0;
+  if (!n || n === x.sets.length || x.bodyweight) return '';
+  return ` ${x.sets.length > n ? `Padded to ${whose} ${x.sets.length} sets (you logged ${n})` : `Cut to ${whose} ${x.sets.length} sets from the ${n} you logged${tail}`}.`;
+}
+
 export const BASIS = {
   // JUST THE REASON. "Set by your trainer in the Jul 22 morning review:" was
   // eight words of identical boilerplate on every single card — a third of
   // the text on screen, saying the same thing seven times. WHO and WHEN are
   // stated ONCE, in the receipt at the top.
-  coach: (x) => `${x.coachRx?.reason ? `“${esc(x.coachRx.reason)}”` : 'Set by your trainer.'}${
-    x.coachRx?.asked ? ` <span class="adj">Capped near what you have already lifted — the ask was ${esc(x.coachRx.asked.map((w) => W(x, w)).join(', '))}.</span>` : ''}`,
-  progress: (x) => x.bump > 0
+  coach: (x) => `${x.coachRx?.reason ? `“${esc(x.coachRx.reason)}”` : 'Set by your trainer.'}${setCountNote(x, '', 'your trainer’s')}`,
+  // A raise over a night with a different set count named the weight and
+  // left the count to be noticed: on 7 Dec he did 4 sets of low leg press,
+  // the card for next time showed 3 under "Up 220 → 230".
+  progress: (x) => (x.bump > 0
     ? `<span class="up">Up <span class="num">${W(x, x.prevTop)}</span> → <span class="num">${W(x, x.prevTop + x.bump)}</span> ${x.unit === 'kg' ? 'kg' : 'lb'}</span> — you hit the top of the rep range on every set${x.srcDate ? ` on ${fmtDate(x.srcDate)}` : ' last time'}.`
-    : `<span class="up">Holding</span> at <span class="num">${WU(x, x.prevTop)}</span>. Keep owning the reps.`,
+    : `<span class="up">Holding</span> at <span class="num">${WU(x, x.prevTop)}</span>. Keep owning the reps.`) + setCountNote(x),
   // "Repeating" must only be said when it is TRUE. The engine reorders sets
   // into performed order, never steps backwards mid-session, and pads a
   // short night up to the planned set count — so the
@@ -132,10 +142,7 @@ export const BASIS = {
   // has said this since v71; silence on the same fact here was the last card
   // that could still change a number without naming the change.
   cross: (x) => {
-    const n = (x.last ?? x.prev)?.sets?.length ?? 0;
-    const count = n && n !== x.sets.length
-      ? ` ${x.sets.length > n ? `Padded back to the planned ${x.sets.length} sets (you logged ${n})` : `Cut to the planned ${x.sets.length} sets from the ${n} you logged, keeping the heaviest`}.`
-      : '';
+    const count = setCountNote(x, ', keeping the heaviest');
     return x.cross
       ? `Raised to <span class="num">${WU(x, topRx(x))}</span> to match what you already did on ${esc(dayName(x.cross.sessionType))} (${fmtDate(x.cross.date)}: <span class="num">${W(x, x.cross.weight)}×${x.cross.reps}</span>). Progress counts wherever it happens.${count}`
       : `Raised to match your latest work on another day.${count}`;
@@ -273,7 +280,7 @@ export function previewSheet(sessionType, { when = null, dateStr = null } = {}) 
   const plan = store.livePlan();
   if (!plan?.sessions[sessionType]) return;
   const { rows, phaseInfo } = previewRows(sessionType, dateStr);
-  const U = UNIVERSES[sessionType];
+  const U = universeOf(sessionType);
   const totalSets = rows.reduce((n, r) => n + r.sets.length, 0);
   const mins = estimateMins(rows);
   // The brief and its flags describe ONE session — the one the trainer wrote
@@ -327,6 +334,8 @@ export function previewSheet(sessionType, { when = null, dateStr = null } = {}) 
             ${tag ? `<span class="pv-tag ${tag.cls}">${esc(tag.txt)}</span>` : ''}
           </div>
           <div class="pv-sets num">${esc(fmtSetLine(r.sets, { repUnit: r.repUnit, bodyweight: r.bodyweight, unit: r.unit }))}${r.unit === 'kg' ? ' <span class="pv-unit">kg</span>' : ''}</div>
+          ${r.cue ? `<div class="pv-why"><b>Trainer:</b> ${esc(r.cue)}</div>` : ''}
+          ${r.sets.some((q) => q.note) ? `<div class="pv-why">${r.sets.map((q, i) => q.note ? `Set ${i + 1}: ${esc(q.note)}` : '').filter(Boolean).join(' · ')}</div>` : ''}
           <div class="pv-why">${BASIS[r.basis]?.(r) ?? ''}</div>
           ${r.last ? `<div class="pv-last">${esc(dayName(r.last.session))} · ${fmtDate(r.last.date)}${r.last.deload ? ' · deload' : ''}${r.last.gym ? ` · @ ${esc(r.last.gym)}` : ''} — <span class="num">${esc(fmtSetLine(r.last.sets, { repUnit: r.repUnit, bodyweight: r.bodyweight, unit: r.unit }))}</span></div>` : ''}
           ${r.other ? `<div class="pv-last">${esc(dayName(r.other.session))} · ${fmtDate(r.other.date)}${r.other.deload ? ' · deload' : ''}${r.other.gym ? ` · @ ${esc(r.other.gym)}` : ''} — <span class="num">${esc(fmtSetLine(r.other.sets, { repUnit: r.repUnit, bodyweight: r.bodyweight, unit: r.unit }))}</span></div>` : ''}

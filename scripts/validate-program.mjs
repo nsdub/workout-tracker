@@ -1,11 +1,18 @@
 #!/usr/bin/env node
 // Gate for data/coach/program.json: the trainer-owned program the app runs.
-// A program file that fails here is never committed. It checks the things a
-// file can be checked for — shape, every lift real and tagged, sane set and
-// rep counts, a complete change log — and the two things that burned this
-// repo: set creep (a per-session cap and the weekly muscle targets) and
-// flip-flopping (a change that walks a slot back within 14 days must cite a
-// session logged AFTER the change it undoes).
+// A program file that fails here is never committed.
+//
+// WHAT THIS GATE MAY CHECK (2026-12-07). The trainer is free: it decides the
+// days, their order, the calendar, the lifts, the sets, the reps, the rest
+// and the loads. His words: it "shouldn't be constrained by rules with
+// respect to exercises or reps or weights or any of this stuff". So nothing
+// here refuses a coaching choice. It refuses only a file the app cannot read
+// or a program that changed without saying so:
+//   - shape the app can render (every lift defined, numbers are numbers,
+//     every day in the rotation exists, phases are dated);
+//   - every change named, with a why he can read (no silent edits).
+// Coaching observations (weekly sets against the trainer's own targets) are
+// printed for the trainer to read, never failed.
 // Usage: node scripts/validate-program.mjs [path] [YYYY-MM-DD]
 import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -26,10 +33,6 @@ let bad = 0;
 const fail = (m) => { console.error(`✗ ${m}`); bad++; };
 const warn = (m) => console.warn(`⚠ ${m}`);
 
-export const SESSION_IDS = ['PushA', 'PullA', 'LegsA', 'PushB', 'PullB', 'LegsB'];
-export const MAX_SETS_PER_SESSION = 28;
-export const REVERSAL_WINDOW_DAYS = 14;
-const CHANGE_KINDS = ['sets', 'swap', 'add', 'remove', 'reorder', 'reprange', 'rest', 'targets', 'retract', 'snapshot', 'rename'];
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 
 let program;
@@ -42,10 +45,53 @@ if (program) {
 
   // ——— sessions ———
   const sessions = program.sessions ?? {};
-  for (const id of SESSION_IDS) if (!sessions[id]?.exercises) fail(`session ${id} is missing — the six ids are fixed (each is a universe)`);
-  for (const id of Object.keys(sessions)) if (!SESSION_IDS.includes(id)) fail(`session "${id}" is not one of ${SESSION_IDS.join(', ')}`);
+  const ids = Object.keys(sessions);
+  if (!ids.length) fail('sessions{} is empty — the app needs at least one day to show');
+  for (const id of ids) if (!E.sessionIdOk(id)) fail(`session id "${id}" must start with a letter, be at most 32 letters, digits, - or _, and not be ${E.RESERVED_SESSION_IDS.join('/')} or a built-in object name like "constructor" (the app would drop it)`);
+
+  // The trainer's own order of days and its own calendar. effectivePlan drops
+  // a malformed one whole, so say exactly why here.
+  if (program.rotation != null) {
+    if (!Array.isArray(program.rotation) || !program.rotation.length) fail('rotation must be a non-empty list of session ids');
+    else for (const id of program.rotation) if (!sessions[id]?.exercises) fail(`rotation names "${id}", which program.sessions does not define`);
+  }
+  if (program.phases != null) {
+    if (!Array.isArray(program.phases) || !program.phases.length) fail('phases must be a non-empty list');
+    else for (const [i, ph] of program.phases.entries()) {
+      if (!ph?.id || !ph?.type) fail(`phases[${i}]: id and type required (type is free text; "deload" makes the app treat it as a deload)`);
+      if (!ISO.test(ph?.start ?? '') || !ISO.test(ph?.end ?? '') || !(ph.start <= ph.end)) fail(`phases[${i}]: start and end must be YYYY-MM-DD with start <= end`);
+    }
+    // No gaps, no overlaps: every night needs exactly one phase.
+    const sorted = program.phases.filter((p) => ISO.test(p?.start ?? '') && ISO.test(p?.end ?? '')).sort((a, b) => a.start.localeCompare(b.start));
+    const next = (d) => new Date(new Date(d + 'T12:00').getTime() + 86400000).toLocaleDateString('sv-SE');
+    for (let i = 1; i < sorted.length; i++) {
+      const a = sorted[i - 1], b = sorted[i];
+      if (b.start <= a.end) fail(`phases "${a.id}" and "${b.id}" overlap (${b.start} ≤ ${a.end})`);
+      else if (b.start !== next(a.end)) fail(`gap between phases "${a.id}" (ends ${a.end}) and "${b.id}" (starts ${b.start}) — every night needs a phase`);
+    }
+    const ids = program.phases.map((p) => p?.id);
+    if (new Set(ids).size !== ids.length) fail('phase ids must be unique');
+    // Logged nights carry phase ids; a plan.json id reused with another type
+    // would silently turn every night logged under it into that kind of week.
+    for (const ph of program.phases) {
+      const signed = plan.phases.find((q) => q.id === ph?.id);
+      if (signed && signed.type !== ph.type) fail(`phase id "${ph.id}" is plan.json's ${signed.type} phase; reusing it as "${ph.type}" would reclassify the nights logged under it — pick a new id`);
+    }
+  }
+  if (program.sessions_per_week != null && !(typeof program.sessions_per_week === 'number' && program.sessions_per_week > 0 && program.sessions_per_week <= 14)) fail('sessions_per_week, when given, is a positive number (how many rotation sessions land in a calendar week)');
 
   const live = E.effectivePlan(plan, [], program);
+  // A night is read through the phase it was banked in. Ids from plan.json's
+  // calendar are always found; an id from an earlier trainer calendar that
+  // this one renamed is not, and a deload night under it would be read at
+  // face value.
+  {
+    const known = new Set([...live.phases, ...plan.phases].map((p) => p.id));
+    const lost = [...new Set(history.filter((e) => e.phase && e.phase !== 'legacy' && !known.has(e.phase)).map((e) => e.phase))];
+    if (lost.length) warn(`logged nights carry phase ids no calendar has any more (${lost.join(', ')}) — keep those ids in phases[] so their nights are read as the kind of week they were`);
+  }
+  const order = live.rotation;
+  for (const id of ids) if (!order.includes(id)) warn(`session "${id}" is defined but not in the rotation — the app will never schedule it (pin it by hand, or add it to rotation)`);
   const catalogue = live.exercises;
   for (const [id, ex] of Object.entries(program.exercises ?? {})) {
     const tag = `exercises.${id}`;
@@ -61,7 +107,7 @@ if (program) {
     if (!Array.isArray(ex?.howto) || ex.howto.length < 2 || !ex.howto.every((s) => typeof s === 'string' && s.trim())) fail(`${tag}: howto needs at least two plain sentences — the card shows them`);
   }
   for (const [id, ex] of Object.entries(catalogue)) {
-    const used = SESSION_IDS.some((s) => (sessions[s]?.exercises ?? []).some((x) => x.id === id));
+    const used = ids.some((s) => (sessions[s]?.exercises ?? []).some((x) => x.id === id));
     if (!used) continue;
     const m = ex?.muscles;
     if (!m || !Array.isArray(m.primary) || !m.primary.length) fail(`${id}: no primary muscles — the weekly table cannot count it`);
@@ -69,66 +115,58 @@ if (program) {
   }
 
   const totals = {};
-  for (const sid of SESSION_IDS) {
+  for (const sid of ids) {
     const list = sessions[sid]?.exercises ?? [];
-    if (!list.length) { fail(`${sid}: no exercises`); continue; }
-    if (!sessions[sid].name) fail(`${sid}: name required`);
+    if (!Array.isArray(list) || !list.length) { fail(`${sid}: no exercises`); continue; }
+    if (!sessions[sid].name) fail(`${sid}: name required (the card's title)`);
     const seen = new Set();
     let n = 0;
     for (const x of list) {
       const tag = `${sid}/${x.id}`;
       if (!catalogue[x.id]) { fail(`${tag}: unknown exercise — add it under "exercises" with name, role, muscles and howto`); continue; }
-      if (seen.has(x.id)) fail(`${tag}: appears twice in one session`);
+      if (seen.has(x.id)) fail(`${tag}: appears twice in one session (the card keys sets by lift id; use a second catalogue id)`);
       seen.add(x.id);
-      if (!Number.isInteger(x.sets) || x.sets < 1 || x.sets > 6) fail(`${tag}: sets must be 1–6 (got ${x.sets})`);
-      const timed = x.repUnit === 'sec' || !!catalogue[x.id]?.timed;
-      const cap = timed ? 600 : (plan.rules?.validation?.maxReps ?? 30);
-      if (!(x.repMin >= 1) || !(x.repMax >= x.repMin) || x.repMax > cap) fail(`${tag}: rep range ${x.repMin}–${x.repMax} is not sane${timed ? ' (seconds)' : ''}`);
-      if (x.rest != null && !(x.rest >= 30 && x.rest <= 300)) fail(`${tag}: rest ${x.rest}s is outside 30–300`);
+      if (!Number.isInteger(x.sets) || x.sets < 1) fail(`${tag}: sets must be a whole number ≥ 1 (got ${x.sets})`);
+      if (!Number.isInteger(x.repMin) || !Number.isInteger(x.repMax) || x.repMin < 1 || x.repMax < x.repMin) fail(`${tag}: repMin/repMax must be whole numbers with 1 ≤ repMin ≤ repMax (got ${x.repMin}–${x.repMax})`);
+      if (x.rest != null && !(typeof x.rest === 'number' && x.rest >= 0)) fail(`${tag}: rest must be seconds (got ${x.rest})`);
       if (x.superset && !list.some((y) => y !== x && y.superset === x.superset)) fail(`${tag}: superset "${x.superset}" has no partner in ${sid}`);
-      if (catalogue[x.id]?.timed && x.repUnit !== 'sec') fail(`${tag}: a timed hold must carry repUnit "sec"`);
-      if (!catalogue[x.id]?.timed && x.repUnit === 'sec') fail(`${tag}: repUnit "sec" on a rep movement`);
-      // Alternates (7 Dec): the lifts the card offers when this slot's machine
-      // is taken or a joint hurts. Optional per slot, but each must be a real
-      // lift that trains the slot's first muscle, and never the slot itself.
+      if (x.repUnit != null && x.repUnit !== 'sec') fail(`${tag}: repUnit is "sec" or absent (got "${x.repUnit}")`);
+      if (catalogue[x.id]?.timed && x.repUnit !== 'sec') warn(`${tag}: a timed hold without repUnit "sec" — the card will say reps`);
+      if (x.note != null && typeof x.note !== 'string') fail(`${tag}: note must be text (the card shows it as the trainer's cue)`);
       if (x.alternates != null) {
         if (!Array.isArray(x.alternates)) fail(`${tag}: alternates must be a list of exercise ids`);
-        else {
-          for (const a of x.alternates) {
-            if (!catalogue[a]) fail(`${tag}: alternate "${a}" is not in the catalogue — add it under "exercises"`);
-            else if (a === x.id) fail(`${tag}: a slot cannot be its own alternate`);
-            else if (catalogue[a]?.muscles?.primary?.[0] !== catalogue[x.id]?.muscles?.primary?.[0]) warn(`${tag}: alternate "${a}" trains ${catalogue[a]?.muscles?.primary?.[0]}, the slot trains ${catalogue[x.id]?.muscles?.primary?.[0]}`);
-          }
-          if (x.alternates.length > 3) fail(`${tag}: at most three alternates — he picks one between sets`);
+        else for (const a of x.alternates) {
+          if (!catalogue[a]) fail(`${tag}: alternate "${a}" is not in the catalogue — add it under "exercises"`);
+          else if (a === x.id) fail(`${tag}: a slot cannot be its own alternate`);
         }
-      } else warn(`${tag}: no alternates — when this machine is taken the card can only offer same-muscle catalogue lifts`);
+      }
       n += x.sets ?? 0;
     }
     totals[sid] = n;
-    if (n > MAX_SETS_PER_SESSION) fail(`${sid}: ${n} hard sets — the cap is ${MAX_SETS_PER_SESSION}. This is the set creep the review exists to stop.`);
   }
 
-  // ——— machine steps per gym (7 Dec) ———
-  // { "<gym>": { "<exercise-id>": <lb step> } }, from his readouts in
-  // gyms.json. The app climbs that lift by the step and lands on its grid.
+  // ——— machine steps per gym ———
+  // { "<gym>": { "<exercise-id>": <lb step> } }. The app climbs that lift by
+  // the step and lands on its grid.
   if (program.gym_steps != null) {
     if (typeof program.gym_steps !== 'object' || Array.isArray(program.gym_steps)) fail('gym_steps must be { gym: { exercise: lb } }');
     else for (const [g, steps] of Object.entries(program.gym_steps)) {
       for (const [id, v] of Object.entries(steps ?? {})) {
         if (!catalogue[id]) fail(`gym_steps.${g}.${id}: not in the catalogue`);
-        if (!(typeof v === 'number' && v > 0 && v <= 50)) fail(`gym_steps.${g}.${id}: step must be a number of pounds, 0–50 (got ${v})`);
+        if (!(typeof v === 'number' && v > 0)) fail(`gym_steps.${g}.${id}: step must be a positive number of pounds (got ${v})`);
       }
     }
   }
 
-  // ——— weekly muscle sets vs the trainer's own targets ———
+  // ——— weekly muscle sets vs the trainer's own targets (information only) ———
   const weekly = E.plannedWeeklyByMuscle(live);
   const targets = program.targets ?? {};
   for (const m of E.MUSCLES) {
     const t = targets[m];
-    if (!t || !(t.min >= 0) || !(t.max >= t.min)) { fail(`targets.${m}: min/max required for every muscle`); continue; }
-    if (weekly[m] < t.min) warn(`${m}: ${weekly[m]} weekly sets planned, below the target floor ${t.min}`);
-    if (weekly[m] > t.max) warn(`${m}: ${weekly[m]} weekly sets planned, above the target ceiling ${t.max}`);
+    if (t == null) continue;
+    if (!(t.min >= 0) || !(t.max >= t.min)) { fail(`targets.${m}: min/max must be numbers with min <= max`); continue; }
+    if (weekly[m] < t.min) warn(`${m}: ${weekly[m]} weekly sets planned, under your own target ${t.min}`);
+    if (weekly[m] > t.max) warn(`${m}: ${weekly[m]} weekly sets planned, over your own target ${t.max}`);
   }
 
   // ——— the change log ———
@@ -137,12 +175,10 @@ if (program) {
   for (const [i, c] of changes.entries()) {
     const tag = `changes[${i}]`;
     if (!ISO.test(c.date ?? '')) fail(`${tag}: date missing`);
-    if (!CHANGE_KINDS.includes(c.kind)) fail(`${tag}: kind must be one of ${CHANGE_KINDS.join('|')}`);
+    if (typeof c.kind !== 'string' || !c.kind.trim()) fail(`${tag}: kind required (free text: sets, swap, add, remove, reorder, reprange, rest, rotation, phases, …)`);
     if (!Number.isInteger(c.version)) fail(`${tag}: version required`);
     if (typeof c.why !== 'string' || c.why.trim().length < 20) fail(`${tag}: why must be a real sentence — it is what he reads`);
-    if (!Array.isArray(c.evidence)) fail(`${tag}: evidence[] required (may be empty only on historical rows)`);
-    if (c.version === program.version && c.kind !== 'snapshot' && !c.evidence.length) fail(`${tag}: a change made in this version must cite the logged sessions it is based on`);
-    if (c.session && !SESSION_IDS.includes(c.session)) fail(`${tag}: session "${c.session}"`);
+    if (c.evidence != null && !Array.isArray(c.evidence)) fail(`${tag}: evidence, when given, is a list of logged session paths`);
     if (c.exercise && !catalogue[c.exercise] && c.kind !== 'remove' && c.kind !== 'swap' && c.kind !== 'retract') fail(`${tag}: exercise "${c.exercise}" is not in the catalogue`);
     if (c.kind === 'swap' && !c.after?.id) fail(`${tag}: a swap names the replacement in after.id`);
   }
@@ -155,21 +191,23 @@ if (program) {
   try {
     const prevRaw = execFileSync('git', ['-C', root, 'show', 'HEAD:data/coach/program.json'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
     const prev = JSON.parse(prevRaw);
-    const moved = JSON.stringify(prev.sessions) !== JSON.stringify(program.sessions)
-      || JSON.stringify(prev.targets) !== JSON.stringify(program.targets)
-      || JSON.stringify(prev.exercises ?? {}) !== JSON.stringify(program.exercises ?? {});
+    const same = (k) => JSON.stringify(prev[k] ?? null) === JSON.stringify(program[k] ?? null);
+    const moved = !['sessions', 'targets', 'exercises', 'rotation', 'phases', 'gym_steps', 'sessions_per_week'].every(same);
     if (moved && !(program.version > prev.version)) fail(`the program changed but version did not move past the committed v${prev.version}`);
     if (!moved && program.version !== prev.version) fail(`version moved to v${program.version} but nothing in the program changed — a version is a change`);
     if (moved) {
       const todays = changes.filter((c) => c.version === program.version);
       if (!todays.length) fail('the program changed and no change entry carries the new version');
       // Every slot that differs must be named by a change entry.
-      for (const sid of SESSION_IDS) {
+      if (!same('rotation') && !todays.some((c) => c.kind === 'rotation')) fail('the order of days (rotation) changed and no change entry of kind "rotation" says so');
+      if (!same('phases') && !todays.some((c) => c.kind === 'phases')) fail('the calendar (phases) changed and no change entry of kind "phases" says so');
+      for (const sid of new Set([...Object.keys(prev.sessions ?? {}), ...ids])) {
         const a = Object.fromEntries((prev.sessions?.[sid]?.exercises ?? []).map((x) => [x.id, x]));
         const b = Object.fromEntries((sessions[sid]?.exercises ?? []).map((x) => [x.id, x]));
         for (const id of new Set([...Object.keys(a), ...Object.keys(b)])) {
           if (JSON.stringify(a[id] ?? null) === JSON.stringify(b[id] ?? null)) continue;
-          const named = todays.some((c) => c.session === sid && (c.exercise === id || c.after?.id === id));
+          const wholeDay = !prev.sessions?.[sid] || !sessions[sid]; // the day itself was added or dropped
+          const named = todays.some((c) => c.session === sid && (c.exercise === id || c.after?.id === id || (wholeDay && !c.exercise && !c.after?.id)));
           if (!named) fail(`${sid}/${id} changed in this version and no change entry names it — a silent edit is the thing he cannot forgive`);
         }
         const orderA = (prev.sessions?.[sid]?.exercises ?? []).map((x) => x.id).filter((id) => b[id]).join(',');
@@ -177,24 +215,6 @@ if (program) {
         if (orderA !== orderB && !todays.some((c) => c.session === sid && ['reorder', 'swap', 'add', 'remove'].includes(c.kind))) {
           fail(`${sid}: the order of lifts changed and no change entry says so`);
         }
-      }
-    }
-    // ——— REVERSAL GUARD ———
-    // A change that moves a slot back toward where it stood inside the window
-    // must cite a session logged after the change it reverses. "Reasoning
-    // harder is not a fact" (rule 4): leg curl went 3→4→3, split squat 2→3→2,
-    // lateral raise 4→3→4, reverse pec deck 3→2→3 inside eight days.
-    const since = new Date(new Date(today + 'T12:00').getTime() - REVERSAL_WINDOW_DAYS * 86400000).toLocaleDateString('sv-SE');
-    const recent = changes.filter((c) => c.version < program.version && c.date >= since && c.exercise);
-    for (const c of changes.filter((x) => x.version === program.version && x.exercise)) {
-      const prior = recent.filter((r) => r.exercise === c.exercise && r.session === c.session && r.kind === c.kind);
-      for (const r of prior) {
-        const undoes = JSON.stringify(c.after) === JSON.stringify(r.before) || (c.kind === 'add' && r.kind === 'add') || (c.kind === 'remove' && r.kind === 'remove');
-        const reverse = c.kind === 'sets' && r.after?.sets != null && c.after?.sets != null && r.before?.sets != null
-          && Math.sign(c.after.sets - r.after.sets) === -Math.sign(r.after.sets - r.before.sets);
-        if (!undoes && !reverse) continue;
-        const cited = (c.evidence ?? []).some((ev) => String(ev).slice(0, 10) > r.date);
-        if (!cited) fail(`${c.session}/${c.exercise}: this ${c.kind} walks back the ${r.kind} of ${r.date} (${REVERSAL_WINDOW_DAYS}-day window) and cites no session logged after it — a reversal needs new evidence, not a new opinion`);
       }
     }
   } catch (e) {

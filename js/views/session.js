@@ -5,7 +5,7 @@ import { store } from '../store.js';
 import * as engine from '../engine.js';
 import { flushQueue, checkConnection, pullRemote, importSeedBundle } from '../github.js';
 import { numpadSheet, optionSheet, confirmSheet, openSheet, toast, showRestTimer, hideRestTimer, restBellAt, burstAt, flashCard, prOverlay, ICONS } from '../components.js';
-import { UNIVERSES, applyWorld, universeOf, worldDef, pickWorld, returnWorld, NEUTRAL_COPY } from '../worlds.js';
+import { applyWorld, universeOf, worldDef, pickWorld, returnWorld, NEUTRAL_COPY } from '../worlds.js';
 import { sfx } from '../audio.js';
 import { BASIS, previewSheet, provenance, provenanceText, coachSetAside, setAsideText, coachExtras } from './preview.js';
 import { changeLine, openProgramSheet } from '../program.js';
@@ -77,7 +77,7 @@ export function render(el) {
   root = el;
   if (!store.plan) { applyWorld('sb'); return renderSetup(); }
   const today = todayStr();
-  const phaseInfo = engine.phaseForDate(store.plan, today, store.settings.phaseOverride);
+  const phaseInfo = engine.phaseForDate(store.livePlan(), today, store.settings.phaseOverride);
   ensureDraft(today, phaseInfo);
   // Tonight is already in the books and nothing is in progress: the night is
   // BANKED. No auto-built tomorrow-dated-today draft, no burned world draw.
@@ -267,7 +267,7 @@ function ensureDraft(today, phaseInfo) {
     // The same goes for the trainer's numbers. A night built while the review
     // still applied (v88 had no phase test, so a lock printed deload loads)
     // kept them after the phase test landed, because its phase id never moved.
-    const dateInfo = engine.phaseForDate(store.plan, d.date, store.settings.phaseOverride);
+    const dateInfo = engine.phaseForDate(store.livePlan(), d.date, store.settings.phaseOverride);
     const datePhase = dateInfo.phase?.id ?? null;
     if (!sheetOpen && !d.reopened
       && ((d.phase ?? null) !== datePhase || (d.coachApplied ?? null) !== coachApplies(d.date, dateInfo))) {
@@ -289,14 +289,26 @@ function ensureDraft(today, phaseInfo) {
     // rebuild that kept its old session type. That world goes back in the
     // pool and the steered session draws its own, announced like any first
     // open. A night he chose himself (deliberate) is never redirected.
-    const steered = engine.nextSession(store.plan, store.history, { override: store.settings.dayOverride, coach: store.coach, today });
+    const steered = engine.nextSession(store.livePlan(), store.history, { override: store.settings.dayOverride, coach: store.coach, today });
     if (d.date === today && !touched && !sheetOpen && !d.reopened && !d.deliberate
-      && steered !== d.session_type && store.plan.sessions[steered]) {
+      && steered !== d.session_type && store.livePlan().sessions[steered]) {
       if (d.world) returnWorld(d.session_type, d.world);
       store.saveDraft(buildDraft(today, steered, phaseInfo));
       focusIdx = null;
       announceWorld = true;
       return steered;
+    }
+    // The trainer's new program dropped the day of an untouched draft (even
+    // one he picked by hand): there is nothing left to build it from, so it
+    // follows the program to tonight's day. A touched draft keeps its work.
+    if (d.date === today && !touched && !sheetOpen && !d.reopened && !store.livePlan().sessions[d.session_type]) {
+      const lp = store.livePlan();
+      const next = lp.sessions[steered] ? steered : lp.rotation[0];
+      if (d.world) returnWorld(d.session_type, d.world);
+      store.saveDraft(buildDraft(today, next, phaseInfo));
+      focusIdx = null;
+      announceWorld = true;
+      return next;
     }
     if (d.date === today && !touched && !sheetOpen && !d.reopened && (d.coachStamp ?? null) !== coachStamp()) {
       const fresh = buildDraft(today, d.session_type, phaseInfo, d.world ?? null);
@@ -323,7 +335,7 @@ function ensureDraft(today, phaseInfo) {
     if (d) store.clearDraft(); // the stale clean draft's world was refunded above
     return null;
   }
-  const type = engine.nextSession(store.plan, store.history, { override: store.settings.dayOverride, coach: store.coach, today: todayStr() });
+  const type = engine.nextSession(store.livePlan(), store.history, { override: store.settings.dayOverride, coach: store.coach, today: todayStr() });
   store.saveDraft(buildDraft(today, type, phaseInfo));
   focusIdx = null;
   announceWorld = true;
@@ -341,9 +353,9 @@ function renderBanked(today, phaseInfo) {
   const worldKey = `banked:${entry.session_type}:${entry.world ?? ''}`;
   root.classList.toggle('no-entrance', worldKey === lastWorldKey);
   lastWorldKey = worldKey;
-  const sessionName = store.plan.sessions[entry.session_type]?.name ?? entry.session_type;
-  const nextType = engine.nextSession(store.plan, store.history, { override: store.settings.dayOverride, coach: store.coach, today: todayStr() });
-  const nextName = store.plan.sessions[nextType]?.name ?? nextType;
+  const sessionName = store.livePlan()?.sessions[entry.session_type]?.name ?? store.plan?.sessions?.[entry.session_type]?.name ?? entry.session_type;
+  const nextType = engine.nextSession(store.livePlan(), store.history, { override: store.settings.dayOverride, coach: store.coach, today: todayStr() });
+  const nextName = store.livePlan().sessions[nextType]?.name ?? nextType;
   root.onclick = null;
   root.innerHTML = `
     <header class="world-head">
@@ -377,14 +389,14 @@ function renderBanked(today, phaseInfo) {
 // written for the kind of phase in force (engine.prescribe's own test).
 const coachApplies = (date, phaseInfo) => !!store.coach
   && engine.coachFresh(store.history, store.coach, date)
-  && engine.coachPhaseMatches(store.plan, store.coach, phaseInfo);
+  && engine.coachPhaseMatches(store.livePlan(), store.coach, phaseInfo);
 const coachStamp = () => `${store.coach?.generated_at ?? store.coach?.date ?? ''}|p${store.program?.version ?? 0}`;
 
 function buildDraft(date, sessionType, phaseInfo, world = null) {
   // livePlan = the signed program plus every structural change the athlete
   // has accepted, so an approved swap or removal is in tonight's session.
   const plan = store.livePlan();
-  const session = plan.sessions[sessionType];
+  const session = plan.sessions[sessionType] ?? { exercises: [] }; // a day the program no longer has builds empty, never throws
   const exercises = session.exercises.map((slot) => {
     const rx = engine.prescribe(plan, store.history, sessionType, slot, phaseInfo, store.coach);
     // THIS day's last visit — the visit the prescription was actually built
@@ -403,11 +415,11 @@ function buildDraft(date, sessionType, phaseInfo, world = null) {
     // re-saved) and then the strip describes a night the prescription never saw.
     const strip = (perf) => perf ? {
       date: perf.entry.date,
-      day: store.plan.sessions[perf.entry.session_type]?.name ?? perf.entry.session_type,
+      day: store.livePlan()?.sessions[perf.entry.session_type]?.name ?? store.plan?.sessions?.[perf.entry.session_type]?.name ?? perf.entry.session_type,
       sets: engine.performedOrder(perf.ex.sets),
       gym: perf.entry.gym ?? null, // where that night was lifted, if the app knew
       as: perf.ex.as && !engine.sameLiftName(perf.ex.as, perf.ex.name) ? perf.ex.as : null, // what he did in the slot that night
-      tag: store.plan.phases.find((p) => p.id === perf.entry.phase)?.type === 'deload' ? 'deload' : null,
+      tag: (store.livePlan().phases.find((p) => p.id === perf.entry.phase) ?? store.plan.phases.find((p) => p.id === perf.entry.phase))?.type === 'deload' ? 'deload' : null,
     } : null;
     const prev = strip(sameDay);
     const other = strip(otherDay);
@@ -436,7 +448,10 @@ function buildDraft(date, sessionType, phaseInfo, world = null) {
       // rxWeight/rxReps: the engine's own prescription, kept per set so
       // validateSet can grant it immunity AND so an edit is detectable — a
       // weight the user dialed in must never be silently overwritten.
-      sets: rx.sets.map((s) => ({ weight: s.weight, reps: s.reps, rxWeight: s.weight, rxReps: s.reps, done: false })),
+      // The trainer's own words on the slot (a tempo, a pause, "to failure")
+      // and on single sets ("drop set"). Shown on the card as written.
+      cue: typeof slot.note === 'string' && slot.note.trim() ? slot.note.trim() : null,
+      sets: rx.sets.map((s) => ({ weight: s.weight, reps: s.reps, rxWeight: s.weight, rxReps: s.reps, ...(s.note ? { rxNote: s.note } : {}), done: false })),
     };
   });
   return {
@@ -478,7 +493,7 @@ export function rebaseDraft() {
   // A session the live plan no longer describes has nothing to rebuild from;
   // leaving the night alone beats throwing it away.
   if (!store.livePlan()?.sessions?.[d.session_type]) return { held: true };
-  const phaseInfo = engine.phaseForDate(store.plan, d.date, store.settings.phaseOverride);
+  const phaseInfo = engine.phaseForDate(store.livePlan(), d.date, store.settings.phaseOverride);
   // Same date, same session, SAME WORLD: a fresh draw here would burn a world
   // out of the pool mid-night and swap the stage he is looking at.
   const fresh = buildDraft(d.date, d.session_type, phaseInfo, d.world ?? null);
@@ -537,7 +552,7 @@ export function rebaseDraft() {
 
 function switchSession(type) {
   const today = todayStr();
-  const phaseInfo = engine.phaseForDate(store.plan, today, store.settings.phaseOverride);
+  const phaseInfo = engine.phaseForDate(store.livePlan(), today, store.settings.phaseOverride);
   hideRestTimer();
   // Leaving a clean draft returns its unseen world to the pool — switching
   // universes back and forth must not burn through the deck. A reopened
@@ -689,8 +704,9 @@ function whyBlock(x) {
 function renderWorldScreen(draft, phaseInfo) {
   const U = universeOf(draft.session_type);
   const W = worldDef(draft.session_type, draft.world);
-  const session = store.plan.sessions[draft.session_type];
-  const isNext = engine.nextSession(store.plan, store.history, { override: store.settings.dayOverride, coach: store.coach, today: todayStr() }) === draft.session_type;
+  // A reopened night of a day the trainer has since dropped still renders.
+  const session = store.livePlan().sessions[draft.session_type] ?? store.plan?.sessions?.[draft.session_type] ?? { name: draft.session_type, exercises: [] };
+  const isNext = engine.nextSession(store.livePlan(), store.history, { override: store.settings.dayOverride, coach: store.coach, today: todayStr() }) === draft.session_type;
   const phase = phaseInfo.phase;
   // A reopened night REPLACES its banked entry, so the header wears that
   // night's original chronological number — never history.length + 1, which
@@ -736,6 +752,15 @@ function renderWorldScreen(draft, phaseInfo) {
   // Trainer flags carry `who`, not a "Trainer: " stamp baked into the text —
   // the bar prepends the attribution to its ONE line, and the briefing groups
   // them under one header instead of printing the same word seven times.
+  // Who set tonight's numbers in a deload/calibration week: the trainer's
+  // overrides stand as written; every other lift is on the app's arithmetic.
+  const weekNotice = (title, rule, short) => {
+    const loaded = draft.exercises.filter((e) => e.basis !== 'bodyweight');
+    const byTrainer = loaded.filter((e) => e.basis === 'coach').length;
+    if (!byTrainer) return `${title} — ${rule}`;
+    if (byTrainer === loaded.length) return `${title} — your trainer set every lift’s numbers tonight`;
+    return `${title} — your trainer set ${byTrainer} of ${loaded.length} lifts; the rest are on ${short}`;
+  };
   const noticeList = [
     ...coachFlags.filter((f) => f.kind === 'pain').map((f) => ({ p: 0, k: 'coach', who: 'trainer', ic: 'warn', txt: f.note ?? 'check this before you lift' })),
     unseen.length ? { p: 1, k: 'program', ic: 'pencil', who: 'trainer', changes: unseen,
@@ -749,24 +774,33 @@ function renderWorldScreen(draft, phaseInfo) {
     // lift the review does not set. Say so while it differs from the calendar.
     (() => {
       if (!phaseInfo.override || !phase) return null;
-      const cal = engine.phaseForDate(store.plan, draft.date).phase;
+      const cal = engine.phaseForDate(store.livePlan(), draft.date).phase;
       if (!cal || cal.id === phase.id) return null;
       const pkt0 = store.coach;
-      const inForce = !!pkt0 && engine.coachFresh(store.history, pkt0, draft.date) && engine.coachPhaseMatches(store.plan, pkt0, phaseInfo);
+      const inForce = !!pkt0 && engine.coachFresh(store.history, pkt0, draft.date) && engine.coachPhaseMatches(store.livePlan(), pkt0, phaseInfo);
       const tail = inForce ? 'The trainer’s review still sets tonight’s numbers.'
         : phase.type === 'deload' && pkt0 && engine.coachFresh(store.history, pkt0, draft.date) ? 'A lock to a deload sets the trainer’s review aside: tonight is the lighter week.'
           : 'No fresh trainer review tonight, so the numbers come from the app’s rules for the locked phase.';
       return { p: 2, k: 'lock', ic: 'gauge', txt: `Phase locked by hand to ${phase.name}; the calendar says ${cal.name}. ${tail} Tap the phase tag to go back to Automatic.` };
     })(),
-    streak >= 6 ? { p: 3, k: 'streak', ic: 'moon', txt: `${streak} straight nights — take the rest day. The rotation pauses, nothing is lost.` } : null,
+    // Rest is the trainer's call when its review is in force (2026-12-07);
+    // the six-night nudge is the app's own fallback for when it is not.
+    streak >= 6 && !draft.coachApplied ? { p: 3, k: 'streak', ic: 'moon', txt: `${streak} straight nights — take the rest day. The rotation pauses, nothing is lost.` } : null,
     isNext ? null : { p: 4, k: 'offrot', ic: 'compass', txt: 'Off the rotation tonight — allowed. Days get pushed, never skipped.' },
-    phase?.type === 'deload' ? { p: 5, k: 'deload', ic: 'snowflake', txt: 'Deload week — target −20% load (rounded down to each lift’s own step), 60% sets, 4+ RIR' } : null,
-    phase?.type === 'calibration' ? { p: 5, k: 'cal', ic: 'gauge', txt: 'Calibration week — seeds at ~90%, rounded down to each lift’s own step' } : null,
+    // The deload/calibration arithmetic below is the APP's rule. When the
+    // trainer's review sets tonight, its numbers stand as written and the
+    // notice must not promise a cut they do not make.
+    phase?.type === 'deload' ? { p: 5, k: 'deload', ic: 'snowflake', txt: weekNotice('Deload week', 'target −20% load (rounded down to each lift’s own step), 60% sets, 4+ RIR', 'the deload’s −20% load and 60% sets') } : null,
+    phase?.type === 'calibration' ? { p: 5, k: 'cal', ic: 'gauge', txt: weekNotice('Calibration week', 'seeds at ~90%, rounded down to each lift’s own step', 'seeds at ~90%') } : null,
     // Array#sort is stable, so packet order survives within a rank.
   ].filter(Boolean).sort((a, b) => (a.p ?? 9) - (b.p ?? 9));
   const topNotice = noticeList[0];
 
-  const repRange = `${x.repMin === x.repMax ? x.repMin : `${x.repMin}–${x.repMax}`}`;
+  // The trainer writes reps set by set (a pyramid, a drop set, 5s then 20s);
+  // when it set this lift tonight, the label is its numbers, not the slot's
+  // nominal range.
+  const coachReps = x.basis === 'coach' ? [...new Set(x.sets.map((q) => q.rxReps).filter((r) => r != null))] : [];
+  const repRange = coachReps.length ? coachReps.join('/') : `${x.repMin === x.repMax ? x.repMin : `${x.repMin}–${x.repMax}`}`;
   const repUnitTxt = x.repUnit === 'sec' ? 'sec' : 'reps';
   // The unit this machine reads in and what he actually does in the slot at
   // THIS gym — both his own facts, both one tap to change on the card.
@@ -820,6 +854,7 @@ function renderWorldScreen(draft, phaseInfo) {
         <button class="chipper note-chip${x.logNote ? ' has' : ''}" id="ex-note" data-oi="${focusIdx}">${x.logNote ? `${ICONS.pencil} note` : `${ICONS.pencil} add note`}</button>
         ${x.adhoc ? '' : `<button class="chipper swap-chip${as ? ' has' : ''}" id="ex-swap" data-oi="${focusIdx}">⇄ ${as ? 'swapped' : 'taken? swap'}</button>`}
       </div>
+      ${x.cue ? `<div class="basis-line trainer-cue"><b>Trainer:</b> ${esc(x.cue)}</div>` : ''}
       ${trainerWhy(x, draft.session_type)}
       ${(() => {
         const p = supersetPartner(draft, x);
@@ -854,7 +889,8 @@ function renderWorldScreen(draft, phaseInfo) {
       ${cur ? `
       <div class="console" id="console">
         <div class="striker"></div>
-        <div class="c-target"><b>Set ${curIdx + 1} of ${x.sets.length}</b> · target ${repRange} ${repUnitTxt}</div>
+        <div class="c-target"><b>Set ${curIdx + 1} of ${x.sets.length}</b> · target ${coachReps.length && cur.rxReps != null ? cur.rxReps : repRange} ${repUnitTxt}</div>
+        ${cur.rxNote ? `<div class="basis-line set-cue"><b>This set:</b> ${esc(cur.rxNote)}</div>` : ''}
         <!-- EVERY set's target for this lift, not just the one you're on.
              Logged sets strike through, the current one is boxed — so "what
              am I doing on this exercise tonight" is answered on the card
@@ -1113,7 +1149,10 @@ export function spreadWeight(x, rest, lb) {
 
 function editValue(x, s, si, field) {
   const isW = field === 'weight';
-  const repTxt = x.repMin === x.repMax ? `${x.repMin}` : `${x.repMin}–${x.repMax}`;
+  // The trainer's ask for this set when its review set the lift; the slot's
+  // nominal range otherwise (same rule as the console's target).
+  const repTxt = x.basis === 'coach' && s.rxReps != null ? `${s.rxReps}`
+    : x.repMin === x.repMax ? `${x.repMin}` : `${x.repMin}–${x.repMax}`;
   const unitTxt = x.repUnit === 'sec' ? 'seconds' : 'reps';
   const unit = unitOf(x.id);
   const later = x.sets.slice(si + 1).filter((q) => !q.done && !q.skipped);
@@ -1206,8 +1245,8 @@ function logSet(x, s, U) {
   // Hand validateSet the context it needs to be fair: the current phase (a
   // deload weight is light ON PURPOSE) and the engine's own prescription
   // (the app must never call its own number a typo).
-  const phase = store.plan.phases.find((p) => p.id === store.draft.phase) ?? null;
-  const warnings = engine.validateSet(store.plan, store.history, x.id, s.weight ?? 0, s.reps, { phase, prescribed: s.rxWeight ?? null });
+  const phase = store.livePlan().phases.find((p) => p.id === store.draft.phase) ?? null;
+  const warnings = engine.validateSet(store.livePlan(), store.history, x.id, s.weight ?? 0, s.reps, { phase, prescribed: s.rxWeight ?? null, prescribedReps: s.rxReps ?? null });
   s.warn = warnings.length ? warnings.map((w) => w.msg).join(' — ') : null;
   s.warnDismissed = false;
   s.pr = !warnings.length && !x.adhoc && s.reps >= 1 && bestBefore > 0 && (s.weight ?? 0) > bestBefore;
@@ -1329,7 +1368,8 @@ export function howtoSheet(exId) {
   const ex = store.draft?.exercises.find((x) => x.id === exId);
   const name = meta?.name ?? ex?.name ?? exId;
   const as = asOf(exId);
-  const range = ex ? (ex.repMin === ex.repMax ? `${ex.repMin}` : `${ex.repMin}–${ex.repMax}`) : null;
+  const coachReps = ex?.basis === 'coach' ? [...new Set(ex.sets.map((q) => q.rxReps).filter((r) => r != null))] : [];
+  const range = ex ? (coachReps.length ? coachReps.join('/') : ex.repMin === ex.repMax ? `${ex.repMin}` : `${ex.repMin}–${ex.repMax}`) : null;
   const unit = ex?.repUnit === 'sec' ? 'sec' : 'reps';
   const wu = unitOf(exId);
   openSheet(`
@@ -1419,7 +1459,7 @@ function briefingSheet() {
       <button class="opt" id="chip-bw">Bodyweight<span class="hint num">${d.bodyweight ? `${fmtW(d.bodyweight)} lb` : 'log it'}</span></button>
       <button class="opt" id="chip-notes">Field notes<span class="hint">${d.notes ? '●' : '+'}</span></button>
       <button class="opt" id="chip-cardio">Conditioning<span class="hint">${conditioningToday() ? '● logged today' : '+ log'}</span></button>
-      <button class="opt" id="switch-session">Swap the day<span class="hint">${esc(store.plan.sessions[d.session_type].name)}</span></button>
+      <button class="opt" id="switch-session">Swap the day<span class="hint">${esc(store.livePlan().sessions[d.session_type]?.name ?? store.plan?.sessions?.[d.session_type]?.name ?? d.session_type)}</span></button>
       <button class="opt" id="chip-gym">Gym<span class="hint">${gymName() ? esc(gymName()) : 'not set'}</span></button>
     </div>
     <div class="sub" style="margin:14px 0 6px">Who set tonight’s numbers</div>
@@ -1430,7 +1470,7 @@ function briefingSheet() {
       const c = store.coach;
       const fresh = !!c && engine.coachFresh(store.history, c, d.date)
         && (!c.session_expected || c.session_expected === d.session_type);
-      const setAside = coachSetAside(store.plan, c, engine.phaseForDate(store.plan, d.date, store.settings.phaseOverride));
+      const setAside = coachSetAside(store.livePlan(), c, engine.phaseForDate(store.livePlan(), d.date, store.settings.phaseOverride));
       const p = provenance(d.exercises.map((x) => ({ basis: x.basis, name: x.name })), c, fresh, setAside);
       // ONE line, not an essay. The full trainer brief used to be dumped here
       // whole — several hundred words in a sheet you open to check a weight.
@@ -1516,14 +1556,15 @@ export function gymSheet() {
 }
 
 function switchSheet() {
-  const nextType = engine.nextSession(store.plan, store.history, { override: store.settings.dayOverride, coach: store.coach, today: todayStr() });
+  const nextType = engine.nextSession(store.livePlan(), store.history, { override: store.settings.dayOverride, coach: store.coach, today: todayStr() });
   const dirty = store.draft?.exercises.some((x) => x.sets.some((s) => s.done));
   const lastByType = {};
   for (const e of store.history) lastByType[e.session_type] = e.date;
   optionSheet({
     title: 'Pick a universe',
-    options: store.plan.rotation.map((t) => ({
-      label: `${store.plan.sessions[t].name} — ${UNIVERSES[t].name}`,
+    // every day the program defines, rotation first (a trainer's off-rotation day included)
+    options: (() => { const lp = store.livePlan(); return [...lp.rotation, ...Object.keys(lp.sessions).filter((t) => !lp.rotation.includes(t))]; })().map((t) => ({
+      label: `${store.livePlan().sessions[t].name} — ${universeOf(t)?.name}`,
       hint: t === nextType ? 'Next up' : lastByType[t] ? `Last ${fmtDate(lastByType[t])}` : '',
       selected: t === store.draft?.session_type,
       value: t,
@@ -1533,7 +1574,7 @@ function switchSheet() {
       if (dirty) {
         confirmSheet({
           title: 'Leave this universe?',
-          body: `Switching to ${esc(store.plan.sessions[opt.value].name)} drops tonight’s logged sets.`,
+          body: `Switching to ${esc(store.livePlan().sessions[opt.value].name)} drops tonight’s logged sets.`,
           confirmLabel: 'Switch', danger: true,
           onConfirm: () => switchSession(opt.value),
         });
@@ -1727,11 +1768,11 @@ function addExerciseSheet() {
         const past = engine.lastPerformanceAnywhere(store.history, id);
         const prev = past ? {
           date: past.entry.date,
-          day: store.plan.sessions[past.entry.session_type]?.name ?? past.entry.session_type,
+          day: store.livePlan()?.sessions[past.entry.session_type]?.name ?? store.plan?.sessions?.[past.entry.session_type]?.name ?? past.entry.session_type,
           sets: engine.performedOrder(past.ex.sets),
           gym: past.entry.gym ?? null,
           as: past.ex.as && !engine.sameLiftName(past.ex.as, past.ex.name) ? past.ex.as : null,
-          tag: store.plan.phases.find((p) => p.id === past.entry.phase)?.type === 'deload' ? 'deload' : null,
+          tag: (store.livePlan().phases.find((p) => p.id === past.entry.phase) ?? store.plan.phases.find((p) => p.id === past.entry.phase))?.type === 'deload' ? 'deload' : null,
         } : null;
         const top = past ? engine.topSet(past.ex.sets) : null;
         store.draft.exercises.push({
@@ -1739,7 +1780,7 @@ function addExerciseSheet() {
           basis: past ? 'repeat' : 'verify',
           note: past ? null : 'Added tonight — set the weight you use',
           prevTop: top?.weight ?? null, logNote: null, bump: 0, stalled: false,
-          inc: engine.increment(store.plan, id) || 5,
+          inc: engine.increment(store.livePlan(), id) || 5,
           prev, other: null, srcDate: past?.entry.date ?? null,
           sets: Array.from({ length: sets }, () => ({
             weight: top?.weight ?? null, reps: top?.reps ?? 10, done: false,

@@ -116,17 +116,28 @@ export function creditSets(plan, id, n) {
 
 const addInto = (acc, part) => { for (const [k, v] of Object.entries(part)) acc[k] = (acc[k] ?? 0) + v; return acc; };
 
-// What one pass through the rotation PLANS per muscle. Six sessions on a
-// 6-on-1-off rotation is one calendar week, so this is the "weekly sets"
-// number the review quotes — and the validator recomputes it from the
-// program so the number on screen cannot drift from the program it claims
-// to describe.
+// How many sessions of the rotation land in one calendar week. The trainer
+// may say (`sessions_per_week` in the program); otherwise the app's own
+// projection holds: one rest day after each pass, so six days are one week
+// and a four-day rotation runs 4 × 7/5 = 5.6 sessions a week.
+export function sessionsPerWeek(plan) {
+  const len = (plan.rotation ?? Object.keys(plan.sessions)).length || 1;
+  return typeof plan.sessionsPerWeek === 'number' && plan.sessionsPerWeek > 0 ? plan.sessionsPerWeek : len * 7 / (len + 1);
+}
+const weekFactor = (plan) => sessionsPerWeek(plan) / ((plan.rotation ?? Object.keys(plan.sessions)).length || 1);
+
+// What the rotation PLANS per muscle per calendar week: one pass through the
+// rotation, scaled to sessions per week (exactly one pass for six days with
+// a rest day). This is the "weekly sets" number the review quotes — and the
+// validator recomputes it from the program so the number on screen cannot
+// drift from the program it claims to describe.
 export function plannedWeeklyByMuscle(plan) {
   const acc = Object.fromEntries(MUSCLES.map((m) => [m, 0]));
   for (const type of plan.rotation ?? Object.keys(plan.sessions)) {
     for (const slot of plan.sessions[type]?.exercises ?? []) addInto(acc, creditSets(plan, slot.id, slot.sets));
   }
-  for (const k of Object.keys(acc)) acc[k] = Math.round(acc[k] * 10) / 10;
+  const f = weekFactor(plan);
+  for (const k of Object.keys(acc)) acc[k] = Math.round(acc[k] * f * 10) / 10;
   return acc;
 }
 
@@ -143,6 +154,8 @@ export function directWeeklyByMuscle(plan) {
       for (const m of exMeta(plan, slot.id)?.muscles?.primary ?? []) if (m in acc) acc[m] += slot.sets ?? 0;
     }
   }
+  const f = weekFactor(plan);
+  if (f !== 1) for (const k of Object.keys(acc)) acc[k] = Math.round(acc[k] * f * 10) / 10;
   return acc;
 }
 
@@ -234,6 +247,13 @@ export function nativeSlot(plan, id) {
 // session templates. decisions.json is an append-only ledger, so order is the
 // whole meaning: it is what makes a retraction say "undo what I said before"
 // instead of "veto this slot forever".
+// A session id is a storage key and a world key: never one of the app's two
+// non-workout spaces ('sb' the Atlas, 'cb' Mission Control), never a name an
+// ordinary object already answers to ('constructor', 'toString', …).
+export const RESERVED_SESSION_IDS = ['sb', 'cb'];
+export const sessionIdOk = (k) => typeof k === 'string' && /^[A-Za-z][A-Za-z0-9_-]{0,31}$/.test(k)
+  && !RESERVED_SESSION_IDS.includes(k) && !(k in Object.prototype);
+
 export function effectivePlan(plan, decisions = [], program = null) {
   // THE PROGRAM FILE WINS. When the trainer has written data/coach/program.json
   // its sessions ARE the program and the decisions ledger is history (program
@@ -241,13 +261,14 @@ export function effectivePlan(plan, decisions = [], program = null) {
   // said yes to is lost). Lifts the trainer added to the catalogue overlay
   // plan.json's; a lift defined in both keeps the program's entry.
   if (program && program.sessions && typeof program.sessions === 'object') {
-    // A day the program does not restate keeps the plan's template, so a
-    // partial file degrades to the signed program rather than to a blank
-    // night (the validator still demands all six before a commit).
-    const sessions = { ...plan.sessions };
+    // The program's days ARE the days (2026-12-07). Until then a day the
+    // program left out kept plan.json's template, so a day the trainer
+    // dropped came back as the signed version of it. A plan.json day of the
+    // same id still lends its fields (the program's win).
+    const sessions = {};
     let any = false;
     for (const [k, s] of Object.entries(program.sessions)) {
-      if (!Array.isArray(s?.exercises)) continue;
+      if (!Array.isArray(s?.exercises) || !sessionIdOk(k)) continue;
       sessions[k] = { ...(plan.sessions?.[k] ?? {}), ...s, exercises: s.exercises.map((x) => ({ ...x })) };
       any = true;
     }
@@ -258,8 +279,28 @@ export function effectivePlan(plan, decisions = [], program = null) {
       for (const [id, x] of Object.entries(program.exercises ?? {})) {
         if (x && typeof x === 'object') exercises[id] = { ...(plan.exercises[id] ?? {}), ...x };
       }
+      // The trainer owns the shape of the training, not only its contents
+      // (2026-12-07, his words: the trainer "has the freedom to decide
+      // whatever the trainer wants", and the app must "ingest the training
+      // regime"). So the program may also name its own days and their order
+      // (`rotation`: any session ids it defines) and its own calendar
+      // (`phases`: same shape as plan.json's). Malformed ones are ignored,
+      // never half-applied: the validator says why.
+      const own = Array.isArray(program.rotation) && program.rotation.length
+        && program.rotation.every((id) => sessions[id]) ? [...program.rotation] : null;
+      // No (valid) rotation of its own: the signed order, minus days the
+      // program does not have, plus the program's new days at the end.
+      const kept = (plan.rotation ?? []).filter((id) => sessions[id]);
+      const rotation = own ?? [...kept, ...Object.keys(sessions).filter((id) => !kept.includes(id))];
+      const ISO = /^\d{4}-\d{2}-\d{2}$/;
+      const phases = Array.isArray(program.phases) && program.phases.length
+        && program.phases.every((p) => p && p.id && p.type && ISO.test(p.start ?? '') && ISO.test(p.end ?? '') && p.start <= p.end)
+        ? program.phases.map((p) => ({ name: p.id, ...p })).sort((x, y) => x.start.localeCompare(y.start)) : null;
       return {
         ...plan, sessions, exercises, programVersion: program.version ?? null,
+        rotation,
+        ...(typeof program.sessions_per_week === 'number' && program.sessions_per_week > 0 ? { sessionsPerWeek: program.sessions_per_week } : {}),
+        ...(phases ? { phases, signedPhases: plan.phases } : {}),
         ...(program.gym_steps && typeof program.gym_steps === 'object' ? { gymSteps: program.gym_steps } : {}),
       };
     }
@@ -386,9 +427,18 @@ export function effectivePlan(plan, decisions = [], program = null) {
 export function phaseForDate(plan, dateStr, overrideId = null) {
   const phases = plan.phases;
   let phase = overrideId ? phases.find((p) => p.id === overrideId) : null;
+  // A lock naming a phase the live calendar no longer has is no lock.
+  if (overrideId && !phase) overrideId = null;
   if (!phase) {
     phase = phases.find((p) => dateStr >= p.start && dateStr <= p.end);
     if (!phase && dateStr > phases[phases.length - 1].end) phase = phases[phases.length - 1];
+    // The trainer's own calendar (effectivePlan keeps the signed one as
+    // signedPhases): a date before its first phase is read from the signed
+    // calendar, and a date in a gap between two of its phases continues the
+    // phase that started last. The validator fails gaps; this keeps the card
+    // honest if one slips through.
+    if (!phase && plan.signedPhases && dateStr < phases[0].start) phase = plan.signedPhases.find((p) => dateStr >= p.start && dateStr <= p.end) ?? null;
+    if (!phase && dateStr > phases[0].start) phase = [...phases].reverse().find((p) => p.start <= dateStr) ?? null;
   }
   // `date` rides along so downstream (coach freshness) can judge age against
   // the night being prescribed rather than against wall-clock "now".
@@ -421,10 +471,13 @@ export function rotationNext(plan, history, override = null) {
   if (override && plan.sessions?.[override]) return override;
   const rot = plan.rotation;
   const sorted = sortedHistory(history);
-  const last = sorted[sorted.length - 1];
+  // The order continues from the last day that IS in the rotation: an extra
+  // day the trainer steered (or he pinned) off the rotation must not restart
+  // the cycle at day one. A rotation none of whose days were ever logged (a
+  // new split) starts at its first day.
+  const last = [...sorted].reverse().find((e) => rot.includes(e.session_type));
   if (!last) return rot[0];
-  const i = rot.indexOf(last.session_type);
-  return rot[(i + 1) % rot.length];
+  return rot[(rot.indexOf(last.session_type) + 1) % rot.length];
 }
 
 // Which session tonight actually is, in order of authority: the athlete's
@@ -603,13 +656,20 @@ export function progressionMet(sets, repMax) {
   return sets.length > 0 && sets.every((s) => s.reps >= repMax);
 }
 
+// Logged nights carry the id of the phase they were banked in. When the
+// trainer writes its own calendar, older nights still carry plan.json's ids,
+// so a night's phase is looked up in BOTH calendars (effectivePlan keeps the
+// signed one as `signedPhases`), and the history fence (calibration start)
+// always comes from the signed calendar: a new calendar must never erase the
+// nights before it.
 function deloadPhaseIds(plan) {
-  return plan.phases.filter((p) => p.type === 'deload').map((p) => p.id);
+  return [...plan.phases, ...(plan.signedPhases ?? [])].filter((p) => p.type === 'deload').map((p) => p.id);
 }
 
 function calibrationStart(plan) {
-  const c = plan.phases.find((p) => p.type === 'calibration');
-  return c ? c.start : plan.phases[0].start;
+  const cal = plan.signedPhases ?? plan.phases;
+  const c = cal.find((p) => p.type === 'calibration');
+  return c ? c.start : cal[0].start;
 }
 
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
@@ -679,9 +739,8 @@ export function crossDayBest(plan, history, sessionType, slot, afterDate = null)
 // The daily trainer agent commits data/coach/latest.json. Its overrides drive
 // the prefills ONLY while the review is fresh — the moment a session is
 // logged that the trainer hasn't seen, every override expires and the
-// standing rules take back over (and the UI says so). The engine never
-// trusts the packet blindly: weights are capped near what this lift has
-// actually demonstrated.
+// standing rules take back over (and the UI says so). While fresh, the
+// trainer's sets land exactly as written (2026-12-07: the trainer is free).
 
 // A packet is fresh only while BOTH hold: nothing has been logged that the
 // trainer hasn't seen, AND it isn't stale by the calendar. Without the age
@@ -731,27 +790,6 @@ function coachOverrideFor(coach, sessionType, exId) {
   return coach?.overrides?.find?.((o) => o.exercise === exId && (!o.session || o.session === sessionType)) ?? null;
 }
 
-// Ceiling for a coach-prescribed weight: two honest steps above the best top
-// set this lift has shown since calibration (deloads excluded), or above the
-// seed when it hasn't been logged yet. A trainer can hold or cut without
-// limit; a runaway raise gets clamped.
-function coachCap(plan, history, slot, inc) {
-  const since = calibrationStart(plan);
-  const skip = deloadPhaseIds(plan);
-  let base = 0;
-  for (const e of sortedHistory(history)) {
-    if (e.date < since || skip.includes(e.phase)) continue;
-    const ex = e.exercises.find((x) => x.id === slot.id);
-    const t = ex && topSet(ex.sets);
-    if (t && t.weight > base) base = t.weight;
-  }
-  if (!base && slot.seed != null) base = slot.seed;
-  if (!base) return Infinity;
-  // the step AT that weight: a 60 lb dumbbell shrug steps in 5s, not 2.5s
-  const step = increment(plan, slot.id, base) || inc;
-  return roundW(base + 2 * step);
-}
-
 // The one weight a prescription asks on every set (see prescribe).
 export function workingWeight(sets, repMin) {
   const performed = (sets ?? []).filter((q) => q.weight > 0 && q.reps > 0);
@@ -774,7 +812,7 @@ export function prescribe(plan, history, sessionType, slot, phaseInfo, coach = n
   const meta = exMeta(plan, slot.id);
   const nSets = phase?.type === 'deload' ? Math.max(1, Math.round(slot.sets * (phase.setFactor ?? 0.6))) : slot.sets;
   const mk = (w, r) => Array.from({ length: nSets }, () => ({ weight: w, reps: r }));
-  // The trainer's word comes first — but only fresh and capped.
+  // The trainer's word comes first, while the review is fresh.
   // Bodyweight slots USED to be excluded here on the grounds that there was
   // "nothing to prescribe but reps". There is: the plank went 60s → 45s and
   // the recovery seat wrote "your card will still say 60 because I cannot set
@@ -786,30 +824,15 @@ export function prescribe(plan, history, sessionType, slot, phaseInfo, coach = n
     const shaped = o && Array.isArray(o.sets) && o.sets.length && o.sets.every((s) => s.reps > 0
       && (meta.bodyweight ? (s.weight ?? 0) === 0 : s.weight > 0));
     if (shaped) {
-      const cap = coachCap(plan, history, slot, inc);
-      // A REP ceiling must not be applied to SECONDS. The plan's own plank is
-      // 2 × 60 sec; clamping it at maxReps (30) made a 60-second hold
-      // inexpressible — the trainer would have asked for 45 and the card would
-      // have printed 30.
-      const maxReps = slot.repUnit === 'sec'
-        ? Math.max(600, slot.repMax ?? 0)
-        : (plan.rules?.validation?.maxReps ?? 30);
-      // In a deload week the app's own notice bar promises ~60% of the sets.
-      // A packet restoring the full count would make that notice false, so the
-      // deload's set budget wins over the trainer's count (its weights don't).
-      const askSets = o.sets.slice(0, phase?.type === 'deload' ? nSets : slot.sets + 2);
-      // A bodyweight slot carries no load, so there is no weight ceiling to
-      // cap against — only the hold or the rep count.
-      const sets = askSets.map((s) => ({
-        weight: meta.bodyweight ? 0 : Math.min(cap, s.weight),
-        reps: clamp(Math.round(s.reps), 1, maxReps),
+      // AS WRITTEN. Until 7 Dec the app capped a raise at two steps over his
+      // best, clamped reps at 30, cut the set count to the deload budget and
+      // to the slot's count + 2. Each was the app second-guessing the trainer;
+      // he wants the trainer free and the app to carry out what it wrote.
+      const sets = o.sets.map((s) => ({
+        weight: meta.bodyweight ? 0 : s.weight,
+        reps: Math.round(s.reps),
+        ...(typeof s.note === 'string' && s.note.trim() ? { note: s.note.trim() } : {}),
       }));
-      // If the safety cap moved the trainer's number, the card
-      // MUST say so — otherwise it quotes a reason for 50 while prefilling
-      // 50.5, and the athlete is reading a justification for a weight that is
-      // not on screen.
-      const asked = sets.some((s, i) => s.weight !== askSets[i].weight)
-        ? askSets.map((s) => s.weight) : null;
       return {
         sets,
         basis: 'coach',
@@ -817,7 +840,6 @@ export function prescribe(plan, history, sessionType, slot, phaseInfo, coach = n
         coach: {
           reason: o.reason ?? null,
           date: coach.date ?? coach.reviewed_through ?? null,
-          asked,
           // the panel's disagreement on THIS lift, if the room split on it
           dissent: coach.dissent?.find?.((d) => d.exercise === slot.id) ?? null,
         },
@@ -937,7 +959,7 @@ export function prescribe(plan, history, sessionType, slot, phaseInfo, coach = n
   // breakdown waiting to happen.
   const rungs = grow && meta.compound === true && work.every((q) => q.reps >= slot.repMax + 2) ? 2 : 1;
   const jump = (workW != null ? increment(plan, slot.id, workW) : inc) * rungs;
-  const lastPhase = plan.phases.find((p) => p.id === last.entry.phase);
+  const lastPhase = plan.phases.find((p) => p.id === last.entry.phase) ?? plan.signedPhases?.find((p) => p.id === last.entry.phase);
   const fromCalibration = lastPhase?.type === 'calibration';
   // Progressing out of calibration returns at least to the seed, but only if
   // the calibration top actually landed at its reduced ask.
@@ -1025,6 +1047,7 @@ export function previewSession(plan, history, sessionType, phaseInfo, coach = nu
       bump: rx.increment ?? 0,
       pct: rx.pct ?? null,
       note: rx.note ?? null,
+      cue: typeof slot.note === 'string' && slot.note.trim() ? slot.note.trim() : null, // the trainer's words on the slot
       cross: rx.cross ?? null,
       coachRx: rx.coach ?? null,
       srcDate: rx.source?.date ?? null,
@@ -1171,10 +1194,12 @@ const loadFactorOf = (phase) => {
   return 1;
 };
 
-export function validateSet(plan, history, exId, weight, reps, { phase = null, prescribed = null } = {}) {
+export function validateSet(plan, history, exId, weight, reps, { phase = null, prescribed = null, prescribedReps = null } = {}) {
   const warnings = [];
   const meta = exMeta(plan, exId);
-  if (reps > (plan.rules.validation.maxReps ?? 30)) {
+  // The reps the trainer asked for are never a typo, and seconds on a timed
+  // hold are not reps (2026-12-07: a 50-rep set is the trainer's call).
+  if (!meta.timed && reps !== prescribedReps && reps > (plan.rules.validation.maxReps ?? 30)) {
     warnings.push({ code: 'reps', msg: `${reps} reps — check the entry` });
   }
   if (!meta.bodyweight && (weight === 0 || weight == null)) {
@@ -1195,7 +1220,7 @@ export function validateSet(plan, history, exId, weight, reps, { phase = null, p
       // each top set is read through ITS OWN phase's factor, so a 140 lb
       // deload single stands in the average as the 175 lb lift it represents;
       // legacy/unknown phases pass through at face value.
-      if (t) tops.push(t.weight / loadFactorOf(plan.phases.find((q) => q.id === e.phase)));
+      if (t) tops.push(t.weight / loadFactorOf(plan.phases.find((q) => q.id === e.phase) ?? plan.signedPhases?.find((q) => q.id === e.phase)));
     }
     if (tops.length >= 3) {
       const avg = tops.reduce((a, b) => a + b, 0) / tops.length;

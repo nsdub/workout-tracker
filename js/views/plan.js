@@ -14,7 +14,7 @@ import * as engine from '../engine.js';
 import { flushQueue, pullRemote } from '../github.js';
 import { optionSheet, confirmSheet, openSheet, toast, ICONS } from '../components.js';
 import { connectSheet, handleSeedFile, rebaseDraft } from './session.js';
-import { applyWorld, UNIVERSES, returnWorld } from '../worlds.js';
+import { applyWorld, universeOf, returnWorld } from '../worlds.js';
 import { sfx } from '../audio.js';
 import { pushStatus, enablePush, disablePush } from '../push.js';
 import { previewSheet, coachSetAside } from './preview.js';
@@ -27,7 +27,7 @@ const PHASE_HUE = { calibration: '#3adcc8', build: '#ffd24a', deload: '#8f6fdc',
 export function render(el) {
   root = el;
   applyWorld('cb');
-  const plan = store.plan;
+  const plan = store.livePlan();
   if (!plan) return renderEmpty();
 
   const today = todayStr();
@@ -81,7 +81,7 @@ function commandDeck(plan, info, today) {
   const dials = `
     <div class="mc-dials">
       <div class="mc-dial"><b class="num">${showDays}</b><i>days to ${esc(show.label)}</i></div>
-      <div class="mc-dial"><b class="num">${last7}<u>/${plan.rotation.length}</u></b><i>nights this week</i></div>
+      <div class="mc-dial"><b class="num">${last7}<u>/${Math.round(engine.sessionsPerWeek(plan))}</u></b><i>nights this week</i></div>
     </div>`;
 
   if (!info.phase) {
@@ -196,13 +196,20 @@ function flightPlan(plan, today) {
   const banked = [...store.history].reverse().find((e) => e.date === today && !e.supplemental);
   if (banked) {
     const t = banked.session_type;
-    rows.push(`<div class="mc-day done" style="--c:${UNIVERSES[t]?.swatch ?? '#8a9ac8'}"><span class="mc-day-l">Today</span><span class="mc-day-s">${esc(plan.sessions[t]?.name ?? t)}</span><span class="mc-day-ok">✓ banked</span></div>`);
+    rows.push(`<div class="mc-day done" style="--c:${universeOf(t)?.swatch ?? '#8a9ac8'}"><span class="mc-day-l">Today</span><span class="mc-day-s">${esc(plan.sessions[t]?.name ?? t)}</span><span class="mc-day-ok">✓ banked</span></div>`);
     d = 1;
   }
   let idx = plan.rotation.indexOf(next);
+  if (idx < 0) {
+    // Tonight is off the rotation (a trainer steer or his pin): show it, then
+    // carry on from where the rotation itself stands.
+    rows.push(`<div class="mc-day tappable" role="button" tabindex="0" data-t="${esc(next)}" data-when="${esc(label(d))}" data-date="${dateOf(d)}" style="--c:${universeOf(next)?.swatch ?? '#8a9ac8'}"><span class="mc-day-l">${label(d)}</span><span class="mc-day-s">${esc(plan.sessions[next]?.name ?? next)}</span><span class="mc-day-go">${ICONS.chevR}</span></div>`);
+    d++;
+    idx = Math.max(0, plan.rotation.indexOf(engine.rotationNext(plan, store.history)));
+  }
   while (rows.length < 7) {
     const t = plan.rotation[idx];
-    rows.push(`<div class="mc-day tappable" role="button" tabindex="0" data-t="${t}" data-when="${esc(label(d))}" data-date="${dateOf(d)}" style="--c:${UNIVERSES[t].swatch}"><span class="mc-day-l">${label(d)}</span><span class="mc-day-s">${esc(plan.sessions[t]?.name ?? t)}</span><span class="mc-day-go">${ICONS.chevR}</span></div>`);
+    rows.push(`<div class="mc-day tappable" role="button" tabindex="0" data-t="${t}" data-when="${esc(label(d))}" data-date="${dateOf(d)}" style="--c:${universeOf(t)?.swatch}"><span class="mc-day-l">${label(d)}</span><span class="mc-day-s">${esc(plan.sessions[t]?.name ?? t)}</span><span class="mc-day-go">${ICONS.chevR}</span></div>`);
     if (idx === plan.rotation.length - 1 && rows.length < 7) {
       d++;
       rows.push(`<div class="mc-day rest"><span class="mc-day-l">${label(d)}</span><span class="mc-day-s dim">${ICONS.moon} rest day</span></div>`);
@@ -239,9 +246,9 @@ function hangar(plan) {
     <h3>The hangar</h3>
     <div class="mc-tiles" id="mc-tiles">
       ${plan.rotation.map((t) => `
-      <button class="mc-tile" data-t="${t}" style="--c:${UNIVERSES[t].swatch}">
+      <button class="mc-tile" data-t="${t}" style="--c:${universeOf(t)?.swatch}">
         <b>${esc(plan.sessions[t]?.name ?? t)}</b>
-        <i>${esc(UNIVERSES[t].name)}</i>
+        <i>${esc(universeOf(t)?.name)}</i>
       </button>`).join('')}
     </div>
   </div>`;
@@ -281,7 +288,7 @@ function campaignCard(plan, info, today) {
 // The full map, in a sheet: the campaign as a winding orbit trail, every
 // phase a planet, the show a ringed giant at the end of the line.
 function starMapSheet() {
-  const plan = store.plan;
+  const plan = store.livePlan();
   const today = todayStr();
   const info = engine.phaseForDate(plan, today, store.settings.phaseOverride);
   const show = plan.show || { date: '2027-03-01', label: 'the show' };
@@ -377,7 +384,7 @@ function wire(plan, info) {
 // OFF THE PLAN — a hand-written version of that sentence has been wrong
 // twice (fictional 2.5 lb cable grid; silently omitted 7.5 lb machines).
 function rulebookSheet() {
-  const plan = store.plan;
+  const plan = store.livePlan();
   const stall = plan.rules.stall.sessions;
   openSheet(`
     <h2>The rulebook</h2>
@@ -567,7 +574,7 @@ export function phaseOverrideSheet(info) {
     sub: 'Phases normally advance by calendar',
     options: [
       { label: 'Automatic (by date)', selected: !store.settings.phaseOverride, value: null },
-      ...store.plan.phases.map((p) => ({
+      ...store.livePlan().phases.map((p) => ({
         label: p.name,
         hint: `${fmtDate(p.start)} – ${fmtDate(p.end)}`,
         selected: store.settings.phaseOverride === p.id,
@@ -590,8 +597,8 @@ function applyPhaseOverride(value, label = '') {
   // Say it where he is looking: a fresh review written for another kind of
   // phase stops setting the numbers the moment the lock lands.
   const today = todayStr();
-  const info = engine.phaseForDate(store.plan, today, value);
-  const aside = engine.coachFresh(store.history, store.coach, today) && coachSetAside(store.plan, store.coach, info);
+  const info = engine.phaseForDate(store.livePlan(), today, value);
+  const aside = engine.coachFresh(store.history, store.coach, today) && coachSetAside(store.livePlan(), store.coach, info);
   toast(value ? `Locked: ${label}${aside ? ' — trainer’s numbers set aside' : ''}` : 'Back to automatic');
 }
 
@@ -600,7 +607,7 @@ function applyPhaseOverride(value, label = '') {
 // never changes a weight, and the pin is consumed the moment a night banks
 // (store.upsertEntry), so the order continues from what was actually done.
 export function dayOverrideSheet() {
-  const plan = store.plan;
+  const plan = store.livePlan();
   const auto = engine.rotationNext(plan, store.history); // what Automatic picks
   const lastByType = {};
   for (const e of engine.sortedHistory(store.history)) lastByType[e.session_type] = e.date;
@@ -609,7 +616,9 @@ export function dayOverrideSheet() {
     sub: 'The order continues from whatever you log',
     options: [
       { label: `Automatic — next is ${plan.sessions[auto]?.name ?? auto}`, selected: !store.settings.dayOverride, value: null },
-      ...plan.rotation.map((t) => ({
+      // Every day the program defines, rotation first: a day the trainer left
+      // out of the rotation can still be pinned by hand.
+      ...[...plan.rotation, ...Object.keys(plan.sessions).filter((t) => !plan.rotation.includes(t))].map((t) => ({
         label: plan.sessions[t]?.name ?? t,
         hint: t === auto ? 'Next up' : lastByType[t] ? `Last ${fmtDate(lastByType[t])}` : 'Never logged',
         selected: store.settings.dayOverride === t,

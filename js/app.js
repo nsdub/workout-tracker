@@ -35,8 +35,8 @@ function renderStatus() {
   const el = $('#hud-status');
   let phaseTxt = 'no plan';
   if (store.plan) {
-    const info = phaseForDate(store.plan, todayStr(), store.settings.phaseOverride);
-    phaseTxt = info.phase ? `${info.phase.name} · W${info.week}` : `starts ${store.plan.phases[0].start.slice(5).replace('-', '/')}`;
+    const info = phaseForDate(store.livePlan(), todayStr(), store.settings.phaseOverride);
+    phaseTxt = info.phase ? `${info.phase.name} · W${info.week}` : `starts ${store.livePlan().phases[0].start.slice(5).replace('-', '/')}`;
   }
   // Built ONCE, then updated in place — rebuilding innerHTML on every store
   // notification reset the pending-blink phase and re-attached listeners.
@@ -45,7 +45,7 @@ function renderStatus() {
     el.innerHTML = `
       <button class="tag" id="phase-tag"></button>
       <button class="sync" id="sync-tag" aria-label="sync"><i></i></button>`;
-    $('#phase-tag').onclick = () => { if (store.plan) board.phaseOverrideSheet(phaseForDate(store.plan, todayStr(), store.settings.phaseOverride)); };
+    $('#phase-tag').onclick = () => { if (store.plan) board.phaseOverrideSheet(phaseForDate(store.livePlan(), todayStr(), store.settings.phaseOverride)); };
     $('#sync-tag').onclick = async () => {
       // No token → open the connect sheet right here, not a toast pointing at a
       // control two hops away at the bottom of the Mission deck.

@@ -11,6 +11,8 @@
 //      is no "minor" bucket (CLAUDE.md, the findings rule).
 //   3. The packet's `changes_today` is exactly what program.json gained in
 //      this version — the sheet he reads and the program he runs agree.
+// It checks truth, never coaching (2026-12-07): a claim with no citation is
+// shown as ⚠ for the trainer to weigh; a citation that does not resolve fails.
 // Usage: node scripts/verify-review.mjs [YYYY-MM-DD]
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -28,6 +30,7 @@ const history = readdirSync(join(root, 'data/history'))
 
 let bad = 0;
 const fail = (msg) => { console.error(`✗ ${msg}`); bad++; };
+const warn = (msg) => console.warn(`⚠ ${msg}`);
 const pkt = JSON.parse(readFileSync(join(root, 'data/coach/latest.json'), 'utf8'));
 if (pkt.date !== date) fail(`latest.json is dated ${pkt.date}, expected ${date}`);
 
@@ -65,16 +68,16 @@ const review = pkt.review ?? {};
 for (const [m, r] of Object.entries(review.muscles ?? {})) {
   checkAll(`review.muscles.${m}`, r);
   // A verdict that says the muscle is under- or over-served must point at nights, not at a feeling.
-  if (['raise', 'cut', 'rotate'].includes(r?.verdict) && !(r.evidence ?? []).length) fail(`review.muscles.${m}: a "${r.verdict}" verdict cites no evidence`);
+  if (r?.acts === true && !(r.evidence ?? []).length) warn(`review.muscles.${m}: "${r.verdict}" (acts) cites no logged night`);
 }
 for (const [id, r] of Object.entries(review.lifts ?? {})) {
   checkAll(`review.lifts.${id}`, r);
-  if (r?.trend && r.trend !== 'unlogged' && r.trend !== 'new' && !(r.evidence ?? []).length) fail(`review.lifts.${id}: trend "${r.trend}" with no night cited`);
+  if (r?.trend && !/unlogged|new|never/i.test(r.trend) && !(r.evidence ?? []).length) warn(`review.lifts.${id}: trend "${r.trend}" with no night cited`);
 }
 if (review.block) checkAll('review.block', review.block);
 for (const [i, c] of (pkt.changes_today ?? []).entries()) {
   checkAll(`changes_today[${i}]`, c);
-  if (c.kind !== 'snapshot' && !(c.evidence ?? []).length) fail(`changes_today[${i}] (${c.kind} ${c.exercise ?? ''}): a program change must cite the sessions it rests on`);
+  if (c.kind !== 'snapshot' && !(c.evidence ?? []).length) warn(`changes_today[${i}] (${c.kind} ${c.exercise ?? ''}): cites no logged night`);
 }
 for (const [i, d] of (pkt.deferred ?? []).entries()) checkAll(`deferred[${i}]`, d);
 

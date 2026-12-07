@@ -813,30 +813,35 @@ ok('a packet that names no phase is read by its date', () => {
   assert.equal(E.coachPhaseMatches(plan, coach, E.phaseForDate(plan, '2026-07-22', 'deload3')), false);
   assert.equal(E.coachPhaseMatches(plan, coach, mesoNow), true);
 });
-ok('a runaway coach raise is capped two honest steps above proven work', () => {
-  // best face-pull since calibration: 25. Cap = two 5 lb steps up = 35.
+ok('a big coach raise lands exactly as written — the trainer is not capped', () => {
+  // 2026-12-07: the trainer is free. No cap above proven work, no rep ceiling,
+  // no set budget. What it writes is what the card asks for.
   const h = [...history, mkEntry('2026-07-21', 'PullB', 'face-pulls', mkSets(25, 15, 2))];
   const coach = coachPkt([{ exercise: 'face-pulls', sets: mkSets(60, 15, 2) }]);
   const rx = E.prescribe(plan, h, 'PullB', slot('PullB', 'face-pulls'), mesoNow, coach);
   assert.equal(rx.basis, 'coach');
-  assert.equal(rx.sets[0].weight, 35);
-  assert.deepEqual(rx.coach.asked, [60, 60]); // the card says what was asked
+  assert.deepEqual(rx.sets.map((q) => q.weight), [60, 60]);
 });
-ok('a kg override from the trainer is capped in kg steps too', () => {
+ok('a kg override from the trainer lands as written', () => {
   const live = E.applyGymProfile(plan, { 'face-pulls': { unit: 'kg' } });
   const h = [...history, mkEntry('2026-07-21', 'PullB', 'face-pulls', mkSets(E.roundW(E.toLb(10)), 15, 2))];
   const coach = coachPkt([{ exercise: 'face-pulls', sets: mkSets(E.toLb(30), 15, 2) }]);
   const rx = E.prescribe(live, h, 'PullB', slot('PullB', 'face-pulls'), mesoNow, coach);
   assert.equal(rx.basis, 'coach');
-  assert.equal(Math.round(E.toKg(rx.sets[0].weight) * 100) / 100, 15); // 10 + 2 × 2.5 kg
+  assert.equal(Math.round(E.toKg(rx.sets[0].weight) * 100) / 100, 30);
 });
-ok('coach weights land as written; reps clamp to the validation ceiling', () => {
+ok('coach weights, reps, set count and set notes land as written', () => {
   const h = [...history, mkEntry('2026-07-21', 'PullB', 'face-pulls', mkSets(25, 15, 2))];
-  const coach = coachPkt([{ exercise: 'face-pulls', sets: [{ weight: 24, reps: 15 }, { weight: 24, reps: 99 }] }]);
+  const coach = coachPkt([{ exercise: 'face-pulls', sets: [
+    { weight: 24, reps: 15 }, { weight: 24, reps: 50, note: 'drop set to failure' },
+    { weight: 20, reps: 20 }, { weight: 20, reps: 20 }, { weight: 15, reps: 25 }, { weight: 15, reps: 25 }, { weight: 10, reps: 30 },
+  ] }]);
   const rx = E.prescribe(plan, h, 'PullB', slot('PullB', 'face-pulls'), mesoNow, coach);
-  assert.equal(rx.sets[0].weight, 24); // whatever the trainer wrote, no stack to snap to
-  assert.equal(rx.sets[1].reps, 30);
-  assert.equal(rx.coach.asked, null);
+  assert.equal(rx.sets.length, 7, 'no set budget');
+  assert.equal(rx.sets[0].weight, 24);
+  assert.equal(rx.sets[1].reps, 50, 'no rep ceiling');
+  assert.equal(rx.sets[1].note, 'drop set to failure');
+  assert.equal(rx.sets[0].note, undefined);
 });
 ok('a session-scoped override never leaks onto another day; unscoped applies anywhere', () => {
   const h = [...history, mkEntry('2026-07-20', 'PushB', 'face-pulls', mkSets(25, 15, 2))];
@@ -1210,6 +1215,7 @@ ok('weekly sets per muscle: primary counts 1, secondary ½, untagged counts noth
   const tagged = {
     ...plan,
     rotation: ['PushA', 'LegsA'],
+    sessionsPerWeek: 2, // one pass a week: this test is about the crediting, not the scaling
     sessions: {
       PushA: { name: 'Push A', exercises: [{ id: 'bench-x', sets: 4 }, { id: 'untagged-x', sets: 3 }] },
       LegsA: { name: 'Legs A', exercises: [{ id: 'squat-x', sets: 3 }] },
@@ -1241,6 +1247,7 @@ ok('weekly sets per muscle: primary counts 1, secondary ½, untagged counts noth
 
 ok('direct weekly sets count primaries only — one convention can be checked against the other', () => {
   const tagged = {
+    sessionsPerWeek: 2, // one pass a week: this test is about the convention, not the scaling
     sessions: { PushA: { name: 'Push A', exercises: [{ id: 'bench-x', sets: 4 }] }, PullA: { name: 'Pull A', exercises: [{ id: 'row-x', sets: 3 }] } },
     exercises: {
       'bench-x': { name: 'Bench', muscles: { primary: ['chest'], secondary: ['triceps'] } },
@@ -1325,6 +1332,68 @@ ok('a gym step puts a lift on that machine’s grid (20 lb leg press)', () => {
 ok('effectivePlan carries program.gym_steps to the live plan', () => {
   const prog = { version: 1, sessions: plan.sessions, gym_steps: { NYC: { 'leg-press-low': 20 } } };
   assert.deepEqual(E.effectivePlan(plan, [], prog).gymSteps, prog.gym_steps);
+});
+
+ok('the trainer may name its own days, their order and its own calendar', () => {
+  // 2026-12-07: "the app needs to be flexible enough to ingest the training regime".
+  const prog = {
+    version: 9,
+    sessions: {
+      Upper1: { name: 'Upper 1', exercises: [{ id: 'face-pulls', sets: 5, repMin: 6, repMax: 30, note: 'pause at the top' }] },
+      Lower1: { name: 'Lower 1', exercises: [{ id: 'leg-press-low', sets: 2, repMin: 20, repMax: 20 }] },
+    },
+    rotation: ['Upper1', 'Lower1'],
+    phases: [{ id: 'peak', type: 'prep', start: '2027-01-01', end: '2027-03-01' }, { id: 'build', type: 'meso', start: '2026-12-01', end: '2026-12-31' }],
+  };
+  const live = E.effectivePlan(plan, [], prog);
+  assert.deepEqual(live.rotation, ['Upper1', 'Lower1']);
+  assert.deepEqual(live.phases.map((p) => p.id), ['build', 'peak'], 'sorted by start');
+  assert.equal(E.phaseForDate(live, '2027-02-01').phase.id, 'peak');
+  assert.equal(E.nextSession(live, history), 'Upper1', 'a day the new split never had restarts it at day one');
+  const h = [...history, mkEntry('2027-01-02', 'Upper1', 'face-pulls', mkSets(25, 15, 5))];
+  assert.equal(E.nextSession(live, h), 'Lower1');
+  const rows = E.previewSession(live, h, 'Upper1', E.phaseForDate(live, '2027-01-03'), null);
+  assert.equal(rows[0].sets.length, 5);
+  assert.equal(rows[0].cue, 'pause at the top');
+  // a rotation naming a day it never defined, or a malformed phase, is ignored whole
+  const bad = E.effectivePlan(plan, [], { ...prog, rotation: ['Upper1', 'Nope'], phases: [{ id: 'x', type: 'meso', start: 'soon' }] });
+  assert.deepEqual(bad.rotation, ['Upper1', 'Lower1'], 'no valid rotation: the program\'s own days, in order');
+  assert.deepEqual(bad.phases, plan.phases);
+  // a day the trainer dropped does not come back as plan.json's template
+  assert.equal(live.sessions.PushA, undefined);
+  // a calendar of its own never erases the nights before it: progression
+  // still reads the last visit logged under plan.json's phase ids
+  const hist = [...history, mkEntry('2026-11-25', 'Upper1', 'face-pulls', mkSets(25, 15, 5))]; // before the trainer's first phase (1 Dec)
+  const rx = E.prescribe(live, hist, 'Upper1', live.sessions.Upper1.exercises[0], E.phaseForDate(live, '2026-12-09'), null);
+  assert.notEqual(rx.basis, 'seed', 'history before the trainer calendar still counts');
+  // a date before the trainer's first phase reads the signed calendar; a gap continues the last phase
+  assert.ok(E.phaseForDate(live, '2026-11-20').phase, 'before the trainer calendar');
+  const gap = E.effectivePlan(plan, [], { ...prog, phases: [{ id: 'a', type: 'meso', start: '2026-12-01', end: '2026-12-10' }, { id: 'b', type: 'prep', start: '2026-12-20', end: '2027-03-01' }] });
+  assert.equal(E.phaseForDate(gap, '2026-12-15').phase.id, 'a');
+  // a lock naming a phase that no longer exists is no lock
+  assert.equal(E.phaseForDate(gap, '2026-12-15', 'meso3b').override, false);
+  // reserved ids are dropped
+  assert.equal(E.effectivePlan(plan, [], { version: 1, sessions: { sb: prog.sessions.Upper1, constructor: prog.sessions.Upper1, Upper1: prog.sessions.Upper1 } }).rotation.join(), 'Upper1');
+});
+
+ok('weekly sets scale to sessions per week, so a four-day split is not under-counted', () => {
+  // six days with a rest day is exactly one pass a week (unchanged numbers)
+  assert.equal(E.sessionsPerWeek(plan), 6);
+  const four = { ...plan, rotation: ['A', 'B', 'C', 'D'], sessions: Object.fromEntries(['A', 'B', 'C', 'D'].map((k) => [k, { name: k, exercises: [{ id: 'face-pulls', sets: 5 }] }])) };
+  const pass = E.directWeeklyByMuscle({ ...four, sessionsPerWeek: 4 })['rear-delts'];
+  assert.equal(pass, 20, 'one pass of 4 × 5 sets');
+  // default: one rest day after each pass, 4 × 7/5 = 5.6 sessions a week
+  assert.equal(E.directWeeklyByMuscle(four)['rear-delts'], 28);
+  // the trainer can say it trains them 8 times a week
+  assert.equal(E.directWeeklyByMuscle({ ...four, sessionsPerWeek: 8 })['rear-delts'], 40);
+  assert.equal(E.effectivePlan(plan, [], { version: 1, sessions: four.sessions, sessions_per_week: 4 }).sessionsPerWeek, 4);
+});
+
+ok('the trainer\'s own rep ask is never flagged as a typo; an off-rotation night does not restart the cycle', () => {
+  assert.equal(E.validateSet(plan, history, 'deadlift', 265, 50, { prescribedReps: 50 }).some((w) => w.code === 'reps'), false);
+  assert.equal(E.validateSet(plan, history, 'deadlift', 265, 50, { prescribedReps: 12 }).some((w) => w.code === 'reps'), true);
+  const h = [...history, mkEntry('2027-01-01', 'PullB', 'face-pulls', mkSets(25, 15, 2)), mkEntry('2027-01-02', 'Arms', 'face-pulls', mkSets(25, 15, 2))];
+  assert.equal(E.rotationNext(plan, h), 'LegsB', 'an extra day off the rotation keeps the order');
 });
 
 console.log(`\n${n} engine tests passed`);

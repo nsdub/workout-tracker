@@ -7,7 +7,7 @@ import { store } from '../store.js';
 import { topSet, increment, sameLiftName } from '../engine.js';
 import { confirmSheet, toast, hideRestTimer, ICONS } from '../components.js';
 import { flushQueue } from '../github.js';
-import { applyWorld, UNIVERSES, worldDef, returnWorld } from '../worlds.js';
+import { applyWorld, universeOf, worldDef, returnWorld } from '../worlds.js';
 // stats.js is the light half of the arcade — pure localStorage readers, no
 // game modules attached. The registry itself (which drags all six game
 // modules in) is dynamic-imported inside renderWorlds, keeping the arcade a
@@ -185,10 +185,10 @@ function renderList() {
     const month = monthLabel(e.date);
     const sector = month !== lastMonth ? `<div class="sector"><i></i><span>${esc(month)} sector</span><i></i></div>` : '';
     lastMonth = month;
-    const name = store.plan?.sessions[e.session_type]?.name ?? e.session_type;
-    const world = (e.world && worldDef(e.session_type, e.world)?.name) || UNIVERSES[e.session_type]?.name || '';
+    const name = store.livePlan()?.sessions[e.session_type]?.name ?? store.plan?.sessions?.[e.session_type]?.name ?? e.session_type;
+    const world = (e.world && worldDef(e.session_type, e.world)?.name) || universeOf(e.session_type)?.name || '';
     return `${sector}
-      <button class="star-node" data-path="${esc(path)}" style="--c:${SWATCH[e.session_type] ?? '#8a9ac8'};--i:${Math.min(ri, 12)}">
+      <button class="star-node" data-path="${esc(path)}" style="--c:${SWATCH[e.session_type] ?? universeOf(e.session_type)?.swatch ?? '#8a9ac8'};--i:${Math.min(ri, 12)}">
         <span class="planet"><b class="num">${mon}<u>${day}</u></b></span>
         <span class="sn-info">
           <span class="sn-name">${esc(name)}</span>
@@ -242,15 +242,15 @@ function renderDetail() {
   const entry = store.history.find((e) => store.entryPath(e) === state.entryPath);
   if (!entry) { state.entryPath = null; return renderList(); }
   if (entry.supplemental && entry.conditioning) return renderConditioningDetail(entry);
-  const name = store.plan?.sessions[entry.session_type]?.name ?? entry.session_type;
-  const world = (entry.world && worldDef(entry.session_type, entry.world)?.name) || UNIVERSES[entry.session_type]?.name || '';
-  const phase = entry.phase === 'legacy' ? 'imported' : (store.plan?.phases.find((p) => p.id === entry.phase)?.name ?? entry.phase ?? '');
+  const name = store.livePlan()?.sessions[entry.session_type]?.name ?? store.plan?.sessions?.[entry.session_type]?.name ?? entry.session_type;
+  const world = (entry.world && worldDef(entry.session_type, entry.world)?.name) || universeOf(entry.session_type)?.name || '';
+  const phase = entry.phase === 'legacy' ? 'imported' : ((store.livePlan()?.phases.find((p) => p.id === entry.phase) ?? store.plan?.phases.find((p) => p.id === entry.phase))?.name ?? entry.phase ?? '');
   const ats = entry.exercises.flatMap((x) => x.sets.map((q) => q.at).filter(Boolean));
   // the persisted duration wins; older entries derive one from set timestamps
   const mins = entry.mins ?? sessionMins(entry.startedAt ?? null, ats);
   root.innerHTML = `
     <div class="space-title">The Atlas</div>
-    <div class="debrief" style="--c:${SWATCH[entry.session_type] ?? '#8a9ac8'}">
+    <div class="debrief" style="--c:${SWATCH[entry.session_type] ?? universeOf(entry.session_type)?.swatch ?? '#8a9ac8'}">
       <button class="back" id="back">← Back to the chart</button>
       <div class="db-head">
         <span class="planet big"></span>
@@ -326,7 +326,7 @@ function renderDetail() {
 // (with its timestamp), weights editable via the trophies/un-log flow. Slot
 // metadata rehydrates from the plan where it still exists.
 function draftFromEntry(entry) {
-  const session = store.plan?.sessions[entry.session_type];
+  const session = store.livePlan()?.sessions[entry.session_type];
   const exercises = entry.exercises.map((x) => {
     const slot = session?.exercises.find((s) => s.id === x.id);
     return {
@@ -345,7 +345,7 @@ function draftFromEntry(entry) {
       asTonight: typeof x.as === 'string' ? x.as : '',
       // inc drives the numpad's ± stepper: resolve the real per-exercise step
       // (5/10 lb on the barbells) exactly like buildDraft, never a flat 2.5.
-      bump: 0, pct: null, stalled: false, inc: (slot && increment(store.plan, slot.id)) || 2.5, adhoc: !slot,
+      bump: 0, pct: null, stalled: false, inc: (slot && increment(store.livePlan(), slot.id)) || 2.5, adhoc: !slot,
       sets: x.sets.map((s) => ({ weight: s.weight, reps: s.reps, rxWeight: s.weight, done: true, ...(s.at ? { at: s.at } : {}) })),
     };
   });

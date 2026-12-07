@@ -1,11 +1,17 @@
 #!/usr/bin/env node
 // Gate for data/coach/latest.json: the daily review may only be committed if
 // this passes. Validates the packet's shape and freshness, checks that the
-// REVIEW it carries is complete and that every number it quotes about the
-// program is true, then prints exactly what the app will prescribe WITH the
-// packet applied — every place the engine's cap changed a coach ask is
-// flagged loudly so the reviewing agent can rethink before shipping numbers
-// it didn't intend.
+// REVIEW it carries covers the whole program and that every number it quotes
+// about the program or the log is true, then prints exactly what the app will
+// show WITH the packet applied.
+//
+// WHAT THIS GATE MAY CHECK (2026-12-07). The trainer is free to prescribe
+// whatever it judges best for the show; nothing here refuses a coaching
+// choice (rep ranges, loads, set counts, a lift on a sore joint, two similar
+// movements in one night). Those are printed as ⚠ for the trainer to weigh.
+// It fails only on: a packet the app cannot apply, a number that is not
+// true, a note he wrote left unanswered, provenance that lies, or a verdict
+// marked acts:true that does not act (words must match deeds).
 // Usage: P3_SCHEDULED=1 node scripts/validate-coach.mjs [path] [YYYY-MM-DD]
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -32,6 +38,7 @@ const plan = E.applyGymSteps(basePlan, [...history].reverse().find((e) => !e.sup
 
 const fail = (msg) => { console.error(`✗ ${msg}`); process.exitCode = 1; };
 const warn = (msg) => console.warn(`⚠ ${msg}`);
+const text = (v) => typeof v === 'string' && !!v.trim();
 const pkt = JSON.parse(readFileSync(pktPath, 'utf8'));
 
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
@@ -71,9 +78,11 @@ if (!program) {
   if (pkt.program_version !== program.version) fail(`program_version ${pkt.program_version} ≠ program.json v${program.version}`);
   const review = pkt.review;
   if (!review || typeof review !== 'object') fail('review{} missing — the packet must carry the full program review (block, every muscle, every lift)');
-  const MV = ['hold', 'raise', 'cut', 'rotate', 'watch'];
-  const LT = ['progressing', 'holding', 'stalled', 'regressing', 'new', 'unlogged'];
-  const LV = ['progress', 'hold', 'deload', 'rotate', 'drop', 'watch'];
+  // Verdicts are the trainer's own words. Every verdict says `acts: true` or
+  // `acts: false` (leaving it out would let a "cut to 3 sets" pass
+  // unchecked). A verdict marked `acts: true` commits to a change: it must be made today or dated in deferred[]. That is
+  // a check on honesty, not on the choice (no keyword guessing: "no reason to
+  // cut yet" is not a cut).
   const deferred = pkt.deferred ?? [];
   // Every change dated today, whatever version carried it — two versions can
   // land in one day and a verdict acted on by the first is still acted on.
@@ -83,7 +92,7 @@ if (!program) {
 
   if (review?.block) {
     const b = review.block;
-    if (!b.verdict || !b.why) fail('review.block needs verdict and why');
+    if (!text(b.verdict) || !text(b.why)) fail('review.block needs verdict and why');
     const info = E.phaseForDate(plan, pkt.date);
     if (b.phase && info.phase && b.phase !== info.phase.id) fail(`review.block.phase "${b.phase}" but the calendar says ${info.phase.id}`);
   } else fail('review.block missing — where is he in the plan and is the block on course');
@@ -93,8 +102,9 @@ if (!program) {
     const r = muscles[m];
     const tag = `review.muscles.${m}`;
     if (!r) { fail(`${tag}: missing — every muscle gets a verdict every day`); continue; }
-    if (!MV.includes(r.verdict)) fail(`${tag}: verdict must be ${MV.join('|')}`);
-    if (typeof r.why !== 'string' || r.why.trim().length < 15) fail(`${tag}: why must be a real sentence`);
+    if (!text(r.verdict)) fail(`${tag}: verdict required (your words)`);
+    if (typeof r.acts !== 'boolean') fail(`${tag}: acts must be true or false — does this verdict commit to a change?`);
+    if (!text(r.why)) fail(`${tag}: why required`);
     // THE NUMBER ON SCREEN MUST BE TRUE: the planned figure is recomputed
     // from the program, not taken from the packet.
     if (Math.abs((r.planned_weekly_sets ?? -1) - planned[m]) > 0.05) fail(`${tag}: planned_weekly_sets ${r.planned_weekly_sets} but the program plans ${planned[m]}`);
@@ -103,30 +113,32 @@ if (!program) {
     // weighted figure; the direct figure is stated beside it, recomputed here,
     // so no verdict can quote whichever count happens to suit it.
     if (Math.abs((r.direct_weekly_sets ?? -1) - direct[m]) > 0.05) fail(`${tag}: direct_weekly_sets ${r.direct_weekly_sets} but the program plans ${direct[m]} direct (primary-mover) sets — copy muscle_week.planned_direct`);
-    if (['raise', 'cut', 'rotate'].includes(r.verdict)) {
+    if (r.acts === true) {
       const touched = todays.some((c) => {
         const ex = plan.exercises[c.exercise ?? c.after?.id];
         return c.kind === 'targets' || (ex?.muscles?.primary ?? []).includes(m) || (ex?.muscles?.secondary ?? []).includes(m);
       });
       const def = deferred.some((d) => d.muscle === m);
-      if (!touched && !def) fail(`${tag}: verdict "${r.verdict}" but no change today touches ${m} and nothing in deferred[] says when it will — a verdict with no action is a note to self`);
+      if (!touched && !def) fail(`${tag}: marked acts:true ("${r.verdict}"), but no change today touches ${m} and nothing in deferred[] says when it will`);
     }
   }
   for (const k of Object.keys(muscles)) if (!E.MUSCLES.includes(k)) fail(`review.muscles.${k}: not a muscle in the list`);
 
-  const programLifts = [...new Set(Object.values(plan.sessions).flatMap((s) => s.exercises.map((x) => x.id)))];
+  // The lifts of the days the program actually runs (its rotation).
+  const programLifts = [...new Set(plan.rotation.flatMap((t) => (plan.sessions[t]?.exercises ?? []).map((x) => x.id)))];
   const lifts = review?.lifts ?? {};
   for (const id of programLifts) {
     const r = lifts[id];
     const tag = `review.lifts.${id}`;
     if (!r) { fail(`${tag}: missing — every lift in the program gets a verdict every day`); continue; }
-    if (!LT.includes(r.trend)) fail(`${tag}: trend must be ${LT.join('|')}`);
-    if (!LV.includes(r.verdict)) fail(`${tag}: verdict must be ${LV.join('|')}`);
-    if (typeof r.why !== 'string' || r.why.trim().length < 15) fail(`${tag}: why must be a real sentence`);
-    if (['rotate', 'drop'].includes(r.verdict)) {
+    if (!text(r.trend)) fail(`${tag}: trend required (your words: what the log shows)`);
+    if (!text(r.verdict)) fail(`${tag}: verdict required (your words)`);
+    if (typeof r.acts !== 'boolean') fail(`${tag}: acts must be true or false — does this verdict commit to a change?`);
+    if (!text(r.why)) fail(`${tag}: why required`);
+    if (r.acts === true) {
       const touched = todays.some((c) => c.exercise === id);
       const def = deferred.some((d) => d.exercise === id);
-      if (!touched && !def) fail(`${tag}: verdict "${r.verdict}" but no change today names ${id} and nothing in deferred[] says when — decide it or date it`);
+      if (!touched && !def) fail(`${tag}: marked acts:true ("${r.verdict}"), but no change today names ${id} and nothing in deferred[] says when`);
     }
   }
   for (const k of Object.keys(lifts)) if (!programLifts.includes(k)) warn(`review.lifts.${k}: not in the program (a lift just dropped is fine here)`);
@@ -173,22 +185,21 @@ if (!program) {
     else {
       if (p.weeks_out !== facts.weeks_out) fail(`review.prep.weeks_out ${p.weeks_out} but the show is ${facts.weeks_out} weeks out`);
       if ((p.bodyweight_last ?? null) !== (facts.bodyweight_last?.date ?? null)) fail(`review.prep.bodyweight_last ${p.bodyweight_last} but the last logged bodyweight is ${facts.bodyweight_last?.date ?? 'none'}`);
-      if (typeof p.plan !== 'string' || p.plan.trim().length < 120) fail('review.prep.plan must lay out the prep in real sentences: when it starts, how training changes, how fat loss is paced and checked');
-      if (typeof p.next_step !== 'string' || p.next_step.trim().length < 20) fail('review.prep.next_step: the one thing that happens next for prep, and when');
-      if (!Array.isArray(p.data_missing)) fail('review.prep.data_missing[] required (empty only when nothing is missing)');
+      if (!text(p.plan)) fail('review.prep.plan required — your plan for getting him to the show, in your words');
+      if (p.data_missing != null && !Array.isArray(p.data_missing)) fail('review.prep.data_missing, when given, is a list');
       const stale = facts.days_since_bodyweight == null || facts.days_since_bodyweight > BODYWEIGHT_STALE_DAYS;
-      if (stale && !(p.data_missing ?? []).some((x) => /bodyweight|weigh/i.test(String(x)))) fail(`review.prep.data_missing must name the bodyweight: ${facts.bodyweight_last ? `the last was ${facts.days_since_bodyweight} days ago` : 'none has ever been logged'}`);
-      if (facts.prep_is_placeholder && facts.days_until_prep <= 28 && !/\b(week|wk)\b/i.test(p.plan ?? '')) fail('review.prep.plan: prep starts within four weeks and the calendar still says placeholder — the plan must say week by week what changes');
+      if (stale) warn(`bodyweight: ${facts.bodyweight_last ? `the last was ${facts.days_since_bodyweight} days ago` : 'none has ever been logged'}`);
+      if (facts.prep_is_placeholder && facts.days_until_prep <= 28) warn('the calendar still carries a placeholder prep phase that starts within four weeks');
     }
   }
 }
 
-// ——— TONIGHT'S CARD NEVER SHOWS ONE MOVEMENT TWICE ———
+// ——— ONE MOVEMENT TWICE ON TONIGHT'S CARD (information) ———
 {
   const t = pkt.session_expected ?? E.rotationNext(plan, history);
   if (plan.sessions[t]) {
     for (const d of duplicateMovements(cardNames(plan, history, t))) {
-      fail(`${t}: the card would show "${d.a.shown}" (${d.a.id}) and "${d.b.shown}" (${d.b.id}) — ${d.why}. On 31 October that was "YOU GAVE ME TWO DIPS EXERCISES".`);
+      warn(`${t}: the card shows "${d.a.shown}" (${d.a.id}) and "${d.b.shown}" (${d.b.id}) — ${d.why}. If that is deliberate, say why on the card (a slot note); on 31 October he read it as "YOU GAVE ME TWO DIPS EXERCISES".`);
     }
   }
 }
@@ -202,9 +213,8 @@ for (const [i, b] of appBugs(root).entries()) {
 
 // ——— overrides: tonight's loads ———
 const painRecent = (() => {
-  // A pain note on a lift inside ten days caps tonight's weight on it at the
-  // last logged top set. The recovery seat used to be the only brake; this
-  // is the part of the brake a script can hold.
+  // A pain note on a lift inside ten days: shown to the trainer beside any
+  // raise on that lift. Its call.
   const PAIN = /pain|tweak|pinch|sharp|hurt|strain|click|numb/i;
   const since = new Date(new Date(today + 'T12:00').getTime() - 10 * 86400000).toLocaleDateString('sv-SE');
   const out = {};
@@ -230,33 +240,22 @@ for (const o of pkt.overrides ?? []) {
   if (typeof o.reason !== 'string' || !o.reason.trim()) fail(`override ${o.exercise}: reason is required — the card quotes it`);
   if (!Array.isArray(o.sets) || !o.sets.length) fail(`override ${o.exercise}: sets[] required`);
   for (const s of o.sets ?? []) {
-    // A bodyweight slot (plank, hanging leg raise, assisted dips) carries
-    // weight 0 and prescribes only the hold or the rep count.
+    // What the app can apply: a bodyweight slot carries weight 0 (the engine
+    // drops a load on it), a loaded slot a positive weight (the engine drops a
+    // zero), reps a positive count. The amounts are the trainer's call.
     const bw = !!plan.exercises[o.exercise]?.bodyweight;
     if (bw ? (s.weight ?? 0) !== 0 : !(s.weight > 0) || !Number.isFinite(s.weight)) {
-      fail(`override ${o.exercise}: bad weight ${s.weight}${bw ? ' — bodyweight slots take weight 0' : ''}`);
+      fail(`override ${o.exercise}: weight ${s.weight} cannot be shown — ${bw ? 'bodyweight slots take weight 0' : 'a loaded slot needs a positive weight in lb'}`);
     }
-    // Seconds are not reps: a timed slot's ceiling is time, not the 30-rep cap.
-    const timed = Object.values(plan.sessions).some((sess) => sess.exercises
-      .some((x) => x.id === o.exercise && x.repUnit === 'sec'));
-    const repCap = timed ? 600 : (plan.rules?.validation?.maxReps ?? 30);
-    if (!(s.reps >= 1) || s.reps > repCap) fail(`override ${o.exercise}: bad ${timed ? 'seconds' : 'reps'} ${s.reps}`);
-  }
-  // REPS INSIDE THE SLOT'S RANGE. On 17 November the Legs A leg extension
-  // (12 to 15) was asked at 157.5 for 10 "on purpose", the same weight as Legs
-  // B's 10-to-12 slot — the up-and-down he keeps asking about. If the trainer
-  // wants other reps, the rep range changes in the program, with a reason.
-  for (const sid of (o.session ? [o.session] : Object.keys(plan.sessions)).filter((k) => plan.sessions[k]?.exercises?.some((x) => x.id === o.exercise))) {
-    const slotDef = plan.sessions[sid].exercises.find((x) => x.id === o.exercise);
-    const out = (o.sets ?? []).filter((s) => s.reps < slotDef.repMin || s.reps > slotDef.repMax);
-    if (out.length) fail(`override ${o.exercise} (${sid}): ${out.map((s) => `${s.weight}×${s.reps}`).join(', ')} sits outside the slot's ${slotDef.repMin}–${slotDef.repMax} — pick a weight for the range, or change the range in program.json with a reason`);
+    if (!(Number.isFinite(s.reps) && s.reps >= 1)) fail(`override ${o.exercise}: reps ${s.reps} must be a positive number`);
+    if (s.note != null && typeof s.note !== 'string') fail(`override ${o.exercise}: a set note must be text`);
   }
   const pain = painRecent[o.exercise];
   if (pain) {
     const last = E.lastPerformanceAnywhere(history, o.exercise);
     const top = last && E.topSet(last.ex.sets);
     const ask = Math.max(0, ...(o.sets ?? []).map((s) => s.weight ?? 0));
-    if (top && ask > top.weight) fail(`override ${o.exercise}: ${ask} lb asked, but he wrote "${pain.note}" on ${pain.date} and last did ${top.weight} — a pain note holds the weight`);
+    if (top && ask > top.weight) warn(`override ${o.exercise}: ${ask} lb asked, above his last ${top.weight}, and he wrote "${pain.note}" on ${pain.date} — make sure the card says why`);
   }
 }
 
@@ -279,20 +278,22 @@ for (const slot of plan.sessions[type].exercises) {
   if (o && rx.basis === 'coach') {
     if (o.sets.length !== rx.sets.length) {
       altered = true;
-      console.log(`    ⚠ engine changed the SET COUNT: you wrote ${o.sets.length}, the app will show ${rx.sets.length} (slot cap, or the deload's set budget)`);
+      console.log(`    ✗ the app would show ${rx.sets.length} sets, you wrote ${o.sets.length} — an app bug, file it in app-bugs.json`);
     }
     o.sets.slice(0, rx.sets.length).forEach((s, i) => {
       if (s.weight !== rx.sets[i].weight || Math.round(s.reps) !== rx.sets[i].reps) {
         altered = true;
-        console.log(`    ⚠ engine ALTERED your ask on set ${i + 1}: you wrote ${s.weight}×${s.reps}, the app will show ${rx.sets[i].weight}×${rx.sets[i].reps} (safety cap: two steps above proven work)`);
+        console.log(`    ✗ set ${i + 1}: you wrote ${s.weight}×${s.reps}, the app would show ${rx.sets[i].weight}×${rx.sets[i].reps} — an app bug, file it in app-bugs.json`);
       }
     });
   }
   if (o && rx.basis !== 'coach') {
     altered = true;
-    console.log(`    ⚠ your override was REJECTED (basis=${rx.basis}) — malformed sets or bodyweight slot`);
+    console.log(`    ✗ your override did not apply (basis=${rx.basis}) — check the packet is fresh and the phase matches`);
   }
 }
-console.log(altered
-  ? '\n⚠ At least one ask was altered or rejected — reconsider before committing.'
-  : '\n✓ Every override lands exactly as written.');
+if (altered) {
+  console.error('\n✗ The app would not show what you wrote. Do not commit until this is understood.');
+  process.exit(1);
+}
+console.log('\n✓ Every override lands exactly as written.');

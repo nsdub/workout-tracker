@@ -67,9 +67,31 @@ rebuild — spec in `docs/superpowers/specs/2026-10-13-full-review-trainer.md`.
 
 The daily review reads the WHOLE log and reviews the WHOLE program every
 day: the block, every one of the 19 muscles (neck added 2026-11-18), every lift. A verdict that
-changes nothing and dates nothing is refused by the validator. Per-slot
+says it acts and neither changes nor dates anything is refused by the validator. Per-slot
 tinkering with no view of the week is the failure that got the panel
 fired; do not rebuild it under another name.
+
+## THE TRAINER IS FREE (added 2026-12-07, binding)
+
+His words: the trainer is "like a human trainer who's just looking at my
+overall progression, what's working, what's not, and has the freedom to
+decide whatever the trainer wants, knowing what the ultimate goal is here,
+which is this competition date". It "shouldn't be constrained by rules with
+respect to exercises or reps or weights or any of this stuff", and "the app
+needs to be flexible enough to ingest the training regime and pop into a
+format that I can execute against it".
+
+So: no coaching rule lives in the gates, the engine or the trainer's task.
+The gates fail only on what the app cannot read, on numbers that are not
+true, on unanswered notes, on dishonest provenance, and on silent program
+edits. The engine shows a trainer override exactly as written (no raise cap,
+no rep ceiling, no set budget). The program may define its own days
+(`sessions` with any ids), their order (`rotation`) and its own calendar
+(`phases`); a slot may carry a `note` cue and each override set a `note`.
+When the trainer wants something the app cannot show, the fix is in the app,
+never a rule on the trainer. Earlier versions put set caps, rep-range
+gates, a reversal guard, a two-step raise cap and rotation cadences into the
+gates, the engine and the task; v97 removed them.
 
 ## THE EIGHT RULES (seven added 2026-08-01, the eighth 2026-11-18; binding)
 
@@ -128,10 +150,10 @@ fired; do not rebuild it under another name.
   run from the repo root with Node 22 (`~/.nvm/versions/node/v22.22.2/bin/node`;
   the default v20 crashes every .mjs; they also fail silently from
   subdirectories):
-  - `node scripts/test-engine.mjs` — 113 tests: progression, phases,
+  - `node scripts/test-engine.mjs` — 124 tests: progression, phases,
     stalls, PRs, validation, units/gym profiles, the program file and the
     muscle-set arithmetic, against the real plan + seed data.
-  - `node scripts/test-app.mjs` — 69 tests: util, store, sync (stubbed
+  - `node scripts/test-app.mjs` — 74 tests: util, store, sync (stubbed
     localStorage/fetch), the data-loss invariants (re-save during an
     in-flight upload is never lost; queued local work is never overwritten
     by remote), and the dossier's shape (every night, every lift, every muscle).

@@ -1775,8 +1775,20 @@ function readPools() {
   } catch { return {}; }
 }
 
+// The trainer may name any day it likes ("Upper1", "Arms", "Posing"). A day
+// without its own universe borrows one of the six, chosen by a stable hash
+// of its id so the same day always lands in the same universe.
+function uni(sessionType) {
+  if (typeof sessionType !== 'string' || !sessionType) return undefined;
+  if (Object.hasOwn(UNIVERSES, sessionType)) return UNIVERSES[sessionType];
+  const keys = Object.keys(UNIVERSES);
+  let h = 0;
+  for (const ch of sessionType) h = (h * 31 + ch.codePointAt(0)) >>> 0;
+  return UNIVERSES[keys[h % keys.length]];
+}
+
 export function pickWorld(sessionType) {
-  const U = UNIVERSES[sessionType];
+  const U = uni(sessionType);
   if (!U) return null;
   const ids = U.worlds.map((w) => w.id);
   const pools = readPools();
@@ -1799,7 +1811,7 @@ export function pickWorld(sessionType) {
 // discard (date rollover, universe switch) must not burn the draw, or the
 // no-repeats promise quietly skips worlds the user never saw.
 export function returnWorld(sessionType, worldId) {
-  const U = UNIVERSES[sessionType];
+  const U = uni(sessionType);
   if (!U || !worldId || !U.worlds.some((w) => w.id === worldId)) return;
   const pools = readPools();
   let entry = pools[sessionType];
@@ -1812,11 +1824,11 @@ export function returnWorld(sessionType, worldId) {
 }
 
 export function universeOf(sessionType) {
-  return UNIVERSES[sessionType];
+  return uni(sessionType);
 }
 
 export function worldDef(sessionType, worldId) {
-  const U = UNIVERSES[sessionType];
+  const U = uni(sessionType);
   return U?.worlds.find((w) => w.id === worldId) ?? U?.worlds[0] ?? null;
 }
 
@@ -1843,7 +1855,7 @@ export function applyWorld(sessionType, worldId = null) {
     if (front) front.innerHTML = '';
     return;
   }
-  const U = UNIVERSES[sessionType];
+  const U = uni(sessionType);
   const W = worldDef(sessionType, worldId);
   root.dataset.universe = U ? U.cls : '';
   root.dataset.world = W ? W.cls : '';
