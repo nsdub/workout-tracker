@@ -491,6 +491,39 @@ export function lastPerformanceAnywhere(history, exId, opts = {}) {
   return null;
 }
 
+// The lifts he can do in a slot tonight when its machine is taken or a joint
+// hurts. The trainer's own picks (`alternates` on the program slot) come
+// first; after them, catalogue lifts that train the same first muscle the
+// same way (compound for compound, isolation for isolation), the ones he has
+// actually logged ahead of the ones he has not. Each carries his last visit
+// on it, so the card can show a weight he has done instead of a guess.
+// Between July and December he wrote nine notes that a machine was taken or
+// a lift hurt; every one was a free-text swap the card then had no numbers for.
+export function alternatesFor(plan, slot, history, { limit = 6, exclude = [] } = {}) {
+  const me = exMeta(plan, slot.id);
+  const first = me.muscles?.primary?.[0] ?? null;
+  const out = [];
+  const seen = new Set([slot.id, ...exclude]);
+  const add = (id, picked) => {
+    if (seen.has(id)) return;
+    const m = plan.exercises?.[id];
+    if (!m) return;
+    seen.add(id);
+    const last = lastPerformanceAnywhere(history, id, { as: null });
+    out.push({ id, name: m.name ?? id, picked, bodyweight: !!m.bodyweight, last: last ? { date: last.entry.date, gym: last.entry.gym ?? null, sets: performedOrder(last.ex.sets) } : null });
+  };
+  for (const id of Array.isArray(slot.alternates) ? slot.alternates : []) add(id, true);
+  if (first) {
+    const pool = Object.entries(plan.exercises ?? {})
+      .filter(([id, m]) => !seen.has(id) && m?.muscles?.primary?.[0] === first && (m.compound === true) === (me.compound === true))
+      .map(([id]) => id);
+    const loggedAt = (id) => lastPerformanceAnywhere(history, id, { as: null })?.entry.date ?? '';
+    pool.sort((a, b) => loggedAt(b).localeCompare(loggedAt(a)));
+    for (const id of pool) { if (out.length >= limit) break; add(id, false); }
+  }
+  return out.slice(0, Math.max(limit, out.filter((a) => a.picked).length));
+}
+
 // Most recent performance that carries the lifter's own note — per-exercise
 // notes resurface on the card the next time the exercise comes up.
 export function lastNotedPerformance(history, exId) {

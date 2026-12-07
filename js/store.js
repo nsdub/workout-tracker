@@ -2,7 +2,7 @@
 // GitHub is the durable source of truth, fed by the sync queue.
 import { todayStr } from './util.js';
 // engine is pure logic with no imports of its own — no cycle.
-import { effectivePlan as engineEffectivePlan, applyGymProfile, programChangesSince } from './engine.js';
+import { effectivePlan as engineEffectivePlan, applyGymProfile, applyGymSteps, programChangesSince } from './engine.js';
 
 const KEYS = {
   settings: 'p3.settings',
@@ -158,7 +158,7 @@ export const store = {
   // plan.json is never rewritten.
   livePlan() {
     if (!this.plan) return this.plan;
-    return applyGymProfile(engineEffectivePlan(this.plan, this.decisions, this.program), this.gymProfile());
+    return applyGymSteps(applyGymProfile(engineEffectivePlan(this.plan, this.decisions, this.program), this.gymProfile()), this.settings.gym ?? '');
   },
 
   setProgram(program) {

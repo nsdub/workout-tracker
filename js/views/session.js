@@ -20,7 +20,20 @@ const liftNights = (h = store.history) => engine.sortedHistory(h);
 // machine reads in and what he actually does in the slot here. Read live, so
 // switching gyms mid-session flips the card without rebuilding the night.
 const unitOf = (id) => (store.plan ? engine.unitFor(store.livePlan(), id) : 'lb');
-const asOf = (id) => store.livePlan()?.exercises?.[id]?.as ?? null;
+// A STANDING swap lives in the gym profile and stays until he ends it; a
+// ONE-NIGHT swap lives on tonight's draft only (`asTonight`). Before 7 Dec
+// every "did instead" was standing, so a machine taken on 28 Nov renamed his
+// Pull A row and curl for good and the 6 Dec card showed the substitutes'
+// names over the program lifts' numbers ("WHY THE FUCK WOULD YOU MAKE THIS A
+// PERMANENT CHANGE", "Stupid app design"). Tonight's choice wins; an empty
+// string tonight means "the program's lift tonight" over a standing swap.
+const standingAs = (id) => store.livePlan()?.exercises?.[id]?.as ?? null;
+const tonightEx = (id) => store.draft?.exercises?.find((e) => e.id === id) ?? null;
+const asOf = (id) => {
+  const t = tonightEx(id);
+  if (t && typeof t.asTonight === 'string') return t.asTonight.trim() || null;
+  return standingAs(id);
+};
 const gymName = () => (store.settings.gym || '').trim();
 // A set line in the unit the card is showing ("45×8  45×8  50×5").
 const setsLine = (sets, unit) => (sets ?? []).map((s) => `${fmtWU(s.weight, unit)}×${Number(s.reps) || 0}`).join('  ');
@@ -499,6 +512,7 @@ export function rebaseDraft() {
     // below what he already did never deletes the extra sets he performed.
     x.sets = [...kept, ...x.sets.slice(kept.length)];
     if (was.logNote) x.logNote = was.logNote;
+    if (typeof was.asTonight === 'string') x.asTonight = was.asTonight;
     if (was.adhoc) x.adhoc = was.adhoc;
   }
   // Work on a lift the change dropped: keep the act, keep the work, drop what
@@ -564,6 +578,94 @@ function oddOneOut(draft, x) {
 // reference material he reads once, not every set. Open state is remembered
 // per exercise so expanding it survives logging a set.
 const whyOpen = new Set();
+// The trainer's answer for THIS lift, on the lift. He asked "why four sets"
+// on lateral raises twice, calves twice and the seated row twice; the answers
+// sat under the brief, a screen away from the card he was asking on. Shows
+// the latest review's answer to a note on this lift, and the reason the
+// program gives for this slot's current shape (its most recent change).
+function trainerWhy(x, sessionType) {
+  const pkt = store.coach;
+  const answer = (pkt?.answers ?? []).filter((a) => a?.answer && (a.scope === x.id || String(a.key ?? '').endsWith(`:${x.id}`))).pop() ?? null;
+  const change = (store.program?.changes ?? []).filter((c) => c?.why && c.kind !== 'snapshot' && c.session === sessionType
+    && (c.exercise === x.id || c.after?.id === x.id)).pop() ?? null;
+  if (!answer && !change) return '';
+  const sets = x.sets.length;
+  return `<details class="why trainer-why" data-ex="${esc(x.id)}-t"${whyOpen.has(`${x.id}-t`) ? ' open' : ''}>
+    <summary>Trainer: why this lift, ${sets} set${sets === 1 ? '' : 's'}${answer ? ' · your note answered' : ''}</summary>
+    ${answer ? `<div class="basis-line"><b>You, ${esc(fmtDate(answer.date))}:</b> “${esc(answer.note)}”<br><b>Trainer:</b> ${esc(answer.answer)}</div>` : ''}
+    ${change ? `<div class="basis-line"><b>${esc(fmtDate(change.date))}, program v${esc(String(change.version ?? ''))}:</b> ${esc(change.why)}</div>` : ''}
+  </details>`;
+}
+
+// Machine taken, joint sore: swap the slot for TONIGHT ONLY, from the
+// trainer's picks first, then lifts that train the same muscle the same way.
+// Each option shows his last visit on it, and picking it loads those numbers
+// into the sets he has not logged yet. Next visit, the card is back to the
+// program's lift and its own history.
+function swapSheet(idx) {
+  const x = store.draft?.exercises[idx];
+  if (!x) return;
+  const plan = store.livePlan();
+  const slot = plan.sessions?.[store.draft.session_type]?.exercises?.find((e) => e.id === x.id) ?? { id: x.id };
+  const tonight = store.draft.exercises.map((e) => e.id);
+  const alts = engine.alternatesFor(plan, slot, store.history, { exclude: tonight });
+  const unit = unitOf(x.id);
+  const standing = standingAs(x.id);
+  const line = (a) => (a.last ? `${fmtDate(a.last.date)}${a.last.gym ? ` @ ${a.last.gym}` : ''}: ${setsLine(a.last.sets, unit)}` : 'not logged yet — pick a weight');
+  openSheet(`
+    <h2>Swap ${esc(x.name)} tonight</h2>
+    <div class="sub">Tonight only. Next time the card is back to ${esc(x.name)} with its own weights.</div>
+    <div class="opt-list">
+      ${alts.map((a, i) => `<button class="opt" data-i="${i}"><span class="opt-main">${esc(a.name)}<span class="opt-sets num">${esc(line(a))}</span></span><span class="hint">${a.picked ? 'trainer’s pick' : 'same muscle'}</span></button>`).join('')}
+    </div>
+    <div class="card">
+      <div class="field"><label>Something else</label>
+        <input id="sw-other" placeholder="e.g. One-arm dumbbell row" autocapitalize="sentences">
+      </div>
+      <div class="row-btns">
+        ${typeof x.asTonight === 'string' || standing ? `<button class="btn quiet" id="sw-undo">Back to ${esc(x.name)}</button>` : ''}
+        <button class="btn primary" id="sw-go">Use it tonight</button>
+      </div>
+    </div>`, {
+    onOpen(sheet, close) {
+      const apply = (name, last) => {
+        const ex = store.draft.exercises[idx];
+        ex.asTonight = name;
+        if (last?.sets?.length) {
+          const inRange = last.sets.filter((q) => q.weight > 0 && q.reps >= (x.repMin ?? 1));
+          const pool = inRange.length ? inRange : last.sets.filter((q) => q.weight > 0);
+          const w = pool.length ? Math.max(...pool.map((q) => q.weight)) : null;
+          const r = w != null ? Math.min(...pool.filter((q) => q.weight === w).map((q) => q.reps)) : null;
+          for (const st of ex.sets) {
+            if (st.done || w == null) continue;
+            st.weight = w; st.rxWeight = w;
+            if (r) st.reps = Math.max(x.repMin ?? 1, Math.min(x.repMax ?? r, r));
+          }
+        }
+        store.saveDraft(store.draft);
+        close(); render(root);
+        toast(`“${name}” tonight only — next time it's ${x.name} again`, 'ok', 3200);
+      };
+      sheet.querySelectorAll('.opt[data-i]').forEach((b) => b.addEventListener('click', () => {
+        const a = alts[Number(b.dataset.i)];
+        if (a) apply(a.name, a.last);
+      }));
+      $('#sw-go', sheet).addEventListener('click', () => {
+        const v = $('#sw-other', sheet).value.trim();
+        if (v) apply(v, null);
+      });
+      $('#sw-undo', sheet)?.addEventListener('click', () => {
+        const ex = store.draft.exercises[idx];
+        delete ex.asTonight;
+        store.saveDraft(store.draft);
+        if (standing) store.setGymFact(x.id, { as: null });
+        close(); render(root);
+        toast(`back to ${x.name}`, 'ok', 2400);
+      });
+    },
+  });
+}
+
 function whyBlock(x) {
   // the sentence quotes weights in the unit the card shows them in
   const body = BASIS[x.basis]?.({ ...x, unit: unitOf(x.id) }) ?? '';
@@ -637,6 +739,15 @@ function renderWorldScreen(draft, phaseInfo) {
         : `changed your program: ${unseen.length === 1 ? 'one change' : `${unseen.length} changes`} — tap to read why` } : null,
     draft.date !== todayStr() ? { p: 1, k: 'resume', ic: 'hourglass', txt: `Resuming ${fmtDate(draft.date)} — finishing that night’s log` } : null,
     ...coachFlags.filter((f) => f.kind !== 'pain').map((f) => ({ p: 2, k: 'coach', who: 'trainer', ic: 'warn', txt: f.note ?? f.kind ?? 'see this morning’s review' })),
+    // A hand lock no longer hides the trainer (7 Dec), but it still stamps
+    // his log with the locked phase and drives the app's own numbers on any
+    // lift the review does not set. Say so while it differs from the calendar.
+    (() => {
+      if (!phaseInfo.override || !phase) return null;
+      const cal = engine.phaseForDate(store.plan, draft.date).phase;
+      if (!cal || cal.id === phase.id) return null;
+      return { p: 2, k: 'lock', ic: 'gauge', txt: `Phase locked by hand to ${phase.name}; the calendar says ${cal.name}. The trainer’s review still sets tonight’s numbers. Tap the phase tag to go back to Automatic.` };
+    })(),
     streak >= 6 ? { p: 3, k: 'streak', ic: 'moon', txt: `${streak} straight nights — take the rest day. The rotation pauses, nothing is lost.` } : null,
     isNext ? null : { p: 4, k: 'offrot', ic: 'compass', txt: 'Off the rotation tonight — allowed. Days get pushed, never skipped.' },
     phase?.type === 'deload' ? { p: 5, k: 'deload', ic: 'snowflake', txt: 'Deload week — target −20% load (rounded down to each lift’s own step), 60% sets, 4+ RIR' } : null,
@@ -652,7 +763,7 @@ function renderWorldScreen(draft, phaseInfo) {
   const unit = unitOf(x.id);
   const as = asOf(x.id);
   const gym = gymName();
-  const loaded = x.basis !== 'bodyweight' && !store.plan.exercises[x.id]?.bodyweight;
+  const loaded = x.basis !== 'bodyweight' && !store.livePlan()?.exercises?.[x.id]?.bodyweight;
   // A last-time strip from a different gym is a reading from other hardware —
   // say so beside the date instead of letting the number pass as this room's.
   const gymTag = (p) => (p?.gym && gym && p.gym !== gym ? ` · @ ${esc(p.gym)}` : '');
@@ -689,7 +800,7 @@ function renderWorldScreen(draft, phaseInfo) {
         </div>
       </div>
       <h1 class="obj-name"><button id="open-howto" data-ex="${esc(x.id)}">${esc(as || x.name)}<span class="qm">?</span></button></h1>
-      ${as ? `<div class="obj-as">in place of <b>${esc(x.name)}</b>${gym ? ` at ${esc(gym)}` : ''} — your swap</div>` : ''}
+      ${as ? `<div class="obj-as">in place of <b>${esc(x.name)}</b> — ${typeof x.asTonight === 'string' ? 'tonight only' : `standing swap${gym ? ` at ${esc(gym)}` : ''}, tap “swap” to end it`}</div>` : ''}
       <div class="obj-meta">
         <span class="chipper">${x.sets.length} × ${repRange}${x.repUnit === 'sec' ? 's' : ''}</span>
         ${loaded ? `<button class="chipper unit-chip" id="unit-chip" aria-label="switch this machine between pounds and kilograms"><b>${unit}</b><i>⇄ ${unit === 'kg' ? 'lb' : 'kg'}</i></button>` : ''}
@@ -697,7 +808,9 @@ function renderWorldScreen(draft, phaseInfo) {
         ${x.stalled ? '<span class="chipper warn">stalled</span>' : ''}
         ${x.basis === 'verify' ? '<span class="chipper warn">verify</span>' : ''}
         <button class="chipper note-chip${x.logNote ? ' has' : ''}" id="ex-note" data-oi="${focusIdx}">${x.logNote ? `${ICONS.pencil} note` : `${ICONS.pencil} add note`}</button>
+        ${x.adhoc ? '' : `<button class="chipper swap-chip${as ? ' has' : ''}" id="ex-swap" data-oi="${focusIdx}">⇄ ${as ? 'swapped' : 'taken? swap'}</button>`}
       </div>
+      ${trainerWhy(x, draft.session_type)}
       ${(() => {
         const p = supersetPartner(draft, x);
         if (!p) return '';
@@ -790,6 +903,7 @@ function wire(draft, x, curIdx, noticeList = []) {
   });
   $('#open-howto', root).addEventListener('click', (e) => howtoSheet(e.currentTarget.dataset.ex));
   $('#ex-note', root)?.addEventListener('click', (e) => exerciseNoteSheet(Number(e.currentTarget.dataset.oi)));
+  $('#ex-swap', root)?.addEventListener('click', (e) => swapSheet(Number(e.currentTarget.dataset.oi)));
   $('#gym-chip', root)?.addEventListener('click', () => gymSheet());
   $('#unit-chip', root)?.addEventListener('click', () => {
     const next = unitOf(x.id) === 'kg' ? 'lb' : 'kg';
@@ -1197,7 +1311,10 @@ function unlogSet(x, s) {
 // own note, then the form guide. Reachable from the exercise name on the
 // card and from any row of the whole-night preview.
 export function howtoSheet(exId) {
-  const meta = store.plan?.exercises[exId];
+  // The LIVE plan: lifts the trainer added through program.json carry their
+  // own howto. Reading plan.json here showed "No field guide for this one."
+  // on neck flexion on 27 Nov and 5 Dec.
+  const meta = store.livePlan()?.exercises?.[exId];
   const ex = store.draft?.exercises.find((x) => x.id === exId);
   const name = meta?.name ?? ex?.name ?? exId;
   const as = asOf(exId);
@@ -1451,9 +1568,10 @@ function exerciseNoteSheet(idx) {
     <h2>Note · ${esc(x.name)}</h2>
     <div class="sub">Your trainers read it in the next daily review; this card then says which review picked it up</div>
     <div class="card">
-      <div class="field"><label>Doing something else here${gymName() ? ` (at ${esc(gymName())})` : ''}?</label>
+      <div class="field"><label>Doing something else here tonight?</label>
         <input id="exn-as" placeholder="e.g. Barbell, or One-arm dumbbell row" value="${esc(asOf(x.id) || '')}" autocapitalize="sentences">
-        <div class="field-hint">The card takes this name from now on at this gym. Blank = the program's lift.</div>
+        <label class="check-row"><input type="checkbox" id="exn-keep" ${typeof x.asTonight !== 'string' && standingAs(x.id) ? 'checked' : ''}> Keep this swap${gymName() ? ` at ${esc(gymName())}` : ''} from now on</label>
+        <div class="field-hint">Unticked, it is for tonight only: next time the card shows ${esc(x.name)} with its own weights. Blank = the program's lift.</div>
       </div>
       <div class="field"><label>Note for tonight</label>
         <textarea id="exn-in" placeholder="How did it feel? Form cues, a tweak or pain, machine seat setting, reps in reserve, energy — anything worth remembering next time.">${esc(x.logNote || '')}</textarea>
@@ -1467,13 +1585,23 @@ function exerciseNoteSheet(idx) {
       $('#exn-save', sheet).addEventListener('click', () => {
         const v = $('#exn-in', sheet).value.trim();
         const as = $('#exn-as', sheet).value.trim();
+        const keep = $('#exn-keep', sheet).checked;
         const asWas = asOf(x.id) || '';
-        store.draft.exercises[idx].logNote = v || null;
+        const standing = standingAs(x.id) || '';
+        const ex = store.draft.exercises[idx];
+        ex.logNote = v || null;
+        if (keep) delete ex.asTonight;
+        else if (as || standing) ex.asTonight = as; // '' over a standing swap = the program's lift tonight
+        else delete ex.asTonight;
         store.saveDraft(store.draft);
-        if (as !== asWas) store.setGymFact(x.id, { as: as || null });
+        if (keep && as !== standing) store.setGymFact(x.id, { as: as || null });
+        if (!keep && standing) store.setGymFact(x.id, { as: null });
         close(); render(root);
         const bits = [];
-        if (as !== asWas) bits.push(as ? `this slot is “${as}”${gymName() ? ` at ${gymName()}` : ''} from now on` : `back to ${x.name}`);
+        if (keep && as && as !== standing) bits.push(`this slot is “${as}”${gymName() ? ` at ${gymName()}` : ''} from now on`);
+        else if (!keep && as && as !== asWas) bits.push(`“${as}” tonight only — next time it's ${x.name} again`);
+        else if (!as && asWas) bits.push(`back to ${x.name}`);
+        if (!keep && standing && as) bits.push('the standing swap is ended');
         if (v) bits.push('note saved — your trainers read it in the next daily review');
         if (bits.length) toast(bits.join(' · '), 'ok', 3200);
       });

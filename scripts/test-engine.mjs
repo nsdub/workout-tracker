@@ -1264,4 +1264,39 @@ ok('neck is a muscle the trainer can program (2026-11-18: "there are no neck exe
   assert.equal(c.traps, 1.5);
 });
 
+// ——— 7 Dec: tonight-only swaps draw from real alternates ———
+ok('alternates: the trainer’s picks first, then same-muscle lifts, each with his last visit', () => {
+  const p0 = { ...plan, exercises: { ...plan.exercises } };
+  const s = { id: 'seated-cable-row-wide', alternates: ['chest-supported-db-row'] };
+  const h = [...history, mkEntry('2026-11-28', 'PullA', 'chest-supported-db-row', mkSets(50, 10, 3))];
+  const alts = E.alternatesFor(p0, s, h);
+  assert.equal(alts[0].id, 'chest-supported-db-row');
+  assert.equal(alts[0].picked, true);
+  assert.equal(alts[0].last.date, '2026-11-28');
+  assert.ok(alts.length > 1 && alts.slice(1).every((a) => !a.picked));
+  const first = p0.exercises['seated-cable-row-wide'].muscles.primary[0];
+  assert.ok(alts.slice(1).every((a) => p0.exercises[a.id].muscles.primary[0] === first));
+  assert.ok(!alts.some((a) => a.id === s.id));
+});
+
+// ——— 7 Dec: gym machine grids ———
+ok('a gym step puts a lift on that machine’s grid (20 lb leg press)', () => {
+  const s = { id: 'leg-press-low', sets: 3, repMin: 8, repMax: 10 };
+  const p0 = { ...plan, gymSteps: { NYC: { 'leg-press-low': 20 } } };
+  const nyc = E.applyGymSteps(p0, 'NYC');
+  assert.equal(E.increment(nyc, 'leg-press-low'), 20);
+  assert.equal(E.applyGymSteps(p0, 'Warsaw'), p0); // another gym keeps the default
+  const h = [...history, mkEntry('2026-07-21', 'LegsB', 'leg-press-low', mkSets(220, 10, 3))];
+  const up = E.prescribe(nyc, h, 'LegsB', s, meso);
+  assert.equal(up.basis, 'progress');
+  assert.deepEqual(up.sets.map((q) => q.weight), [240, 240, 240]);
+  // an off-grid number he logged elsewhere climbs ONTO the grid, never to 230
+  const h2 = [...history, mkEntry('2026-07-21', 'LegsB', 'leg-press-low', mkSets(210, 10, 3))];
+  assert.equal(E.prescribe(nyc, h2, 'LegsB', s, meso).sets[0].weight, 240);
+});
+ok('effectivePlan carries program.gym_steps to the live plan', () => {
+  const prog = { version: 1, sessions: plan.sessions, gym_steps: { NYC: { 'leg-press-low': 20 } } };
+  assert.deepEqual(E.effectivePlan(plan, [], prog).gymSteps, prog.gym_steps);
+});
+
 console.log(`\n${n} engine tests passed`);

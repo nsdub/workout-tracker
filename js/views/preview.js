@@ -209,7 +209,9 @@ export function coachSetAside(plan, coach, phaseInfo) {
 }
 
 export function setAsideText(s, date) {
-  return `The review of ${esc(fmtDate(date))} was written for ${esc(s.written.name)} and you locked ${esc(s.locked.name)} by hand, so its numbers are set aside and every lift comes from the standing rules for ${esc(s.locked.name)}. Set the phase back to Automatic to use the review.`;
+  // Since 7 Dec only a lock to a deload sets a review aside: it is the one
+  // lock that says "give me a lighter week".
+  return `The review of ${esc(fmtDate(date))} was written for ${esc(s.written.name)} and you locked ${esc(s.locked.name)} by hand, so tonight is the lighter week you asked for and every lift comes from the deload rules. Set the phase back to Automatic to use the review.`;
 }
 
 // One honest paragraph, built from the receipt above.
