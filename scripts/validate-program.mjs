@@ -88,10 +88,37 @@ if (program) {
       if (x.superset && !list.some((y) => y !== x && y.superset === x.superset)) fail(`${tag}: superset "${x.superset}" has no partner in ${sid}`);
       if (catalogue[x.id]?.timed && x.repUnit !== 'sec') fail(`${tag}: a timed hold must carry repUnit "sec"`);
       if (!catalogue[x.id]?.timed && x.repUnit === 'sec') fail(`${tag}: repUnit "sec" on a rep movement`);
+      // Alternates (7 Dec): the lifts the card offers when this slot's machine
+      // is taken or a joint hurts. Optional per slot, but each must be a real
+      // lift that trains the slot's first muscle, and never the slot itself.
+      if (x.alternates != null) {
+        if (!Array.isArray(x.alternates)) fail(`${tag}: alternates must be a list of exercise ids`);
+        else {
+          for (const a of x.alternates) {
+            if (!catalogue[a]) fail(`${tag}: alternate "${a}" is not in the catalogue — add it under "exercises"`);
+            else if (a === x.id) fail(`${tag}: a slot cannot be its own alternate`);
+            else if (catalogue[a]?.muscles?.primary?.[0] !== catalogue[x.id]?.muscles?.primary?.[0]) warn(`${tag}: alternate "${a}" trains ${catalogue[a]?.muscles?.primary?.[0]}, the slot trains ${catalogue[x.id]?.muscles?.primary?.[0]}`);
+          }
+          if (x.alternates.length > 3) fail(`${tag}: at most three alternates — he picks one between sets`);
+        }
+      } else warn(`${tag}: no alternates — when this machine is taken the card can only offer same-muscle catalogue lifts`);
       n += x.sets ?? 0;
     }
     totals[sid] = n;
     if (n > MAX_SETS_PER_SESSION) fail(`${sid}: ${n} hard sets — the cap is ${MAX_SETS_PER_SESSION}. This is the set creep the review exists to stop.`);
+  }
+
+  // ——— machine steps per gym (7 Dec) ———
+  // { "<gym>": { "<exercise-id>": <lb step> } }, from his readouts in
+  // gyms.json. The app climbs that lift by the step and lands on its grid.
+  if (program.gym_steps != null) {
+    if (typeof program.gym_steps !== 'object' || Array.isArray(program.gym_steps)) fail('gym_steps must be { gym: { exercise: lb } }');
+    else for (const [g, steps] of Object.entries(program.gym_steps)) {
+      for (const [id, v] of Object.entries(steps ?? {})) {
+        if (!catalogue[id]) fail(`gym_steps.${g}.${id}: not in the catalogue`);
+        if (!(typeof v === 'number' && v > 0 && v <= 50)) fail(`gym_steps.${g}.${id}: step must be a number of pounds, 0–50 (got ${v})`);
+      }
+    }
   }
 
   // ——— weekly muscle sets vs the trainer's own targets ———

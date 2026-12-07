@@ -31,7 +31,8 @@ const standingAs = (id) => store.livePlan()?.exercises?.[id]?.as ?? null;
 const tonightEx = (id) => store.draft?.exercises?.find((e) => e.id === id) ?? null;
 const asOf = (id) => {
   const t = tonightEx(id);
-  if (t && typeof t.asTonight === 'string') return t.asTonight.trim() || null;
+  // typing the lift's own name is "the program's lift", not a substitute
+  if (t && typeof t.asTonight === 'string') return t.asTonight.trim() && !engine.sameLiftName(t.asTonight, t.name) ? t.asTonight.trim() : null;
   return standingAs(id);
 };
 const gymName = () => (store.settings.gym || '').trim();

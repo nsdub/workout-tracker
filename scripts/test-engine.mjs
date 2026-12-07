@@ -191,9 +191,10 @@ ok('a night longer than the plan keeps the WORKING sets, not the warm-ups', () =
   const logged = Array.from({ length: s.sets + 1 }, (_, i) => ({ weight: i === s.sets ? 150 : 142.5, reps: 12 }));
   const rx = E.prescribe(plan, [...history, mkEntry('2026-07-26', 'LegsA', 'leg-extension', logged)], 'LegsA', s, meso);
   assert.equal(rx.sets.length, s.sets);
-  // One working weight since 7 Dec: the heaviest weight he moved inside the
-  // range, on every set (no staircase).
-  assert.deepEqual(rx.sets.map((q) => q.weight), Array(s.sets).fill(150));
+  // One working weight since 7 Dec: the heaviest weight he held inside the
+  // range on two or more sets, on every set (no staircase). The single 150 is
+  // not yet proven for a whole night.
+  assert.deepEqual(rx.sets.map((q) => q.weight), Array(s.sets).fill(142.5));
 });
 ok('the held-weight rep ask is exactly what progressionMet tests for', () => {
   const s = slot('PushA', 'machine-chest-press');
@@ -666,16 +667,17 @@ ok('prescriptions follow performed order (timestamps), not storage order', () =>
   // one working weight: the ramp's top, on every set
   assert.deepEqual(rx.sets.map((s) => s.weight), [157.5, 157.5, 157.5]);
 });
-ok('one night’s mid-set dip is never echoed back as a target (30/37.5/30 → 37.5 flat)', () => {
+ok('one night’s up-then-down is never echoed back as a staircase (30/37.5/30 → 30 flat, proven twice)', () => {
   // real shape from 2026-07-13 PullB straight-arm-pulldown; on 2026-07-21 the
   // app replayed the dip verbatim and the user rightly called it out.
   const h = [...history, mkEntry('2026-07-22', 'PullB', 'straight-arm-pulldown', [
     { weight: 30, reps: 13 }, { weight: 37.5, reps: 12 }, { weight: 30, reps: 12 },
   ])];
   const rx = E.prescribe(plan, h, 'PullB', slot('PullB', 'straight-arm-pulldown'), meso);
-  assert.deepEqual(rx.sets.map((s) => s.weight), [37.5, 37.5, 37.5]);
-  // 37.5 was done once (12 reps): the ask repeats those reps on every set.
-  assert.deepEqual(rx.sets.map((s) => s.reps), [12, 12, 12]);
+  // 37.5 was a single try; 30 was held on two sets (13, 12): one rep over
+  // the weaker of them, on every set.
+  assert.deepEqual(rx.sets.map((s) => s.weight), [30, 30, 30]);
+  assert.deepEqual(rx.sets.map((s) => s.reps), [13, 13, 13]);
 });
 
 // ——— Cross-day progression: overlap days share their evidence ———
@@ -1277,6 +1279,18 @@ ok('alternates: the trainer’s picks first, then same-muscle lifts, each with h
   const first = p0.exercises['seated-cable-row-wide'].muscles.primary[0];
   assert.ok(alts.slice(1).every((a) => p0.exercises[a.id].muscles.primary[0] === first));
   assert.ok(!alts.some((a) => a.id === s.id));
+});
+
+ok('a substitute named the same as the lift is the lift (6 Dec "Seated cable row wide")', () => {
+  assert.equal(E.sameLiftName('Seated cable row wide', 'Seated Cable Row (wide)'), true);
+  assert.equal(E.sameLiftName('Db curl', 'DB Curl'), true);
+  assert.equal(E.sameLiftName('Smith bent over row', 'Seated Cable Row (wide)'), false);
+  const s = { id: 'seated-cable-row-wide', sets: 3, repMin: 10, repMax: 12 };
+  const night = { date: '2026-12-06', session_type: 'PullA', phase: 'meso1', exercises: [{ id: s.id, name: 'Seated Cable Row (wide)', as: 'Seated cable row wide', sets: mkSets(105, 11, 3) }] };
+  const rx = E.prescribe(plan, [...history, night], 'PullA', s, meso);
+  assert.equal(rx.source?.date, '2026-12-06'); // the night is his row, not a stranger's lift
+  // and a standing gym fact with the lift's own name is no swap at all
+  assert.equal(E.applyGymProfile(plan, { 'db-curl': { as: 'Db curl' } }).exercises['db-curl'].as, undefined);
 });
 
 // ——— 7 Dec: gym machine grids ———

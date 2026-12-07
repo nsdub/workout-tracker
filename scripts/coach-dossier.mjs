@@ -91,7 +91,7 @@ const trajectoryOf = (exId) => {
       session: e.session_type,
       phase: e.phase ?? null,
       ...(e.gym ? { gym: e.gym } : {}),
-      ...(x.as ? { as: x.as } : {}),
+      ...(x.as && !E.sameLiftName(x.as, x.name) ? { as: x.as } : {}),
       ...(x.unit ? { unit: x.unit } : {}),
       sets: E.performedOrder(x.sets).map((s) => ({ weight: s.weight, reps: s.reps })),
       top: top ? `${top.weight}×${top.reps}` : null,
@@ -192,9 +192,13 @@ const muscleWeek = (() => {
   const thisWeek = weekKey(today);
   const lastEight = keys.filter((k) => k <= thisWeek).slice(-8);
   const done = Object.fromEntries(lastEight.map((k) => [k, E.doneByMuscle(plan, weeks[k])]));
-  // 4-week average over the last four COMPLETED-or-current weeks that had
-  // any lifting at all; weeks with zero nights are a layoff, not a zero.
-  const lastFour = lastEight.slice(-4);
+  // 4-week average over the last four COMPLETED weeks that had any lifting
+  // at all; weeks with zero nights are a layoff, not a zero. The current week
+  // is left out: on 1 Dec it held one night (Legs A), gave every upper-body
+  // muscle a zero week and dragged side delts from 7 to 5.3. Only before
+  // any week has completed does the current week stand in.
+  const completed = lastEight.filter((k) => k < thisWeek);
+  const lastFour = (completed.length ? completed : lastEight).slice(-4);
   const avg4 = Object.fromEntries(E.MUSCLES.map((m) => [m, lastFour.length
     ? Math.round((lastFour.reduce((t, k) => t + (done[k][m] ?? 0), 0) / lastFour.length) * 10) / 10 : 0]));
   const untagged = Object.keys(plan.exercises).filter((id) => Object.values(plan.sessions).some((s) => s.exercises.some((x) => x.id === id)) && !plan.exercises[id].muscles?.primary?.length);
@@ -274,9 +278,9 @@ const slots = (plan.sessions[nextSession]?.exercises ?? []).map((slot) => {
     slot: { sets: slot.sets, repMin: slot.repMin, repMax: slot.repMax, rest: slot.rest, superset: slot.superset ?? null, repUnit: slot.repUnit ?? null },
     appWillPrescribe: { basis: rx.basis, sets: rx.sets, cross: rx.cross ?? null, note: rx.note ?? null },
     unit: E.unitFor(plan, slot.id),
-    lastSameDay: same ? { date: same.entry.date, gym: same.entry.gym ?? null, as: same.ex.as ?? null, unit: same.ex.unit ?? 'lb', sets: same.ex.sets, note: same.ex.note ?? null } : null,
+    lastSameDay: same ? { date: same.entry.date, gym: same.entry.gym ?? null, as: same.ex.as && !E.sameLiftName(same.ex.as, same.ex.name) ? same.ex.as : null, unit: same.ex.unit ?? 'lb', sets: same.ex.sets, note: same.ex.note ?? null } : null,
     lastAnywhere: any && any.entry.date !== (same?.entry.date ?? null)
-      ? { date: any.entry.date, session: any.entry.session_type, gym: any.entry.gym ?? null, as: any.ex.as ?? null, unit: any.ex.unit ?? 'lb', sets: any.ex.sets, note: any.ex.note ?? null } : null,
+      ? { date: any.entry.date, session: any.entry.session_type, gym: any.entry.gym ?? null, as: any.ex.as && !E.sameLiftName(any.ex.as, any.ex.name) ? any.ex.as : null, unit: any.ex.unit ?? 'lb', sets: any.ex.sets, note: any.ex.note ?? null } : null,
     stalled: E.isStalled(plan, history, nextSession, slot),
   };
 });
@@ -357,7 +361,7 @@ const dossier = {
     : {
       date: e.date, session: e.session_type, phase: e.phase, mins: e.mins ?? null, gym: e.gym ?? null,
       bodyweight: e.bodyweight ?? null, notes: e.notes ?? null,
-      exercises: (e.exercises ?? []).map((x) => ({ id: x.id, ...(x.as ? { as: x.as } : {}), ...(x.unit ? { unit: x.unit } : {}), sets: plainSets(x.sets), ...(x.note ? { note: x.note } : {}) })),
+      exercises: (e.exercises ?? []).map((x) => ({ id: x.id, ...(x.as && !E.sameLiftName(x.as, x.name) ? { as: x.as } : {}), ...(x.unit ? { unit: x.unit } : {}), sets: plainSets(x.sets), ...(x.note ? { note: x.note } : {}) })),
     })),
   gear_note: 'There is NO machine model (v84). He changes gyms often and each gym\'s machines differ, so the app never snaps weights to a ladder. Every weight in this file is in POUNDS; a set logged on a kg-labelled machine also carries `kg` and its exercise carries `unit: "kg"`. An exercise with `as` is what he ACTUALLY did in that slot at that gym — treat it as the lift performed. Entries carry `gym`; numbers from different gyms are different machines and do not compare 1:1. Write overrides in lb; the engine caps a raise at two steps above proven work.',
 };

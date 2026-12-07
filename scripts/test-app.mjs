@@ -1028,10 +1028,9 @@ await ok('no card claims a repeat it did not make, and none asks for reps its ow
         // 4. A held weight is printed exactly as he logged it — no machine
         //    model rewrites his number (v84). Since 7 Dec it is the heaviest
         //    weight he moved INSIDE the range: never below any such set.
-        const inRange = prev.filter((q) => (q.weight ?? 0) > 0 && (q.reps ?? 0) >= r.repMin);
-        const floor = Math.max(0, ...inRange.map((q) => q.weight));
+        const floor = E.workingWeight(prev, r.repMin) ?? 0;
         r.sets.forEach((s, i) => {
-          if (s.weight > 0 && floor > 0) assert.ok(s.weight >= floor, `${type}/${r.id} set ${i + 1}: ${s.weight} is below the ${floor} he moved inside the range`);
+          if (s.weight > 0 && floor > 0) assert.ok(s.weight >= floor, `${type}/${r.id} set ${i + 1}: ${s.weight} is below the ${floor} he held inside the range`);
         });
         // 5. A rep ask BELOW what he logged AT THE WORKING WEIGHT only happens
         //    when he went past the top of the range — and the card says so.
@@ -1471,11 +1470,19 @@ await ok('the card never shows one movement twice: the 31 October two-dips card 
     { date: '2026-10-12', gym: 'Chennai', session_type: 'PushB', exercises: [{ id: 'assisted-dips', as: 'Bench dips', sets: [{ weight: 0, reps: 17 }] }] },
   ];
   const names = L.cardNames(plan, h, 'PushB');
-  assert.equal(names.find((n) => n.id === 'overhead-cable-triceps').shown, 'Dips', 'the name he typed at this gym is what the card shows');
-  assert.equal(names.find((n) => n.id === 'assisted-dips').shown, 'Assisted Dips', 'a substitute typed at another gym does not follow him');
-  const d = L.duplicateMovements(names);
+  // Since 7 Dec a swap is tonight-only unless kept: the card shows the
+  // program's lift, and the last substitute is reported for the trainer.
+  const oct = names.find((n) => n.id === 'overhead-cable-triceps');
+  assert.equal(oct.shown, 'Overhead Cable Triceps');
+  assert.equal(oct.last_as, 'Dips');
+  assert.equal(names.find((n) => n.id === 'assisted-dips').shown, 'Assisted Dips');
+  assert.equal(L.duplicateMovements(names).length, 0, 'a one-night substitute no longer makes a duplicate');
+  // the real 31 October card: two dip lifts IN THE PROGRAM is still caught
+  const two = { ...plan, sessions: { PushB: { exercises: [{ id: 'assisted-dips' }, { id: 'chest-dip' }, { id: 'db-curl' }, { id: 'cable-hammer-curl' }] } },
+    exercises: { ...plan.exercises, 'chest-dip': { name: 'Chest Dip' } } };
+  const d = L.duplicateMovements(L.cardNames(two, h, 'PushB'));
   assert.equal(d.length, 1);
-  assert.deepEqual([d[0].a.id, d[0].b.id].sort(), ['assisted-dips', 'overhead-cable-triceps']);
+  assert.deepEqual([d[0].a.id, d[0].b.id].sort(), ['assisted-dips', 'chest-dip']);
   // two curls in one day are a normal design, not a duplicate
   assert.ok(!d.some((x) => x.a.id === 'db-curl' || x.b.id === 'db-curl'));
 });

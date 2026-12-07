@@ -4,7 +4,7 @@
 import { $, esc, fmtW, fmtWU, fmtDate, monthLabel, dayParts, sessionMins, haptic } from '../util.js';
 import { sfx } from '../audio.js';
 import { store } from '../store.js';
-import { topSet, increment } from '../engine.js';
+import { topSet, increment, sameLiftName } from '../engine.js';
 import { confirmSheet, toast, hideRestTimer, ICONS } from '../components.js';
 import { flushQueue } from '../github.js';
 import { applyWorld, UNIVERSES, worldDef, returnWorld } from '../worlds.js';
@@ -262,7 +262,7 @@ function renderDetail() {
       </div>
       ${entry.exercises.map((x) => {
         const top = topSet(x.sets);
-        return `<div class="d-ex"><div class="n">${esc(x.as || x.name)}${x.as ? ` <span class="d-as">for ${esc(x.name)}</span>` : ''}</div>
+        return `<div class="d-ex"><div class="n">${esc(x.as && !sameLiftName(x.as, x.name) ? x.as : x.name)}${x.as && !sameLiftName(x.as, x.name) ? ` <span class="d-as">for ${esc(x.name)}</span>` : ''}</div>
           <div class="d-sets">${x.sets.map((s) => `<span class="d-set ${top && s === top ? 'top' : ''}"><b class="num">${fmtWU(s.weight, x.unit === 'kg' ? 'kg' : 'lb')}</b>×${s.reps}</span>`).join('')}${x.unit === 'kg' ? '<span class="d-unit">kg</span>' : ''}</div>
           ${x.note ? `<div class="d-note">“${esc(x.note)}”</div>` : ''}
         </div>`;

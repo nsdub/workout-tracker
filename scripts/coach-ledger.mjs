@@ -9,6 +9,7 @@
 // to his trainer; this makes answering every one of them a gate.
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { sameLiftName } from '../js/engine.js';
 
 // The notes ledger starts with the New York block (2026-10-28). Notes before
 // it were read by the old panel; the ones since are the ones he has been
@@ -98,9 +99,13 @@ export function cardNames(plan, history, sessionType) {
       const e = lifting[i];
       if ((e.gym ?? null) !== gym || e.session_type !== sessionType) continue;
       const x = (e.exercises ?? []).find((q) => q.id === slot.id);
-      if (x) { as = x.as ?? null; break; }
+      if (x) { as = x.as && !sameLiftName(x.as, x.name) ? x.as : null; break; }
     }
-    return { id: slot.id, name: plan.exercises[slot.id]?.name ?? slot.id, as, shown: as || plan.exercises[slot.id]?.name || slot.id };
+    // Since 7 Dec a swap is tonight-only unless he keeps it, so the card
+    // shows the program's lift; `last_as` is what he did on its last visit
+    // here, for the trainer to read, not a name the card will show.
+    const name = plan.exercises[slot.id]?.name ?? slot.id;
+    return { id: slot.id, name, last_as: as, shown: name };
   });
 }
 

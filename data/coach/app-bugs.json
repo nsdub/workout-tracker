@@ -14,7 +14,9 @@
     "what": "His phone's phase has been locked by hand to Meso 3 since at least 28 October (every log stamped meso3, weeks 5 to 9). validate-coach requires a packet's review.block.phase to equal the calendar's phase, and the app sets aside any packet whose phase type differs from a locked phase. In a calendar deload, assessment or prep week, no packet the trainer is allowed to commit can reach his card, and the app runs its own build progression instead.",
     "where": "js/engine.js coachPhaseMatches / coachPhaseFor; scripts/validate-coach.mjs block.phase check; settings.phaseOverride",
     "consequence": "From 25 November the daily review stopped reaching his card: the 25 November lighter-week numbers were set aside (he trained the app's build card), and while the lock stays the same holds for assessment (2 to 8 December) and all of prep (from 9 December). Four of the lighter week's nights (25, 27, 28 and 30 November) ran on the app's build card instead of the review's numbers. On 5 December Push A ran on the app’s build card again (his log is stamped Meso 3 week 10) and four of his five notes that night were about its numbers: the stepped smith press, crossover 17.5 for 15, lateral raise 22.5, neck flexion 20 reps. On 6 December Pull A ran on the app’s card again (stamped Meso 3 week 10): the assessment reads asked for the deadlift and wide pulldown (one weight on every set) were replaced by the card’s climb.",
-    "status": "open"
+    "status": "fixed",
+    "fixed_in": "v96",
+    "fix_note": "v96: a fresh packet now wins over a hand lock, except a lock to a deload; the card names the lock while it differs from the calendar."
   },
   {
     "id": "how-to-sheet-misses-program-lifts",
@@ -22,7 +24,8 @@
     "what": "The guide sheet (tap the lift name on the card) reads store.plan.exercises, the original lift list from plan.json, instead of the live plan that merges program.json exercises. Every lift the trainer added through program.exercises shows \"No field guide for this one.\" even though its howto is written: plate-neck-flexion, plate-neck-extension, db-overhead-triceps-extension, ab-crunch-machine.",
     "where": "js/views/session.js howtoSheet (const meta = store.plan?.exercises[exId]); the same raw read sits at session.js line 655 for the bodyweight check",
     "consequence": "On 27 November he did neck flexion for the first time with no instructions on the card and wrote \"No field guide?\". Any lift the trainer adds from outside the catalogue reaches him with no form guide.",
-    "status": "open"
+    "status": "fixed",
+    "fixed_in": "v96"
   },
   {
     "id": "dossier-avg-partial-week",
@@ -30,7 +33,8 @@
     "what": "The dossier's muscle_week.avg_4wk_done averages the last four ISO weeks including the current one, however few nights it has. On 1 December the current week (from 30 November) had one night, Legs A, so every upper-body muscle got a zero week in its four-week average (side delts 5.3, against 7 the day before over complete weeks).",
     "where": "scripts/coach-dossier.mjs muscle_week: lastFour = lastEight.slice(-4) includes weekKey(today)",
     "consequence": "Early in each week the done averages the review is told to copy read far too low for muscles not yet trained that week, which can make a muscle look under-served and push a set increase on evidence that is only the calendar.",
-    "status": "open"
+    "status": "fixed",
+    "fixed_in": "v96"
   },
   {
     "id": "leg-press-off-stack",
@@ -38,7 +42,9 @@
     "what": "With the phase lock set aside the packet, the app's own Legs B card asks leg press 210 for 10, a weight a 20-lb-step machine cannot load.",
     "where": "js/engine.js build progression (no machine ladder since v84)",
     "consequence": "He sees a number with no pin behind it and picks 200 or 220 himself.",
-    "status": "open"
+    "status": "fixed",
+    "fixed_in": "v96",
+    "fix_note": "v96: program.gym_steps puts a lift on a gym machine grid; the trainer must write gym_steps.NYC[\"leg-press-low\"]=20 (and the other recorded steps) for it to apply."
   },
   {
     "id": "card-shows-old-substitute-name",
@@ -46,7 +52,9 @@
     "what": "The session card names a slot by the substitute name entered on its last same-day visit (the `as` field) even when the trainer has since put that lift back in the program. Push A overhead-cable-triceps was last logged on 28 October as \"Dips\", so after it was re-added on 2 December the card would have shown \"Dips\" directly after \"Chest Dip\", and under the phase lock asked 120 lb from the Singapore stack.",
     "where": "js/views/session.js card name (lastSameDay.as); the dossier reproduces it as tonight_card_names[].shown",
     "consequence": "Any lift that comes back into the program after a night he substituted something else shows up under the old substitute name, so the card can show one movement twice or a weight under the wrong lift. On 5 December the Push A slot was logged as \"Rope pushdown\", most likely because the card called it \"Dips\" right after Chest Dip. On 6 December the Pull A card calls the seated cable row \"Smith bent over row\" and the dumbbell curl \"Reverse smith barbell curl\" (both from 28 November), with the app’s own numbers for the cable row and the dumbbell curl underneath. The Push A slot was moved to a new entry (cable-overhead-rope-extension, program v22); the Pull A slots were not, so their history stays attached. On 6 December both Pull A slots did show the old names, and he wrote \"I SWAPPED IT OUT BECAUSE IT WAS BEING USED BY SOMEONE ELSE..WHY THE FUCK WOULD YOU MAKE THIS A PERMANENT CHANGE\" on the row and \"Stupid app design\" on the curl: he read the carried-over name as a program change. He logged both under their real names that night, so the next Pull A card is right, but any future one-night substitution will carry over again until the app takes the card name from the program.",
-    "status": "open"
+    "status": "fixed",
+    "fixed_in": "v96",
+    "fix_note": "v96: a swap is tonight-only unless he ticks keep; the dossier card names now show the program name, with last_as for reference."
   },
   {
     "id": "held-lift-asks-top-of-range",
@@ -54,7 +62,8 @@
     "what": "When the app’s own build card holds a weight, it asks the top of the slot’s rep range on every set, whatever he did last time (engine.js askReps returns slot.repMax outside prep). After neck flexion 10 lb for 12, 12 it asked 20, 20; after crossover 17.5 for 10 then 15.5 for 12, 12 it asked 17.5 for 15 on all three.",
     "where": "js/engine.js prescribe(), askReps (comment \"THE ASK, not the memory of last time\")",
     "consequence": "A held lift shows a rep count he has never done at that weight, sometimes eight reps above his last visit. On 5 December he wrote \"From 12 reps to 20 reps?!?!?\" and \"What the fuck is this suggested weight/rep\". It runs whenever the review’s numbers are not in force, which is every night while his phase is locked.",
-    "status": "open"
+    "status": "fixed",
+    "fixed_in": "v96"
   },
   {
     "id": "light-dumbbell-step-too-big",
@@ -62,6 +71,7 @@
     "what": "The app’s build card raises any upper-body lift by the program’s 5 lb step when it tops its range, including a light dumbbell isolation lift. After lateral raise 17.5 for 15 on all three (1 December) it asked 22.5 for 12; the 20 lb dumbbell between them exists and he used it.",
     "where": "js/engine.js prescribe(), jump = increment(plan, slot.id) for db-lateral-raise",
     "consequence": "A 5 lb jump on a 17.5 lb dumbbell is a weight he cannot do clean reps with; on 5 December he wrote \"Idiotic weight suggestion\" and took 20 instead. The same will happen on every light dumbbell isolation lift that tops its range while the phase is locked.",
-    "status": "open"
+    "status": "fixed",
+    "fixed_in": "v96"
   }
 ]

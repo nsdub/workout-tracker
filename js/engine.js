@@ -40,7 +40,7 @@ export function applyGymProfile(plan, profile) {
     const base = exercises[id] ?? { name: id };
     const next = { ...base };
     if (p.unit === 'kg' || p.unit === 'lb') next.unit = p.unit;
-    if (typeof p.as === 'string' && p.as.trim()) next.as = p.as.trim();
+    if (typeof p.as === 'string' && p.as.trim() && !sameLiftName(p.as, base.name)) next.as = p.as.trim();
     exercises[id] = next;
   }
   return { ...plan, exercises };
@@ -459,7 +459,17 @@ export function nextSession(plan, history, { override = null, coach = null, toda
 // lift, a string means that substitute, and OMITTING the key leaves the
 // reader unfenced. Display sites stay unfenced on purpose: the card shows
 // that night WITH its `as` label, which is the honest thing to show.
-const asOf = (ex) => (typeof ex?.as === 'string' && ex.as.trim() ? ex.as.trim() : null);
+//
+// A substitute named the same as the lift itself is the lift itself. On 6 Dec
+// he cleared the 28 Nov swaps by typing the program's own names ("Seated
+// cable row wide", "Db curl"); the app stored them as substitutes, logged the
+// night under them, and the fence then hid that night from the row's and the
+// curl's next card. Names compare on letters and digits only.
+export const sameLiftName = (a, b) => {
+  const k = (x) => String(x ?? '').toLowerCase().replace(/^db\b/, 'dumbbell').replace(/[^a-z0-9]/g, '');
+  return !!k(a) && k(a) === k(b);
+};
+const asOf = (ex) => (typeof ex?.as === 'string' && ex.as.trim() && !sameLiftName(ex.as, ex.name) ? ex.as.trim() : null);
 const wants = (opts) => ('as' in opts ? (typeof opts.as === 'string' && opts.as.trim() ? opts.as.trim() : null) : undefined);
 const movementOk = (ex, want) => want === undefined || asOf(ex) === want;
 
@@ -726,6 +736,19 @@ function coachCap(plan, history, slot, inc) {
   return roundW(base + 2 * inc);
 }
 
+// The one weight a prescription asks on every set (see prescribe).
+export function workingWeight(sets, repMin) {
+  const performed = (sets ?? []).filter((q) => q.weight > 0 && q.reps > 0);
+  if (!performed.length) return null;
+  const inRange = performed.filter((q) => q.reps >= repMin);
+  const n = new Map();
+  for (const q of inRange) n.set(q.weight, (n.get(q.weight) ?? 0) + 1);
+  const twice = [...n].filter(([, c]) => c >= 2).map(([w]) => w);
+  if (twice.length) return Math.max(...twice);
+  const pool = inRange.length ? inRange : performed;
+  return Math.max(...pool.map((q) => q.weight));
+}
+
 // Builds the pre-filled targets for one exercise slot of a session template.
 // Returns { sets: [{weight, reps}], basis, prevTop, note, increment, pct,
 // cross, coach }. `coach` (optional) is the daily trainer review packet.
@@ -877,13 +900,13 @@ export function prescribe(plan, history, sessionType, slot, phaseInfo, coach = n
   // On 5 December he wrote "Why are we doing this weird step up of weight
   // across the four sets", and the trainer's assessment asks one weight on
   // every set. The working weight is the heaviest weight he moved for at
-  // least the bottom of the slot's rep range (a set short of the range was a
-  // try, not his working weight); if nothing reached the range, the heaviest
-  // weight he logged. Every set is prescribed at that weight.
+  // least the bottom of the slot's rep range on TWO or more sets (a set short
+  // of the range was a try; one heavy set followed by a drop, like the 6 Dec
+  // row at 112.5 then 105, 105, is not yet his working weight). A pure ramp
+  // with every weight once works from its heaviest in-range set; if nothing
+  // reached the range, the heaviest weight he logged.
   const performed = performedOrder(last.ex.sets).filter((q) => q.weight > 0 && q.reps > 0);
-  const inRange = performed.filter((q) => q.reps >= slot.repMin);
-  const pool = inRange.length ? inRange : performed;
-  const workW = pool.length ? Math.max(...pool.map((q) => q.weight)) : null;
+  const workW = workingWeight(performed, slot.repMin);
   const work = workW == null ? [] : performed.filter((q) => q.weight === workW);
   const once = work.length < 2;
   // Progression: every set at the working weight reached the top of the
