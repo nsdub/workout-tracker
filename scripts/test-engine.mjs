@@ -171,16 +171,17 @@ ok('incomplete session never triggers progression', () => {
   assert.equal(rx.basis, 'repeat');
   assert.equal(rx.sets[0].weight, 195);
 });
-ok('short of top reps → hold the weight, ask for the top of the range', () => {
+ok('short of top reps → hold the weight, ask one rep more than the weakest set', () => {
   const h = [...history, mkEntry('2026-07-21', 'PushA', 'machine-chest-press', [
     { weight: 195, reps: 10 }, { weight: 195, reps: 9 }, { weight: 195, reps: 8 },
   ])];
   const rx = E.prescribe(plan, h, 'PushA', slot('PushA', 'machine-chest-press'), meso);
   assert.equal(rx.basis, 'repeat');
   assert.equal(rx.sets[0].weight, 195);
-  // The card used to echo 10/9/8 back while its own note demanded 10 on every
-  // set — obeying the prescription made the promised raise unreachable.
-  assert.deepEqual(rx.sets.map((s) => s.reps), [10, 10, 10]);
+  // Echoing 10/9/8 back made the raise unreachable; asking the top of the
+  // range on every set took neck flexion 12 → 20 on 5 Dec. One rep over his
+  // weakest set, on every set, walks him to the top of the range.
+  assert.deepEqual(rx.sets.map((s) => s.reps), [9, 9, 9]);
 });
 ok('a night longer than the plan keeps the WORKING sets, not the warm-ups', () => {
   // LegsA leg-extension is a 2-set slot; he logged 142.5/142.5/150. Taking the
@@ -190,8 +191,9 @@ ok('a night longer than the plan keeps the WORKING sets, not the warm-ups', () =
   const logged = Array.from({ length: s.sets + 1 }, (_, i) => ({ weight: i === s.sets ? 150 : 142.5, reps: 12 }));
   const rx = E.prescribe(plan, [...history, mkEntry('2026-07-26', 'LegsA', 'leg-extension', logged)], 'LegsA', s, meso);
   assert.equal(rx.sets.length, s.sets);
-  assert.equal(rx.sets[rx.sets.length - 1].weight, 150); // the top set survives the cut
-  assert.equal(rx.sets[0].weight, 142.5);
+  // One working weight since 7 Dec: the heaviest weight he moved inside the
+  // range, on every set (no staircase).
+  assert.deepEqual(rx.sets.map((q) => q.weight), Array(s.sets).fill(150));
 });
 ok('the held-weight rep ask is exactly what progressionMet tests for', () => {
   const s = slot('PushA', 'machine-chest-press');
@@ -205,12 +207,25 @@ ok('the held-weight rep ask is exactly what progressionMet tests for', () => {
   const next = E.prescribe(plan, [...history, mkEntry('2026-07-21', 'PushA', 'machine-chest-press', done)], 'PushA', s, meso);
   assert.equal(next.basis, 'progress');
 });
-ok('pyramid weights progress per set', () => {
+ok('a ramp becomes one working weight at its top; no raise until that weight is done twice', () => {
+  // 5 Dec: "Why are we doing this weird step up of weight across the four sets".
   const h = [...history, mkEntry('2026-07-21', 'PullA', 'deadlift', [
     { weight: 225, reps: 6 }, { weight: 245, reps: 6 }, { weight: 255, reps: 6 }, { weight: 265, reps: 6 },
   ])];
-  const rx = E.prescribe(plan, h, 'PullA', slot('PullA', 'deadlift'), meso);
-  assert.deepEqual(rx.sets.map((s) => s.weight), [235, 255, 265, 275]);
+  const s = slot('PullA', 'deadlift');
+  const rx = E.prescribe(plan, h, 'PullA', s, meso);
+  assert.deepEqual(rx.sets.map((q) => q.weight), Array(s.sets).fill(265));
+  assert.deepEqual(rx.sets.map((q) => q.reps), Array(s.sets).fill(Math.min(Math.max(6, s.repMin), s.repMax)));
+  assert.notEqual(rx.basis, 'progress');
+});
+ok('a drop set works from the weight he held inside the range, not the failed try', () => {
+  // 27 Nov crossover: 17.5 for 10 (under a 12 floor), then 15.5 for 12, 12.
+  const s = { id: 'cable-crossover-low-high', sets: 3, repMin: 12, repMax: 15 };
+  const h = [...history, mkEntry('2026-11-27', 'PushA', s.id, [
+    { weight: 17.5, reps: 10 }, { weight: 15.5, reps: 12 }, { weight: 15.5, reps: 12 },
+  ])];
+  const rx = E.prescribe(plan, h, 'PushA', s, meso);
+  assert.deepEqual(rx.sets, [{ weight: 15.5, reps: 13 }, { weight: 15.5, reps: 13 }, { weight: 15.5, reps: 13 }]);
 });
 
 const deload = E.phaseForDate(plan, '2026-09-23');
@@ -477,7 +492,10 @@ ok('a weight equal to the prescription never warns (db-curl real-data regression
 ok('a per-exercise increment override wins over the upper/lower rule', () => {
   const p = { ...plan, exercises: { ...plan.exercises, 'db-fly': { name: 'DB Fly', increment: 2.5 } } };
   assert.equal(E.increment(p, 'db-fly'), 2.5);
-  assert.equal(E.increment(plan, 'db-curl'), 5);   // defaults untouched
+  assert.equal(E.increment(plan, 'db-curl'), 2.5); // dumbbell isolation: one dumbbell at a time
+  assert.equal(E.increment(plan, 'db-curl', 35), 5); // racks go in 5s from 25 lb
+  assert.equal(E.increment(plan, 'db-lateral-raise'), 2.5); // 5 Dec: 17.5 → 22.5 skipped the 20
+  assert.equal(E.increment(plan, 'machine-chest-press'), 5); // upper default untouched
   assert.equal(E.increment(plan, 'deadlift'), 10);
 });
 ok('calibration exit: a top far under the reduced ask never teleports to the seed', () => {
@@ -485,7 +503,7 @@ ok('calibration exit: a top far under the reduced ask never teleports to the see
   const h = [...history, mkEntry('2026-07-16', 'PullB', 'incline-db-curl', mkSets(12.5, 10, 3), 'calibration')];
   const rx = E.prescribe(plan, h, 'PullB', slot('PullB', 'incline-db-curl'), E.phaseForDate(plan, '2026-07-21'));
   assert.equal(rx.basis, 'progress');
-  assert.equal(rx.sets[0].weight, 17.5); // 12.5 + 5, one honest step — never a teleport to the seed
+  assert.equal(rx.sets[0].weight, 15); // 12.5 + one dumbbell step — never a teleport to the seed
 });
 ok('calibration exit: face-pulls climb one plain step (22.5 → 27.5)', () => {
   const h = [...history, mkEntry('2026-07-15', 'PushA', 'face-pulls', mkSets(22.5, 15, 2), 'calibration')];
@@ -568,7 +586,8 @@ ok('a zero-weight set is never climbed FROM on the progress path either', () => 
   ])];
   const rx = E.prescribe(plan, h, 'PushA', slot('PushA', 'machine-chest-press'), meso);
   assert.equal(rx.basis, 'progress');
-  assert.deepEqual(rx.sets.map((s) => s.weight), [0, 200, 200]);
+  // the anomaly is ignored, not copied: every set is at the working weight
+  assert.deepEqual(rx.sets.map((s) => s.weight), [200, 200, 200]);
 });
 ok('lb ⇄ kg round-trips at the precision a dial shows', () => {
   assert.equal(E.roundW(E.toLb(52.5)), 115.743);
@@ -631,7 +650,7 @@ ok('a zero-weight set inside a real shape is never teleported to the cross top',
   ];
   const rx = E.prescribe(plan, h, 'PushA', slot('PushA', 'machine-chest-press'), meso);
   assert.equal(rx.basis, 'cross');
-  assert.deepEqual(rx.sets.map((s) => s.weight), [0, 150, 157.5]); // the anomaly stays an anomaly
+  assert.deepEqual(rx.sets.map((s) => s.weight), [157.5, 157.5, 157.5]); // the anomaly is ignored, never climbed
 });
 
 // ——— Set-shape sanity: performed order + no up-then-down echoes ———
@@ -644,20 +663,19 @@ ok('prescriptions follow performed order (timestamps), not storage order', () =>
   ])];
   const rx = E.prescribe(plan, h, 'PushB', slot('PushB', 'machine-chest-press'), meso);
   assert.equal(rx.basis, 'repeat'); // 10s in a 10–12 range: trigger not met
-  assert.deepEqual(rx.sets.map((s) => s.weight), [142.5, 150, 157.5]);
+  // one working weight: the ramp's top, on every set
+  assert.deepEqual(rx.sets.map((s) => s.weight), [157.5, 157.5, 157.5]);
 });
-ok('one night’s mid-set dip is never echoed back as a target (30/37.5/30 → 30/37.5/37.5)', () => {
+ok('one night’s mid-set dip is never echoed back as a target (30/37.5/30 → 37.5 flat)', () => {
   // real shape from 2026-07-13 PullB straight-arm-pulldown; on 2026-07-21 the
   // app replayed the dip verbatim and the user rightly called it out.
   const h = [...history, mkEntry('2026-07-22', 'PullB', 'straight-arm-pulldown', [
     { weight: 30, reps: 13 }, { weight: 37.5, reps: 12 }, { weight: 30, reps: 12 },
   ])];
   const rx = E.prescribe(plan, h, 'PullB', slot('PullB', 'straight-arm-pulldown'), meso);
-  assert.deepEqual(rx.sets.map((s) => s.weight), [30, 37.5, 37.5]);
-  // Weights carry over from the night; the rep ask does not — a held weight
-  // always asks for the top of the range, because that is the only thing that
-  // earns the raise the card promises.
-  assert.deepEqual(rx.sets.map((s) => s.reps), [15, 15, 15]);
+  assert.deepEqual(rx.sets.map((s) => s.weight), [37.5, 37.5, 37.5]);
+  // 37.5 was done once (12 reps): the ask repeats those reps on every set.
+  assert.deepEqual(rx.sets.map((s) => s.reps), [12, 12, 12]);
 });
 
 // ——— Cross-day progression: overlap days share their evidence ———
@@ -672,8 +690,8 @@ ok('a fresher, heavier day raises the whole shape (shape preserved)', () => {
   assert.equal(rx.basis, 'cross');
   assert.equal(rx.cross.sessionType, 'PushB');
   assert.equal(rx.cross.weight, 157.5);
-  // the PushA ramp survives, shifted up so its top lands on the proven weight
-  assert.deepEqual(rx.sets.map((s) => s.weight), [127.5, 150, 157.5]);
+  // one working weight, lifted to the proven weight
+  assert.deepEqual(rx.sets.map((s) => s.weight), [157.5, 157.5, 157.5]);
 });
 ok('cross-day evidence must satisfy THIS slot’s rep floor', () => {
   // a heavy 157.5×6 on another day says nothing about an 8–10 slot
@@ -761,26 +779,31 @@ ok('the moment a session the trainer has not seen is logged, overrides expire', 
   const rx = E.prescribe(plan, h, 'PullB', slot('PullB', 'db-shrug'), mesoNow, coach);
   assert.equal(rx.basis, 'repeat'); // standing rules take back over, honestly
 });
-// 2026-10-29: locking a phase by hand changed nothing on the card. Every slot
-// of the 28 October packet carried an override and the override branch ran
-// before the phase was read, so Meso 3, Calibration and Prep all printed the
-// deload numbers. The trainer's loads now hold only under the kind of phase
-// they were written for.
-ok('a phase locked by hand sets aside a review written for another kind of phase', () => {
+// 2026-10-29: locking a phase by hand changed nothing on the card, so the
+// lock was made to set aside any packet written for another kind of phase.
+// 2026-12-07: that rule kept every calendar-pinned packet off his card from
+// 25 Nov to 6 Dec under a lock to Meso 3 (his 5 and 6 Dec notes). Now the
+// trainer's fresh packet wins over a lock, except a lock to a DELOAD, which
+// is him asking for a lighter week.
+ok('a hand lock never hides the trainer, except a lock to a deload', () => {
   const h = [...history, mkEntry('2026-07-21', 'PullB', 'db-shrug', mkSets(70, 12, 3))];
   const coach = coachPkt([{ exercise: 'db-shrug', session: 'PullB', sets: mkSets(55, 12, 2) }],
     { review: { block: { phase: 'meso1' } } });
   const s = slot('PullB', 'db-shrug');
-  const auto = E.prescribe(plan, h, 'PullB', s, mesoNow, coach);
-  assert.equal(auto.basis, 'coach');
+  assert.equal(E.prescribe(plan, h, 'PullB', s, mesoNow, coach).basis, 'coach');
   const deload = E.phaseForDate(plan, '2026-07-22', 'deload2');
   const prep = E.phaseForDate(plan, '2026-07-22', 'prep');
   const meso3 = E.phaseForDate(plan, '2026-07-22', 'meso3');
   assert.equal(E.coachPhaseMatches(plan, coach, deload), false);
   assert.notEqual(E.prescribe(plan, h, 'PullB', s, deload, coach).basis, 'coach');
-  assert.equal(E.prescribe(plan, h, 'PullB', s, prep, coach).basis, 'hold');
-  // same KIND of phase: the engine reads only the type, so the review stands
+  assert.equal(E.prescribe(plan, h, 'PullB', s, prep, coach).basis, 'coach');
   assert.equal(E.prescribe(plan, h, 'PullB', s, meso3, coach).basis, 'coach');
+  // the real case: an assessment packet under a lock to Meso 3
+  const assess = coachPkt([{ exercise: 'db-shrug', session: 'PullB', sets: mkSets(70, 10, 3) }],
+    { review: { block: { phase: 'prep' } } });
+  assert.equal(E.coachPhaseMatches(plan, assess, meso3), true);
+  // with NO lock, the kinds must still agree
+  assert.equal(E.coachPhaseMatches(plan, assess, E.phaseForDate(plan, '2026-07-22')), false);
 });
 ok('a packet that names no phase is read by its date', () => {
   const coach = coachPkt([]);

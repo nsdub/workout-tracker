@@ -56,37 +56,23 @@ function beatTheRange(x) {
 }
 
 // What the prescription did to last visit's WEIGHTS, in the athlete's words.
-// Works off the SAME two things the user can see: the sets on the card and
-// the sets on the LAST line. If they match, there is nothing to explain.
+// Since 7 Dec the card asks ONE working weight on every set (the heaviest
+// weight he moved inside the range last visit), so the only things to explain
+// are a staircase or a drop flattened to that weight, and the set count.
 function repeatDeltas(x) {
   const a = alignPrev(x);
   if (!a) return [];
   const { prevSets } = a;
   const out = [];
-  const raised = [];
-  const dropped = [];
-  for (let i = 0; i < Math.min(x.sets.length, prevSets.length); i++) {
-    const now = x.sets[i]?.weight ?? 0;
-    const was = a.at(i)?.weight ?? 0;
-    if (now > was) raised.push(i + 1);
-    else if (now < was) dropped.push(i + 1);
-  }
-  if (raised.length) {
-    out.push(`with ${setList(raised)} brought up so the night never steps backwards`);
-  }
-  // A held weight never goes DOWN on its own any more (there is no machine
-  // model to snap to). If one did, the card must still say so rather than
-  // claim "same weights" over a strip that disagrees.
-  if (dropped.length) {
-    out.push(`${setList(dropped)} lowered`);
+  const w = x.sets[0]?.weight ?? 0;
+  if (prevSets.some((q) => (q.weight ?? 0) !== w)) {
+    out.push(`one working weight on every set, <span class="num">${W(x, w)}</span>, the heaviest you did inside the range`);
   }
   if (x.sets.length > prevSets.length) {
     out.push(`padded back to the planned ${x.sets.length} sets (you logged ${prevSets.length})`);
   }
-  // The other direction was silent: a 3-set night against a 2-set slot showed
-  // two rows and a sentence claiming the night was carried over whole.
   if (x.sets.length < prevSets.length) {
-    out.push(`cut to the planned ${x.sets.length} sets from the ${prevSets.length} you logged, keeping the heaviest`);
+    out.push(`cut to the planned ${x.sets.length} sets from the ${prevSets.length} you logged`);
   }
   return out;
 }
@@ -116,7 +102,13 @@ export const BASIS = {
   repeat: (x) => {
     const changes = repeatDeltas(x);
     const src = x.srcDate ? ` (${fmtDate(x.srcDate)})` : '';
-    const tail = ` Hit ${x.repMax} ${repsWord(x)} on every set tonight and the app raises this lift next time.`;
+    // Tonight's ask is one rep over his weakest working set (or the same reps
+    // when he did the weight only once), never a jump to the top of the
+    // range. The sentence says tonight's number AND what earns the raise.
+    const ask = Math.min(...x.sets.map((q) => q.reps ?? x.repMax));
+    const tail = ask >= x.repMax
+      ? ` Hit ${x.repMax} ${repsWord(x)} on every set tonight and the app raises this lift next time.`
+      : ` Tonight: ${ask} ${repsWord(x)} on every set. Reach ${x.repMax} on every set and the app raises this lift next time.`;
     // "Same weights as Jul 23, set 2 brought up" contradicts itself inside
     // one sentence — the moment anything moved, the lead has to be "built
     // from", not "same as".

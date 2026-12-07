@@ -18,6 +18,8 @@ export const toLb = (kg) => kg / KG_PER_LB;
 // a kg entry exact on the way back (52.5 kg → 115.743 lb → 52.5 kg).
 export const roundW = (w) => (w == null ? w : Math.round(w * 1000) / 1000);
 export const DEFAULT_KG_STEP = 2.5;
+export const DUMBBELL_ISOLATION_STEP = 2.5;
+export const DUMBBELL_FINE_UNTIL = 25;
 
 // The unit this lift is shown and typed in: the exercise's own (a gym-profile
 // overlay sets it per machine), else the plan's default, else lb.
@@ -40,6 +42,22 @@ export function applyGymProfile(plan, profile) {
     if (p.unit === 'kg' || p.unit === 'lb') next.unit = p.unit;
     if (typeof p.as === 'string' && p.as.trim()) next.as = p.as.trim();
     exercises[id] = next;
+  }
+  return { ...plan, exercises };
+}
+
+// The machine steps the trainer recorded for ONE gym, from his own readouts
+// (program.json `gym_steps`: { "<gym>": { "<exercise-id>": <lb step> } }).
+// A selectorized leg press that moves in 20 lb steps cannot load 210, and on
+// 3 December the app's card asked exactly that. A lift with a gym step climbs
+// by that step and lands on that grid.
+export function applyGymSteps(plan, gym) {
+  const steps = plan?.gymSteps?.[gym ?? ''];
+  if (!steps || typeof steps !== 'object') return plan;
+  const exercises = { ...plan.exercises };
+  for (const [id, step] of Object.entries(steps)) {
+    if (!(typeof step === 'number' && step > 0)) continue;
+    exercises[id] = { ...(exercises[id] ?? { name: id }), increment: step, stepGrid: true };
   }
   return { ...plan, exercises };
 }
@@ -158,7 +176,7 @@ export function programChangesSince(program, sinceVersion = 0) {
 // The progression step for a lift, IN POUNDS. A kg machine steps in kg
 // (2.5 by default, or the exercise's own incrementKg) and the lb figure is
 // that step converted, so a prescription lands on a number the kg dial shows.
-export function increment(plan, id) {
+export function increment(plan, id, atWeight = null) {
   const meta = exMeta(plan, id);
   if (meta.bodyweight) return 0;
   if (unitFor(plan, id) === 'kg') {
@@ -169,6 +187,13 @@ export function increment(plan, id) {
   // stack — can say so per-exercise; the upper/lower rule is only the
   // default, not a law of the gym.
   if (typeof meta.increment === 'number' && meta.increment > 0) return meta.increment;
+  // A light dumbbell isolation lift climbs one dumbbell at a time. The 5 lb
+  // upper-body default took a lateral raise from 17.5 straight to 22.5 on
+  // 5 December, past the 20 he picked up instead ("Idiotic weight suggestion").
+  // Racks step 2.5 lb only in the light end; from 25 lb up they go in 5s.
+  if (meta.equipment === 'dumbbell' && meta.compound !== true) {
+    return atWeight != null && atWeight >= DUMBBELL_FINE_UNTIL ? 5 : DUMBBELL_ISOLATION_STEP;
+  }
   // A catalogue entry can declare itself a heavy lower lift (`lower: true`)
   // so a squat the trainer rotates in steps in 10s without a rules edit.
   return (meta.lower === true || plan.rules.progression.lowerExercises.includes(id))
@@ -233,7 +258,10 @@ export function effectivePlan(plan, decisions = [], program = null) {
       for (const [id, x] of Object.entries(program.exercises ?? {})) {
         if (x && typeof x === 'object') exercises[id] = { ...(plan.exercises[id] ?? {}), ...x };
       }
-      return { ...plan, sessions, exercises, programVersion: program.version ?? null };
+      return {
+        ...plan, sessions, exercises, programVersion: program.version ?? null,
+        ...(program.gym_steps && typeof program.gym_steps === 'object' ? { gymSteps: program.gym_steps } : {}),
+      };
     }
   }
   // Sort by when he actually answered. The previous version trusted array
@@ -625,17 +653,21 @@ export function coachPhaseFor(plan, coach) {
   return written ? phaseForDate(plan, written).phase : null;
 }
 
-// A phase locked by hand did nothing while a fresh review was in force: every
-// slot carried an override and the override branch returns before the phase
-// is read, so Meso 3, Deload and Prep all printed the same deload numbers. The
-// trainer's loads are written for ONE kind of phase; under a different kind
-// they are set aside and the standing rules for the locked phase run instead.
-// Compared by type, not id, because type is all the engine reads: two deloads
-// prescribe alike, and so do the three build blocks.
+// A phase locked by hand used to set the trainer's packet aside whenever the
+// lock's phase type differed from the packet's. validate-coach pins every
+// packet to the CALENDAR phase, so under a lock to Meso 3 no packet written
+// for the 25 November lighter week, the 2 December assessment or prep could
+// ever reach the card: from 25 November to 6 December he trained the app's
+// own build card and wrote notes against its numbers on 5 and 6 December.
+// The trainer's fresh packet now wins over a lock, with one exception: a lock
+// to a DELOAD is him asking for a lighter week, and a build packet must not
+// overrule that. Without a lock, the types must still agree.
 export function coachPhaseMatches(plan, coach, phaseInfo) {
   const written = coachPhaseFor(plan, coach);
   if (!written || !phaseInfo?.phase) return true;
-  return written.type === phaseInfo.phase.type;
+  if (written.type === phaseInfo.phase.type) return true;
+  if (phaseInfo.override) return phaseInfo.phase.type !== 'deload';
+  return false;
 }
 
 function coachOverrideFor(coach, sessionType, exId) {
@@ -805,55 +837,66 @@ export function prescribe(plan, history, sessionType, slot, phaseInfo, coach = n
 
   const prev = normalizeSets(last.ex.sets);
   const prevTop = topSet(prev)?.weight ?? null;
-  // Progression needs every prescribed set, not just every logged one —
-  // 2-of-4 sets at the top of the range is an unfinished session, not a trigger.
-  const grow = phase?.type !== 'prep' && prev.length >= slot.sets && progressionMet(prev, slot.repMax);
-  // Smashing the ceiling by 2+ reps on every set earns a double jump — but
-  // only on compounds. +10 on a deadlift is ~4%; +10 on a curl is a form
-  // breakdown waiting to happen, so isolation lifts take the single step no
-  // matter how loud the rep surplus.
-  const rungs = grow && meta.compound === true && prev.every((s) => s.reps >= slot.repMax + 2) ? 2 : 1;
-  const jump = inc * rungs;
+  // ONE WORKING WEIGHT. The card used to copy the shape of the last visit and
+  // add a step to every set, so a night he ramped (smith incline 170, 185,
+  // 190, 190 on 5 December) came back as a staircase, and a night he dropped
+  // the weight (crossover 17.5, 15.5, 15.5) came back as three sets at 17.5.
+  // On 5 December he wrote "Why are we doing this weird step up of weight
+  // across the four sets", and the trainer's assessment asks one weight on
+  // every set. The working weight is the heaviest weight he moved for at
+  // least the bottom of the slot's rep range (a set short of the range was a
+  // try, not his working weight); if nothing reached the range, the heaviest
+  // weight he logged. Every set is prescribed at that weight.
+  const performed = performedOrder(last.ex.sets).filter((q) => q.weight > 0 && q.reps > 0);
+  const inRange = performed.filter((q) => q.reps >= slot.repMin);
+  const pool = inRange.length ? inRange : performed;
+  const workW = pool.length ? Math.max(...pool.map((q) => q.weight)) : null;
+  const work = workW == null ? [] : performed.filter((q) => q.weight === workW);
+  const once = work.length < 2;
+  // Progression: every set at the working weight reached the top of the
+  // range, and he did at least as many sets that night as the slot asks
+  // (2-of-4 at the top is an unfinished night, not a trigger). A weight he
+  // did only once (the top of a ramp) earns no raise until he has done it on
+  // more than one set — unless the slot itself asks a single set.
+  const grow = phase?.type !== 'prep' && prev.length >= slot.sets
+    && work.length >= Math.min(2, slot.sets) && progressionMet(work, slot.repMax);
+  // Smashing the ceiling by 2+ reps on every working set earns a double jump,
+  // but only on compounds: +10 on a deadlift is ~4%, +10 on a curl is a form
+  // breakdown waiting to happen.
+  const rungs = grow && meta.compound === true && work.every((q) => q.reps >= slot.repMax + 2) ? 2 : 1;
+  const jump = (workW != null ? increment(plan, slot.id, workW) : inc) * rungs;
   const lastPhase = plan.phases.find((p) => p.id === last.entry.phase);
   const fromCalibration = lastPhase?.type === 'calibration';
-  // Progressing out of calibration returns at least to the seed — the -10%
-  // week must never sandbag the meso. But the seed is only owed if the
-  // calibration top actually landed at its reduced ask: a lift that came in
-  // far under (20 against a 25 ask, seed 30) hasn't earned a teleport to a
-  // weight it never touched — it climbs one honest jump from where it stands.
+  // Progressing out of calibration returns at least to the seed, but only if
+  // the calibration top actually landed at its reduced ask.
   const seedEarned = fromCalibration && slot.seed != null && prevTop != null
     && prevTop >= backoffInfo(slot.seed, lastPhase?.loadFactor ?? 0.9, inc).weight;
-  // THE ASK, not the memory of last time. While the weight is held, the ONLY
-  // thing that earns the raise is repMax on every set — that is exactly what
-  // progressionMet tests, and exactly what the card's own sentence promises
-  // ("hit 12 reps on every set and the app raises this lift next time").
-  // Copying last visit's reps forward put "×10" on screen underneath that
-  // sentence, and an athlete who obeyed the card to the letter could never
-  // trigger the progression the same card was promising him. Prep is the one
-  // exception: it holds by design and its card says matching last time IS the
-  // win, so prep alone keeps last visit's reps.
-  const askReps = (src) => (phase?.type === 'prep'
-    ? clamp(src.reps, slot.repMin, slot.repMax)
-    : slot.repMax);
-  // When the night ran LONGER than the plan asks for, the sets that survive
-  // into the prescription are the working ones. Indexing a ramp from the front
-  // kept the warm-ups and threw the top set away — a 142.5/142.5/150 night
-  // came back as two sets of 142.5, quietly retiring a weight he had already
-  // pressed. The deload branch already takes the tail for exactly this reason.
-  const off = Math.max(0, prev.length - nSets);
-  const sets = Array.from({ length: nSets }, (_, i) => {
-    const src = prev[Math.min(i + off, prev.length - 1)];
-    // A set saved without a weight is an anomaly, not a rung to climb from:
-    // adding an increment to 0 invents a 7.5 lb "working set". Same rule
-    // applyCross already uses — leave the anomaly exactly where it is.
-    if (!(src.weight > 0)) return { weight: src.weight, reps: grow ? slot.repMin : askReps(src) };
-    // Held: the weight he logged, to the decimal. Whatever he typed at
-    // whatever gym is the only model of the machine the app has.
-    if (!grow) return { weight: src.weight, reps: askReps(src) };
-    let w = roundW(src.weight + jump);
+  // THE REP ASK while the weight holds: one rep more than his weakest set at
+  // the working weight, inside the slot's range. Asking the top of the range
+  // on every set took neck flexion from 12 to 20 reps and the crossover from
+  // 12 to 15 on 5 December ("From 12 reps to 20 reps?!?!?"). One rep a visit
+  // still walks him to the top of the range, which is what earns the raise.
+  // Prep holds by design and asks exactly what he matched last time. A weight
+  // done only once asks those reps again, now on every set.
+  const minWork = work.length ? Math.min(...work.map((q) => q.reps)) : slot.repMin;
+  const heldReps = phase?.type === 'prep' || once
+    ? clamp(minWork, slot.repMin, slot.repMax)
+    : clamp(minWork + 1, slot.repMin, slot.repMax);
+  // A lift on a gym's step grid (a 20 lb selectorized leg press) lands on it.
+  const onGrid = (w) => (meta.stepGrid && inc > 0 ? roundW(Math.round(w / inc) * inc) : w);
+  let sets;
+  if (workW == null) {
+    // Nothing loaded was logged (every set saved without a weight): leave the
+    // anomaly where it is rather than invent a working weight.
+    sets = Array.from({ length: nSets }, () => ({ weight: prev[prev.length - 1]?.weight ?? null, reps: slot.repMin }));
+  } else if (grow) {
+    let w = onGrid(roundW(workW + jump));
     if (seedEarned) w = Math.max(w, slot.seed);
-    return { weight: w, reps: slot.repMin };
-  });
+    sets = Array.from({ length: nSets }, () => ({ weight: w, reps: slot.repMin }));
+  } else {
+    // Held: the weight he logged, to the decimal.
+    sets = Array.from({ length: nSets }, () => ({ weight: workW, reps: heldReps }));
+  }
   const newTop = Math.max(0, ...sets.map((s) => s.weight ?? 0));
   // The visit these numbers were actually built from — carried out whole so
   // the card can display THAT session rather than re-deriving "most recent"
@@ -862,16 +905,17 @@ export function prescribe(plan, history, sessionType, slot, phaseInfo, coach = n
   // Per-set rises, so a MIXED shape (set 1 climbs, the top two hold) can't
   // be labelled "weight holds" while set 1 in fact went up. Zero only when
   // nothing moved at all.
-  const rose = grow ? Math.max(0, ...sets.map((s, i) => (s.weight ?? 0) - (prev[Math.min(i, prev.length - 1)].weight ?? 0))) : 0;
+  const rose = grow ? Math.max(0, ...sets.map((q) => (q.weight ?? 0) - (workW ?? 0))) : 0;
   const base = {
     sets,
     basis: grow ? 'progress' : phase?.type === 'prep' ? 'hold' : 'repeat',
-    prevTop,
-    increment: grow && prevTop != null ? +Math.max(rose, newTop - prevTop).toFixed(2) : 0,
+    // the working weight the card's sentence talks about, not a one-off top
+    prevTop: workW ?? prevTop,
+    increment: grow && workW != null ? +Math.max(rose, newTop - workW).toFixed(2) : 0,
     source,
   };
   if (phase?.type === 'prep') return base; // prep holds — no cross-day raises either
-  return applyCross(sets, prevTop, source) ?? base;
+  return applyCross(sets, workW ?? prevTop, source) ?? base;
 }
 
 // Every slot of a session, prescribed — the whole night's numbers in one

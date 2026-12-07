@@ -991,11 +991,17 @@ await ok('no card claims a repeat it did not make, and none asks for reps its ow
       rows++;
       const why = (BASIS[r.basis]?.(r) ?? '').replace(/<[^>]+>/g, '');
       assert.ok(why, `${type}/${r.id}: no sentence at all`);
-      // 1. The rep ask IS the trigger. A held weight that asks for less than
-      //    repMax makes its own "hit N and the app raises this" unreachable.
+      // 1. The rep ask and the sentence agree. Since 7 Dec a held weight asks
+      //    one rep over the weakest set (12 → 20 on neck flexion was the
+      //    failure), so any ask under repMax must be NAMED in the sentence as
+      //    tonight's number, beside what earns the raise.
       if (r.basis === 'repeat' && !r.bodyweight) {
-        assert.ok(r.sets.every((s) => s.reps === r.repMax),
-          `${type}/${r.id}: card asks ${r.sets.map((s) => s.reps).join('/')} reps but its note demands ${r.repMax}`);
+        const ask = Math.min(...r.sets.map((s) => s.reps));
+        assert.ok(r.sets.every((s) => s.reps === ask && s.reps >= r.repMin && s.reps <= r.repMax),
+          `${type}/${r.id}: card asks ${r.sets.map((s) => s.reps).join('/')} reps, not one number inside ${r.repMin}-${r.repMax}`);
+        if (ask < r.repMax) assert.ok(why.includes(`Tonight: ${ask} `) && why.includes(`Reach ${r.repMax}`),
+          `${type}/${r.id}: asks ${ask} but the sentence does not say so: ${why}`);
+        assert.ok(r.sets.every((s) => s.weight === r.sets[0].weight), `${type}/${r.id}: more than one working weight`);
       }
       // 2. "Exactly" is a claim about numbers the user can see. It was being
       //    printed over sets that had been snapped, padded, trimmed or clamped.
@@ -1017,20 +1023,22 @@ await ok('no card claims a repeat it did not make, and none asks for reps its ow
         const off = Math.max(0, prev.length - r.sets.length);
         const moved = r.sets.some((s, i) => (s.weight ?? 0) !== (prev[i + off]?.weight ?? 0))
           || r.sets.length !== prev.length;
-        assert.equal(moved, /brought up|lowered|padded|cut to/.test(why),
+        assert.equal(moved, /one working weight|padded|cut to/.test(why),
           `${type}/${r.id}: weights ${moved ? 'moved but the card is silent' : 'held but the card claims a change'} — ${why}`);
         // 4. A held weight is printed exactly as he logged it — no machine
-        //    model rewrites his number (v84).
+        //    model rewrites his number (v84). Since 7 Dec it is the heaviest
+        //    weight he moved INSIDE the range: never below any such set.
+        const inRange = prev.filter((q) => (q.weight ?? 0) > 0 && (q.reps ?? 0) >= r.repMin);
+        const floor = Math.max(0, ...inRange.map((q) => q.weight));
         r.sets.forEach((s, i) => {
-          const was = prev[i + off]?.weight ?? 0;
-          if (s.weight > 0 && was > 0) assert.ok(s.weight >= was, `${type}/${r.id} set ${i + 1}: ${s.weight} is below the ${was} he logged`);
+          if (s.weight > 0 && floor > 0) assert.ok(s.weight >= floor, `${type}/${r.id} set ${i + 1}: ${s.weight} is below the ${floor} he moved inside the range`);
         });
-        // 5. A rep ask BELOW what he logged only happens when he went past the
-        //    top of the range — and the card has to say so, or the number just
-        //    shrinks on screen for no visible reason.
-        const under = r.sets.some((s, i) => prev[i + off] && (prev[i + off].reps ?? 0) > s.reps);
+        // 5. A rep ask BELOW what he logged AT THE WORKING WEIGHT only happens
+        //    when he went past the top of the range — and the card says so.
+        const atW = prev.filter((q) => q.weight === r.sets[0].weight);
+        const under = atW.some((q) => (q.reps ?? 0) > r.sets[0].reps);
         if (under) {
-          assert.match(why, /past the top of the range/,
+          assert.ok(/past the top of the range/.test(why) || why.includes(`Tonight: ${r.sets[0].reps} `),
             `${type}/${r.id}: asks for fewer reps than logged with no explanation — ${why}`);
         }
       }
