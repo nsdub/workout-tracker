@@ -1,6 +1,6 @@
 {
-  "version": 22,
-  "date": "2026-12-06",
+  "version": 23,
+  "date": "2026-12-08",
   "written_by": "daily-training-brief",
   "note": "v1 is the snapshot of plan.json with every decision the athlete accepted through 2026-10-13. From here the daily review owns this file.",
   "sessions": {
@@ -117,14 +117,6 @@
           "repMax": 12,
           "rest": 75,
           "seed": 17.5
-        },
-        {
-          "id": "face-pulls",
-          "sets": 2,
-          "repMin": 12,
-          "repMax": 15,
-          "rest": 60,
-          "seed": 27.5
         }
       ]
     },
@@ -141,7 +133,7 @@
         },
         {
           "id": "standing-calf-raise",
-          "sets": 3,
+          "sets": 4,
           "repMin": 12,
           "repMax": 15,
           "rest": 75,
@@ -204,7 +196,7 @@
       "exercises": [
         {
           "id": "db-shoulder-press",
-          "sets": 4,
+          "sets": 3,
           "repMin": 8,
           "repMax": 12,
           "rest": 180,
@@ -227,12 +219,12 @@
           "seed": 15
         },
         {
-          "id": "cable-crossover-high-low",
-          "sets": 2,
+          "id": "cable-lateral-raise",
+          "sets": 3,
           "repMin": 12,
           "repMax": 15,
-          "rest": 75,
-          "seed": 27.5
+          "rest": 60,
+          "note": "A second side-delt lift tonight, on purpose: side delts are the stage priority, and a cable from across the body loads them differently from the dumbbell raise. One arm at a time, handle at the bottom of the stack; lead with the elbow and stop at shoulder height."
         },
         {
           "id": "reverse-pec-deck",
@@ -343,7 +335,7 @@
         },
         {
           "id": "leg-extension",
-          "sets": 3,
+          "sets": 4,
           "repMin": 10,
           "repMax": 12,
           "rest": 90,
@@ -351,7 +343,7 @@
         },
         {
           "id": "leg-press-low",
-          "sets": 3,
+          "sets": 4,
           "repMin": 10,
           "repMax": 12,
           "rest": 180,
@@ -390,7 +382,7 @@
         },
         {
           "id": "ab-crunch-machine",
-          "sets": 3,
+          "sets": 2,
           "repMin": 10,
           "repMax": 12,
           "rest": 60,
@@ -2992,6 +2984,332 @@
         "2026-10-28:overhead-cable-triceps",
         "2026-12-05:chest-dip"
       ]
+    },
+    {
+      "version": 23,
+      "date": "2026-12-08",
+      "session": "LegsA",
+      "exercise": "standing-calf-raise",
+      "kind": "sets",
+      "before": {
+        "sets": 3
+      },
+      "after": {
+        "sets": 4
+      },
+      "why": "One more set of calf press on Legs A, three to four. Calves had 8 direct sets a week, under the roughly 10 a week the research starts at. Calf press went 300 for 15, 15, 12 on 25 November and 15, 15, 13 on 30 November, then 15 on every set on 3 and 7 December, so they handle the work. The set goes on Legs A because on 3 December you asked whether five calf sets in one night on Legs B was deliberate; Legs B stays at five.",
+      "evidence": [
+        "2026-12-07:standing-calf-raise",
+        "2026-12-03:standing-calf-raise",
+        "2026-11-25:standing-calf-raise",
+        "2026-12-03:note"
+      ]
+    },
+    {
+      "version": 23,
+      "date": "2026-12-08",
+      "session": "LegsB",
+      "exercise": "leg-press-low",
+      "kind": "sets",
+      "before": {
+        "sets": 3
+      },
+      "after": {
+        "sets": 4
+      },
+      "why": "A fourth set of leg press on Legs B. Quads are a stage muscle and did 14 counted sets in the week of 30 November, at the low end. On 7 December you did all four leg press sets on Legs A at 220 for 10, all four done, where on 30 November the fourth was not, so a fourth set on Legs B is work you have shown you finish.",
+      "evidence": [
+        "2026-12-07:leg-press-low",
+        "2026-12-03:leg-press-low"
+      ]
+    },
+    {
+      "version": 23,
+      "date": "2026-12-08",
+      "session": "LegsB",
+      "exercise": "leg-extension",
+      "kind": "sets",
+      "before": {
+        "sets": 3
+      },
+      "after": {
+        "sets": 4
+      },
+      "why": "A fourth set of leg extension on Legs B, for the same reason as the leg press: more quad work on the day you are freshest for it. You did 165 for 12 on all three sets on 7 December and 165 for 10 on all three on 3 December.",
+      "evidence": [
+        "2026-12-07:leg-extension",
+        "2026-12-03:leg-extension"
+      ]
+    },
+    {
+      "version": 23,
+      "date": "2026-12-08",
+      "session": "PushB",
+      "exercise": "cable-crossover-high-low",
+      "kind": "remove",
+      "before": {
+        "id": "cable-crossover-high-low",
+        "sets": 2,
+        "repMin": 12,
+        "repMax": 15,
+        "rest": 75,
+        "seed": 27.5
+      },
+      "after": null,
+      "why": "The two sets of high-to-low cable crossover come off Push B. Chest had 18 direct sets a week, the most of any muscle, while side delts had 9; chest now has 16 (smith incline, two chest press slots, the low-to-high crossover and dips), and the two sets go to side delts.",
+      "evidence": [
+        "2026-12-01:cable-crossover-high-low",
+        "2026-12-05:machine-chest-press"
+      ]
+    },
+    {
+      "version": 23,
+      "date": "2026-12-08",
+      "session": "PushB",
+      "exercise": "cable-lateral-raise",
+      "kind": "add",
+      "before": null,
+      "after": {
+        "id": "cable-lateral-raise",
+        "sets": 3,
+        "repMin": 12,
+        "repMax": 15,
+        "rest": 60,
+        "note": "A second side-delt lift tonight, on purpose: side delts are the stage priority, and a cable from across the body loads them differently from the dumbbell raise. One arm at a time, handle at the bottom of the stack; lead with the elbow and stop at shoulder height.",
+        "position": 4
+      },
+      "why": "Three sets of one-arm cable lateral raise on Push B, in the place of the crossover. Side delts are what makes the shoulders look wide on stage, and they had 9 direct sets a week; now 12. It is a different movement from the dumbbell raise you do earlier that night, not more sets of the same lift, which fits your 2 December point about diminishing returns from many sets of one exercise.",
+      "evidence": [
+        "2026-12-06:cable-lateral-raise",
+        "2026-12-02:note"
+      ]
+    },
+    {
+      "version": 23,
+      "date": "2026-12-08",
+      "session": "PushB",
+      "exercise": "db-shoulder-press",
+      "kind": "sets",
+      "before": {
+        "sets": 4
+      },
+      "after": {
+        "sets": 3
+      },
+      "why": "Dumbbell shoulder press on Push B goes from four sets to three. Front delts already get a lot of work from every press (14 counted sets a week before this change, 13 after, more than side delts), the fourth set was not done on 1 December, and your 2 December note asked about the value of many sets of one exercise. Three hard sets keep the lift; the set goes to side delts.",
+      "evidence": [
+        "2026-12-01:db-shoulder-press",
+        "2026-12-02:note"
+      ]
+    },
+    {
+      "version": 23,
+      "date": "2026-12-08",
+      "session": "PullA",
+      "exercise": "face-pulls",
+      "kind": "remove",
+      "before": {
+        "id": "face-pulls",
+        "sets": 2,
+        "repMin": 12,
+        "repMax": 15,
+        "rest": 60,
+        "seed": 27.5
+      },
+      "after": null,
+      "why": "Face pulls come off Pull A and stay on Pull B. Rear delts still get the reverse pec deck on Push B, face pulls on Pull B and a share of every row, and Pull A was the night the last sets kept being dropped (18 of 22 sets on 6 December). The two sets pay for the extra quad and calf work, so the week does not get longer.",
+      "evidence": [
+        "2026-12-06:face-pulls",
+        "2026-12-02:face-pulls"
+      ]
+    },
+    {
+      "version": 23,
+      "date": "2026-12-08",
+      "session": "LegsB",
+      "exercise": "ab-crunch-machine",
+      "kind": "sets",
+      "before": {
+        "sets": 3
+      },
+      "after": {
+        "sets": 2
+      },
+      "why": "Ab crunch machine on Legs B goes from three sets to two. Legs B is getting a fourth set of leg press and of leg extension, and your abs still get the ab wheel that night and three crunch sets on Legs A. How your abs look on stage will come from how lean you are, not from a sixth set of crunches.",
+      "evidence": [
+        "2026-12-03:ab-crunch-machine",
+        "2026-12-07:ab-crunch-machine"
+      ]
+    },
+    {
+      "version": 23,
+      "date": "2026-12-08",
+      "kind": "phases",
+      "before": {
+        "prep": {
+          "id": "prep",
+          "type": "prep",
+          "start": "2026-12-09",
+          "end": "2027-03-31"
+        }
+      },
+      "after": {
+        "phases": [
+          {
+            "id": "prep",
+            "type": "prep",
+            "start": "2026-12-09",
+            "end": "2027-01-10"
+          },
+          {
+            "id": "deload5",
+            "type": "deload",
+            "start": "2027-01-11",
+            "end": "2027-01-17"
+          },
+          {
+            "id": "prep2",
+            "type": "prep",
+            "start": "2027-01-18",
+            "end": "2027-02-21"
+          },
+          {
+            "id": "peak",
+            "type": "deload",
+            "start": "2027-02-22",
+            "end": "2027-03-01"
+          },
+          {
+            "id": "postshow",
+            "type": "recovery",
+            "start": "2027-03-02",
+            "end": "2027-03-31"
+          }
+        ]
+      },
+      "why": "The road to 1 March, dated. Prep runs 9 December to 10 January; a lighter week 11 to 17 January (lighter weights, fewer sets) because recovery gets harder the longer you diet; prep again 18 January to 21 February; the final week 22 February to 1 March is a taper (fewer sets, no heavy deadlifts or hard leg work in the last days, so you are full rather than flat and sore on stage), with its own sessions written before it starts; then recovery from 2 March. Through prep the aim is to keep every weight you lift now while you get leaner; holding a weight at the same reps is a win.",
+      "evidence": [
+        "2026-12-07:leg-press-low",
+        "2026-12-06:deadlift"
+      ]
+    },
+    {
+      "version": 23,
+      "date": "2026-12-08",
+      "kind": "gym_steps",
+      "before": null,
+      "after": {
+        "NYC": {
+          "machine-chest-press": 7.5,
+          "leg-press-low": 20,
+          "standing-calf-raise": 20,
+          "leg-extension": 7.5,
+          "leg-curl": 7.5
+        }
+      },
+      "why": "The machine steps at your New York gym, written where the app reads them, so that on any night this review is not in force the app's own card asks only weights the machines can load: leg press and calf press in 20 lb steps (your 3 December note and your 23 July readout), chest press 15-lb plates with a 7.5 add-on (your 23 July readout), leg extension and leg curl in 7.5 steps (157.5 then 165, both logged).",
+      "evidence": [
+        "2026-12-03:note",
+        "2026-12-03:leg-press-low",
+        "2026-12-01:machine-chest-press",
+        "2026-12-07:leg-extension",
+        "2026-12-07:leg-curl"
+      ]
     }
-  ]
+  ],
+  "phases": [
+    {
+      "id": "calibration",
+      "type": "calibration",
+      "start": "2026-07-11",
+      "end": "2026-07-19"
+    },
+    {
+      "id": "meso1",
+      "type": "build",
+      "start": "2026-07-20",
+      "end": "2026-08-23"
+    },
+    {
+      "id": "meso2",
+      "type": "build",
+      "start": "2026-08-24",
+      "end": "2026-09-20"
+    },
+    {
+      "id": "deload2",
+      "type": "deload",
+      "start": "2026-09-21",
+      "end": "2026-09-27"
+    },
+    {
+      "id": "meso3",
+      "type": "build",
+      "start": "2026-09-28",
+      "end": "2026-10-25"
+    },
+    {
+      "id": "deload3",
+      "type": "deload",
+      "start": "2026-10-26",
+      "end": "2026-10-27"
+    },
+    {
+      "id": "meso3b",
+      "type": "build",
+      "start": "2026-10-28",
+      "end": "2026-11-24"
+    },
+    {
+      "id": "deload4",
+      "type": "deload",
+      "start": "2026-11-25",
+      "end": "2026-12-01"
+    },
+    {
+      "id": "assessment",
+      "type": "assessment",
+      "start": "2026-12-02",
+      "end": "2026-12-08"
+    },
+    {
+      "id": "prep",
+      "type": "prep",
+      "start": "2026-12-09",
+      "end": "2027-01-10"
+    },
+    {
+      "id": "deload5",
+      "type": "deload",
+      "start": "2027-01-11",
+      "end": "2027-01-17"
+    },
+    {
+      "id": "prep2",
+      "type": "prep",
+      "start": "2027-01-18",
+      "end": "2027-02-21"
+    },
+    {
+      "id": "peak",
+      "type": "deload",
+      "start": "2027-02-22",
+      "end": "2027-03-01"
+    },
+    {
+      "id": "postshow",
+      "type": "recovery",
+      "start": "2027-03-02",
+      "end": "2027-03-31"
+    }
+  ],
+  "gym_steps": {
+    "NYC": {
+      "machine-chest-press": 7.5,
+      "leg-press-low": 20,
+      "standing-calf-raise": 20,
+      "leg-extension": 7.5,
+      "leg-curl": 7.5
+    }
+  }
 }
