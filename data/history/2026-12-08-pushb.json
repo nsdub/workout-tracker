@@ -1,0 +1,167 @@
+{
+  "date": "2026-12-08",
+  "session_type": "PushB",
+  "phase": "meso3",
+  "week": 11,
+  "exercises": [
+    {
+      "id": "db-shoulder-press",
+      "name": "DB Shoulder Press",
+      "sets": [
+        {
+          "weight": 50,
+          "reps": 10,
+          "at": 1796766518292
+        },
+        {
+          "weight": 50,
+          "reps": 10,
+          "at": 1796766672924
+        },
+        {
+          "weight": 50,
+          "reps": 10,
+          "at": 1796766815914
+        }
+      ]
+    },
+    {
+      "id": "machine-chest-press",
+      "name": "Machine Chest Press",
+      "sets": [
+        {
+          "weight": 180,
+          "reps": 8,
+          "at": 1796766952196
+        },
+        {
+          "weight": 180,
+          "reps": 8,
+          "at": 1796767089194,
+          "restEndedAt": 1796767072228
+        },
+        {
+          "weight": 180,
+          "reps": 9,
+          "at": 1796767240147,
+          "restEndedAt": 1796767209206
+        }
+      ]
+    },
+    {
+      "id": "db-lateral-raise",
+      "name": "DB Lateral Raise",
+      "sets": [
+        {
+          "weight": 20,
+          "reps": 12,
+          "at": 1796767370377,
+          "restEndedAt": 1796767360154
+        },
+        {
+          "weight": 20,
+          "reps": 11,
+          "at": 1796767510794,
+          "restEndedAt": 1796767445385
+        },
+        {
+          "weight": 20,
+          "reps": 11,
+          "at": 1796767665411,
+          "restEndedAt": 1796767585803
+        }
+      ]
+    },
+    {
+      "id": "cable-lateral-raise",
+      "name": "Cable Lateral Raise",
+      "as": "Low to high cable crossover",
+      "sets": [
+        {
+          "weight": 17.5,
+          "reps": 12,
+          "at": 1796768293501,
+          "restEndedAt": 1796768184685
+        },
+        {
+          "weight": 17.5,
+          "reps": 11,
+          "at": 1796768388422,
+          "restEndedAt": 1796768353514
+        }
+      ],
+      "note": "Wtf I just did three sets of db lateral raises. Are you trying to injure me?"
+    },
+    {
+      "id": "reverse-pec-deck",
+      "name": "Reverse Pec Deck",
+      "sets": [
+        {
+          "weight": 112.5,
+          "reps": 12,
+          "at": 1796767841593,
+          "restEndedAt": 1796767740422
+        },
+        {
+          "weight": 112.5,
+          "reps": 11,
+          "at": 1796767984871,
+          "restEndedAt": 1796767916610
+        },
+        {
+          "weight": 112.5,
+          "reps": 11,
+          "at": 1796768109672,
+          "restEndedAt": 1796768059878
+        }
+      ]
+    },
+    {
+      "id": "rope-pushdown",
+      "name": "Rope Pushdown",
+      "sets": [
+        {
+          "weight": 52.5,
+          "reps": 12,
+          "at": 1796768515218,
+          "restEndedAt": 1796768448433
+        },
+        {
+          "weight": 57.5,
+          "reps": 10,
+          "at": 1796768618746,
+          "restEndedAt": 1796768590227
+        },
+        {
+          "weight": 57.5,
+          "reps": 10,
+          "at": 1796768735877,
+          "restEndedAt": 1796768693757
+        }
+      ]
+    },
+    {
+      "id": "db-overhead-triceps-extension",
+      "name": "Overhead DB Triceps Extension",
+      "sets": [
+        {
+          "weight": 60,
+          "reps": 11,
+          "at": 1796768900621,
+          "restEndedAt": 1796768810887
+        },
+        {
+          "weight": 60,
+          "reps": 11,
+          "at": 1796769038929,
+          "restEndedAt": 1796768975630
+        }
+      ]
+    }
+  ],
+  "world": "steamgardens",
+  "gym": "NYC",
+  "bodyweight": 202,
+  "mins": 42,
+  "startedAt": 1796746620159
+}
