@@ -1,6 +1,6 @@
 // LIFT — one objective at a time inside its world. Giant numbers, one giant
 // world-verb button, trophies for banked sets. Backend logic untouched.
-import { $, esc, fmtW, fmtWU, fmtWUnit, todayStr, fmtDate, haptic, sessionMins, weekKey, fmtSetLine, restWorkStats, mmss } from '../util.js';
+import { $, esc, fmtW, fmtWU, fmtWUnit, todayStr, fmtDate, haptic, sessionMins, weekKey, fmtSetLine, restWorkStats, mmss, repShort, repLabel, repWord } from '../util.js';
 import { store } from '../store.js';
 import * as engine from '../engine.js';
 import { flushQueue, checkConnection, pullRemote, importSeedBundle } from '../github.js';
@@ -801,7 +801,7 @@ function renderWorldScreen(draft, phaseInfo) {
   // nominal range.
   const coachReps = x.basis === 'coach' ? [...new Set(x.sets.map((q) => q.rxReps).filter((r) => r != null))] : [];
   const repRange = coachReps.length ? coachReps.join('/') : `${x.repMin === x.repMax ? x.repMin : `${x.repMin}–${x.repMax}`}`;
-  const repUnitTxt = x.repUnit === 'sec' ? 'sec' : 'reps';
+  const repUnitTxt = repLabel(x.repUnit);
   // The unit this machine reads in and what he actually does in the slot at
   // THIS gym — both his own facts, both one tap to change on the card.
   const unit = unitOf(x.id);
@@ -846,7 +846,7 @@ function renderWorldScreen(draft, phaseInfo) {
       <h1 class="obj-name"><button id="open-howto" data-ex="${esc(x.id)}">${esc(as || x.name)}<span class="qm">?</span></button></h1>
       ${as ? `<div class="obj-as">in place of <b>${esc(x.name)}</b> — ${typeof x.asTonight === 'string' ? 'tonight only' : `standing swap${gym ? ` at ${esc(gym)}` : ''}, tap “swap” to end it`}</div>` : ''}
       <div class="obj-meta">
-        <span class="chipper">${x.sets.length} × ${repRange}${x.repUnit === 'sec' ? 's' : ''}</span>
+        <span class="chipper">${x.sets.length} × ${repRange}${repShort(x.repUnit)}</span>
         ${loaded ? `<button class="chipper unit-chip" id="unit-chip" aria-label="switch this machine between pounds and kilograms"><b>${unit}</b><i>⇄ ${unit === 'kg' ? 'lb' : 'kg'}</i></button>` : ''}
         ${oddOneOut(draft, x)}
         ${x.stalled ? '<span class="chipper warn">stalled</span>' : ''}
@@ -912,7 +912,7 @@ function renderWorldScreen(draft, phaseInfo) {
         <div class="c-vals">
           <button class="g-val${freshField === 'weight' ? ' fresh' : ''}" id="g-w">${cur.weight == null ? '—' : fmtWU(cur.weight, unit)}<u>${unit}</u></button>
           <span class="c-x">×</span>
-          <button class="g-val${freshField === 'reps' ? ' fresh' : ''}" id="g-r">${cur.reps}<u>${x.repUnit === 'sec' ? 'sec' : 'reps'}</u></button>
+          <button class="g-val${freshField === 'reps' ? ' fresh' : ''}" id="g-r">${cur.reps}<u>${repLabel(x.repUnit)}</u></button>
         </div>
         <button class="g-log" id="g-log">${esc(U.copy.log)}</button>
         <button class="g-skip" id="g-skip">Skip this set</button>
@@ -1153,7 +1153,7 @@ function editValue(x, s, si, field) {
   // nominal range otherwise (same rule as the console's target).
   const repTxt = x.basis === 'coach' && s.rxReps != null ? `${s.rxReps}`
     : x.repMin === x.repMax ? `${x.repMin}` : `${x.repMin}–${x.repMax}`;
-  const unitTxt = x.repUnit === 'sec' ? 'seconds' : 'reps';
+  const unitTxt = repWord(x.repUnit);
   const unit = unitOf(x.id);
   const later = x.sets.slice(si + 1).filter((q) => !q.done && !q.skipped);
   numpadSheet({
@@ -1162,7 +1162,7 @@ function editValue(x, s, si, field) {
       ? `target ${repTxt} ${unitTxt}${later.length ? ` — set ${si + 1} only` : ''}`
       : unitTxt,
     value: isW ? (s.weight == null ? 0 : (unit === 'kg' ? Math.round(engine.toKg(s.weight) * 100) / 100 : s.weight)) : s.reps,
-    unit: isW ? unit : (x.repUnit === 'sec' ? 's' : ''),
+    unit: isW ? unit : repShort(x.repUnit).trim(),
     units: isW ? ['lb', 'kg'] : null,
     // the step at THIS set's weight (a 60 lb dumbbell walks in 5s, 15 lb in 2.5s)
     step: isW ? (engine.increment(store.livePlan(), x.id, s.weight ?? null) || x.inc) : 1,
@@ -1246,7 +1246,7 @@ function logSet(x, s, U) {
   // deload weight is light ON PURPOSE) and the engine's own prescription
   // (the app must never call its own number a typo).
   const phase = store.livePlan().phases.find((p) => p.id === store.draft.phase) ?? null;
-  const warnings = engine.validateSet(store.livePlan(), store.history, x.id, s.weight ?? 0, s.reps, { phase, prescribed: s.rxWeight ?? null, prescribedReps: s.rxReps ?? null });
+  const warnings = engine.validateSet(store.livePlan(), store.history, x.id, s.weight ?? 0, s.reps, { phase, prescribed: s.rxWeight ?? null, prescribedReps: s.rxReps ?? null, repUnit: x.repUnit ?? null });
   s.warn = warnings.length ? warnings.map((w) => w.msg).join(' — ') : null;
   s.warnDismissed = false;
   s.pr = !warnings.length && !x.adhoc && s.reps >= 1 && bestBefore > 0 && (s.weight ?? 0) > bestBefore;
@@ -1370,7 +1370,7 @@ export function howtoSheet(exId) {
   const as = asOf(exId);
   const coachReps = ex?.basis === 'coach' ? [...new Set(ex.sets.map((q) => q.rxReps).filter((r) => r != null))] : [];
   const range = ex ? (coachReps.length ? coachReps.join('/') : ex.repMin === ex.repMax ? `${ex.repMin}` : `${ex.repMin}–${ex.repMax}`) : null;
-  const unit = ex?.repUnit === 'sec' ? 'sec' : 'reps';
+  const unit = repLabel(ex?.repUnit);
   const wu = unitOf(exId);
   openSheet(`
     <h2>${esc(as || name)}</h2>

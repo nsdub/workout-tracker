@@ -19,6 +19,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import * as E from '../js/engine.js';
+import { REP_UNITS } from '../js/util.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const path = process.argv[2] ?? join(root, 'data/coach/program.json');
@@ -103,15 +104,20 @@ if (program) {
       continue;
     }
     if (!ex?.name) fail(`${tag}: name required`);
-    if (!['compound', 'hypertrophy', 'corrective', 'core'].includes(ex?.role)) fail(`${tag}: role must be compound|hypertrophy|corrective|core`);
+    // role is the trainer's own word for the lift (compound, cardio, posing,
+    // mobility, …); nothing in the app branches on it (2026-12-08).
+    if (ex?.role != null && typeof ex.role !== 'string') fail(`${tag}: role must be text`);
     if (!Array.isArray(ex?.howto) || ex.howto.length < 2 || !ex.howto.every((s) => typeof s === 'string' && s.trim())) fail(`${tag}: howto needs at least two plain sentences — the card shows them`);
   }
   for (const [id, ex] of Object.entries(catalogue)) {
     const used = ids.some((s) => (sessions[s]?.exercises ?? []).some((x) => x.id === id));
     if (!used) continue;
+    // A lift that trains none of the 19 (cardio, posing, mobility) is a lift
+    // like any other; it just adds nothing to the weekly table (2026-12-08).
     const m = ex?.muscles;
-    if (!m || !Array.isArray(m.primary) || !m.primary.length) fail(`${id}: no primary muscles — the weekly table cannot count it`);
-    for (const k of [...(m?.primary ?? []), ...(m?.secondary ?? [])]) if (!E.MUSCLES.includes(k)) fail(`${id}: unknown muscle "${k}"`);
+    if (m != null && (typeof m !== 'object' || (m.primary != null && !Array.isArray(m.primary)) || (m.secondary != null && !Array.isArray(m.secondary)))) fail(`${id}: muscles must be { primary: [...], secondary: [...] }`);
+    else if (!m?.primary?.length && !m?.secondary?.length) warn(`${id}: tagged to none of the 19 muscles — runs on the card, counts toward no muscle's weekly sets`);
+    for (const k of [...(Array.isArray(m?.primary) ? m.primary : []), ...(Array.isArray(m?.secondary) ? m.secondary : [])]) if (!E.MUSCLES.includes(k)) warn(`${id}: "${k}" is not one of the 19 muscles — the weekly table will not count it`);
   }
 
   const totals = {};
@@ -130,8 +136,8 @@ if (program) {
       if (!Number.isInteger(x.repMin) || !Number.isInteger(x.repMax) || x.repMin < 1 || x.repMax < x.repMin) fail(`${tag}: repMin/repMax must be whole numbers with 1 ≤ repMin ≤ repMax (got ${x.repMin}–${x.repMax})`);
       if (x.rest != null && !(typeof x.rest === 'number' && x.rest >= 0)) fail(`${tag}: rest must be seconds (got ${x.rest})`);
       if (x.superset && !list.some((y) => y !== x && y.superset === x.superset)) fail(`${tag}: superset "${x.superset}" has no partner in ${sid}`);
-      if (x.repUnit != null && x.repUnit !== 'sec') fail(`${tag}: repUnit is "sec" or absent (got "${x.repUnit}")`);
-      if (catalogue[x.id]?.timed && x.repUnit !== 'sec') warn(`${tag}: a timed hold without repUnit "sec" — the card will say reps`);
+      if (x.repUnit != null && !Object.hasOwn(REP_UNITS, x.repUnit)) fail(`${tag}: repUnit is one of ${Object.keys(REP_UNITS).join(', ')} or absent for reps (got "${x.repUnit}") — the card cannot show another; file it in app-bugs.json`);
+      if (catalogue[x.id]?.timed && !x.repUnit) warn(`${tag}: a timed hold without repUnit "sec" — the card will say reps`);
       if (x.note != null && typeof x.note !== 'string') fail(`${tag}: note must be text (the card shows it as the trainer's cue)`);
       if (x.alternates != null) {
         if (!Array.isArray(x.alternates)) fail(`${tag}: alternates must be a list of exercise ids`);

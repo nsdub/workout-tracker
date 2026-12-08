@@ -53,6 +53,9 @@ await ok('fmtWU shows a stored lb weight in the machine’s unit, rounded like a
   assert.equal(fmtWUnit(185, 'lb'), '185 lb');
   assert.equal(fmtSetLine([{ weight: 110.231, reps: 10 }, { weight: 110.231, reps: 10 }], { unit: 'kg' }), '2 × 50 × 10');
   assert.equal(fmtSetLine([{ weight: 110.231, reps: 10 }, { weight: 115.743, reps: 8 }], { unit: 'kg' }), '50×10 · 52.5×8');
+  assert.equal(fmtSetLine([{ weight: 0, reps: 10 }], { repUnit: 'min', bodyweight: true }), '1 × 10 min');
+  assert.equal(fmtSetLine([{ weight: 90, reps: 40 }, { weight: 90, reps: 40 }], { repUnit: 'm' }), '2 × 90 × 40 m');
+  assert.equal(fmtSetLine([{ weight: 0, reps: 45 }], { repUnit: 'sec', bodyweight: true }), '1 × 45s');
 });
 await ok('daysBetween', () => {
   assert.equal(daysBetween('2026-07-11', '2027-03-01'), 233);

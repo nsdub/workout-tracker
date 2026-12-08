@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 // Sanity tests for the pure engine against the real plan + imported history.
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as E from '../js/engine.js';
@@ -1394,6 +1396,34 @@ ok('the trainer\'s own rep ask is never flagged as a typo; an off-rotation night
   assert.equal(E.validateSet(plan, history, 'deadlift', 265, 50, { prescribedReps: 12 }).some((w) => w.code === 'reps'), true);
   const h = [...history, mkEntry('2027-01-01', 'PullB', 'face-pulls', mkSets(25, 15, 2)), mkEntry('2027-01-02', 'Arms', 'face-pulls', mkSets(25, 15, 2))];
   assert.equal(E.rotationNext(plan, h), 'LegsB', 'an extra day off the rotation keeps the order');
+});
+
+ok('unlimited exercise range: any role, no muscle tags, minutes and metres pass the gate and run on the card', () => {
+  const prog = JSON.parse(readFileSync(join(root, 'data/coach/program.json'), 'utf8'));
+  const day = Object.keys(prog.sessions)[0];
+  prog.exercises = { ...(prog.exercises ?? {}),
+    'posing-practice': { name: 'Posing practice', role: 'posing', bodyweight: true, howto: ['Hit the mandatory poses in order.', 'Hold each one and breathe.'] },
+    'sled-push': { name: 'Sled push', role: 'conditioning', muscles: { primary: ['quads'], secondary: ['calves-feet'] }, howto: ['Drive the sled with arms locked.', 'Short fast steps.'] } };
+  prog.version += 1;
+  for (const id of ['posing-practice', 'sled-push']) prog.changes.push({ version: prog.version, date: '2026-12-08', kind: 'add', session: day, exercise: id, before: null, after: null, why: 'Test: an exercise outside the catalogue and the 19 muscles.', evidence: [] });
+  prog.sessions[day].exercises.push({ id: 'posing-practice', sets: 1, repMin: 10, repMax: 10, repUnit: 'min' }, { id: 'sled-push', sets: 4, repMin: 20, repMax: 40, repUnit: 'm' });
+  const dir = mkdtempSync(join(tmpdir(), 'gate-'));
+  const f = join(dir, 'program.json');
+  writeFileSync(f, JSON.stringify(prog));
+  const r = spawnSync(process.execPath, [join(root, 'scripts/validate-program.mjs'), f], { cwd: root, encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  const out = r.stdout + r.stderr;
+  assert.match(out, /valid/);
+  assert.match(out, /posing-practice: tagged to none of the 19 muscles/);
+  // a unit the card cannot show is refused, with where to file it
+  prog.sessions[day].exercises.at(-1).repUnit = 'furlongs';
+  writeFileSync(f, JSON.stringify(prog));
+  assert.throws(() => execFileSync(process.execPath, [join(root, 'scripts/validate-program.mjs'), f], { cwd: root, stdio: 'pipe' }));
+  // the engine: an untagged lift credits nothing and breaks nothing; 40 metres is not a rep typo
+  const live = E.effectivePlan(plan, [], { ...prog, sessions: { ...prog.sessions, [day]: { ...prog.sessions[day], exercises: prog.sessions[day].exercises.slice(0, -1).concat({ id: 'sled-push', sets: 4, repMin: 20, repMax: 40, repUnit: 'm' }) } } });
+  assert.deepEqual(E.creditSets(live, 'posing-practice', 1), {});
+  assert.equal(E.validateSet(live, history, 'sled-push', 90, 40, { repUnit: 'm' }).some((w) => w.code === 'reps'), false);
+  assert.equal(E.validateSet(live, history, 'sled-push', 90, 40, {}).some((w) => w.code === 'reps'), true);
 });
 
 console.log(`\n${n} engine tests passed`);

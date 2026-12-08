@@ -1194,12 +1194,12 @@ const loadFactorOf = (phase) => {
   return 1;
 };
 
-export function validateSet(plan, history, exId, weight, reps, { phase = null, prescribed = null, prescribedReps = null } = {}) {
+export function validateSet(plan, history, exId, weight, reps, { phase = null, prescribed = null, prescribedReps = null, repUnit = null } = {}) {
   const warnings = [];
   const meta = exMeta(plan, exId);
-  // The reps the trainer asked for are never a typo, and seconds on a timed
-  // hold are not reps (2026-12-07: a 50-rep set is the trainer's call).
-  if (!meta.timed && reps !== prescribedReps && reps > (plan.rules.validation.maxReps ?? 30)) {
+  // The reps the trainer asked for are never a typo, and seconds, minutes or
+  // metres are not reps (2026-12-07: a 50-rep set is the trainer's call).
+  if (!meta.timed && !repUnit && reps !== prescribedReps && reps > (plan.rules.validation.maxReps ?? 30)) {
     warnings.push({ code: 'reps', msg: `${reps} reps — check the entry` });
   }
   if (!meta.bodyweight && (weight === 0 || weight == null)) {

@@ -2,7 +2,7 @@
 // Same engine call the session screen makes (engine.previewSession wraps the
 // very same prescribe), so what you read here is exactly what the console
 // will prefill. No second guess, no drift.
-import { esc, fmtWU, fmtWUnit, fmtDate, fmtSetLine, estimateMins } from '../util.js';
+import { esc, fmtWU, fmtWUnit, fmtDate, fmtSetLine, estimateMins, repWord } from '../util.js';
 import { store } from '../store.js';
 import * as engine from '../engine.js';
 // ICONS lives in components.js — util.js has its own smaller set without
@@ -10,7 +10,7 @@ import * as engine from '../engine.js';
 import { openSheet, ICONS } from '../components.js';
 import { universeOf } from '../worlds.js';
 
-const repsWord = (x) => (x.repUnit === 'sec' ? 'seconds' : 'reps');
+const repsWord = (x) => repWord(x.repUnit);
 // The step a lift moves in, in the unit its machine reads — a kg stack is
 // 2.5 kg, not "5.51 lb".
 const stepName = (x) => (x.unit === 'kg' ? `the ${fmtWU(x.inc, 'kg')} kg step` : `the ${fmtWU(x.inc, 'lb')} lb step`);
@@ -42,7 +42,7 @@ const alignPrev = (x) => {
 // he sees; the reason is not, unless it is written down.
 function beatTheRange(x) {
   const a = alignPrev(x);
-  if (!a || x.repUnit === 'sec') return '';
+  if (!a || x.repUnit) return '';
   const over = [];
   for (let i = 0; i < x.sets.length; i++) {
     const was = a.at(i);

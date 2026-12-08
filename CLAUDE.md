@@ -88,7 +88,9 @@ edits. The engine shows a trainer override exactly as written (no raise cap,
 no rep ceiling, no set budget). The program may define its own days
 (`sessions` with any ids), their order (`rotation`) and its own calendar
 (`phases`); a slot may carry a `note` cue and each override set a `note`.
-When the trainer wants something the app cannot show, the fix is in the app,
+Its range of exercises is unlimited: any lift it defines under `exercises`
+(any role, tagged to the 19 muscles or to none), counted in reps, `sec`,
+`min`, `m` or `yd`. When the trainer wants something the app cannot show, the fix is in the app,
 never a rule on the trainer. Earlier versions put set caps, rep-range
 gates, a reversal guard, a two-step raise cap and rotation cadences into the
 gates, the engine and the task; v97 removed them.
@@ -150,7 +152,7 @@ gates, the engine and the task; v97 removed them.
   run from the repo root with Node 22 (`~/.nvm/versions/node/v22.22.2/bin/node`;
   the default v20 crashes every .mjs; they also fail silently from
   subdirectories):
-  - `node scripts/test-engine.mjs` — 124 tests: progression, phases,
+  - `node scripts/test-engine.mjs` — 127 tests: progression, phases,
     stalls, PRs, validation, units/gym profiles, the program file and the
     muscle-set arithmetic, against the real plan + seed data.
   - `node scripts/test-app.mjs` — 74 tests: util, store, sync (stubbed

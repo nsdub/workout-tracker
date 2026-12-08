@@ -142,9 +142,22 @@ export function haptic(pattern = 10) {
 // One night's prescribed sets as a line a lifter can read at a glance.
 // Identical sets collapse ("3 × 160 × 10"); a ramp lists every rung
 // ("155×8 · 185×8 · 205×8"), because the ramp IS the instruction.
+// What a slot counts besides reps (2026-12-08: the trainer has unlimited range
+// in what it prescribes, so a carry in metres or ten minutes of posing is a
+// slot like any other). Absent = reps.
+export const REP_UNITS = {
+  sec: { short: 's', label: 'sec', word: 'seconds' },
+  min: { short: ' min', label: 'min', word: 'minutes' },
+  m: { short: ' m', label: 'm', word: 'metres' },
+  yd: { short: ' yd', label: 'yd', word: 'yards' },
+};
+export const repShort = (u) => REP_UNITS[u]?.short ?? '';
+export const repLabel = (u) => REP_UNITS[u]?.label ?? 'reps';
+export const repWord = (u) => REP_UNITS[u]?.word ?? 'reps';
+
 export function fmtSetLine(sets, { repUnit = null, bodyweight = false, unit = 'lb' } = {}) {
   if (!sets?.length) return '—';
-  const reps = (r) => `${r}${repUnit === 'sec' ? 's' : ''}`;
+  const reps = (r) => `${r}${repShort(repUnit)}`;
   const wt = (w) => (bodyweight || !w ? 'BW' : `${fmtWU(w, unit)}`);
   const same = sets.every((s) => s.weight === sets[0].weight && s.reps === sets[0].reps);
   if (same) {

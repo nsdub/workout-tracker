@@ -306,7 +306,7 @@ const dossier = {
     rotation: plan.rotation, // the order of days the app runs
     phases: plan.phases.map((p) => ({ id: p.id, type: p.type, start: p.start, end: p.end })), // the calendar the app runs
     sessions: Object.fromEntries(Object.entries(plan.sessions).map(([t, s]) => [t, { name: s.name, in_rotation: plan.rotation.includes(t), sets_total: s.exercises.reduce((n, x) => n + x.sets, 0),
-      exercises: s.exercises.map((x) => `${x.id} ${x.sets}×${x.repMin}-${x.repMax}${x.repUnit === 'sec' ? 's' : ''}${x.superset ? ` (superset:${x.superset})` : ''}${x.note ? ` — "${x.note}"` : ''}`) }])),
+      exercises: s.exercises.map((x) => `${x.id} ${x.sets}×${x.repMin}-${x.repMax}${x.repUnit ? (x.repUnit === 'sec' ? 's' : ` ${x.repUnit}`) : ''}${x.superset ? ` (superset:${x.superset})` : ''}${x.note ? ` — "${x.note}"` : ''}`) }])),
     targets: program.targets ?? null,
     exercises_added: Object.keys(program.exercises ?? {}),
     changes,
