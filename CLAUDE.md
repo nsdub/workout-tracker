@@ -90,7 +90,11 @@ no rep ceiling, no set budget). The program may define its own days
 (`phases`); a slot may carry a `note` cue and each override set a `note`.
 Its range of exercises is unlimited: any lift it defines under `exercises`
 (any role, tagged to the 19 muscles or to none), counted in reps, `sec`,
-`min`, `m` or `yd`. When the trainer wants something the app cannot show, the fix is in the app,
+`min`, `m` or `yd`. Outside the gym it prescribes through `conditioning` (steps, cardio, weigh-in
+instructions), shown on Mission Control's weigh station; the app sets no
+cardio or step target of its own, and the day log (`data/body/<date>.json`:
+morning weight, steps) plus the cardio nights reach it in the dossier's `body`.
+When the trainer wants something the app cannot show, the fix is in the app,
 never a rule on the trainer. Earlier versions put set caps, rep-range
 gates, a reversal guard, a two-step raise cap and rotation cadences into the
 gates, the engine and the task; v97 removed them.
@@ -152,10 +156,10 @@ gates, the engine and the task; v97 removed them.
   run from the repo root with Node 22 (`~/.nvm/versions/node/v22.22.2/bin/node`;
   the default v20 crashes every .mjs; they also fail silently from
   subdirectories):
-  - `node scripts/test-engine.mjs` — 127 tests: progression, phases,
+  - `node scripts/test-engine.mjs` — 128 tests: progression, phases,
     stalls, PRs, validation, units/gym profiles, the program file and the
     muscle-set arithmetic, against the real plan + seed data.
-  - `node scripts/test-app.mjs` — 74 tests: util, store, sync (stubbed
+  - `node scripts/test-app.mjs` — 75 tests: util, store, sync (stubbed
     localStorage/fetch), the data-loss invariants (re-save during an
     in-flight upload is never lost; queued local work is never overwritten
     by remote), and the dossier's shape (every night, every lift, every muscle).

@@ -1,6 +1,6 @@
 // LIFT — one objective at a time inside its world. Giant numbers, one giant
 // world-verb button, trophies for banked sets. Backend logic untouched.
-import { $, esc, fmtW, fmtWU, fmtWUnit, todayStr, fmtDate, haptic, sessionMins, weekKey, fmtSetLine, restWorkStats, mmss, repShort, repLabel, repWord } from '../util.js';
+import { $, esc, fmtW, fmtWU, fmtWUnit, todayStr, fmtDate, haptic, sessionMins, fmtSetLine, restWorkStats, mmss, repShort, repLabel, repWord } from '../util.js';
 import { store } from '../store.js';
 import * as engine from '../engine.js';
 import { flushQueue, checkConnection, pullRemote, importSeedBundle } from '../github.js';
@@ -1587,7 +1587,7 @@ function bodyweightSheet() {
   const last = [...store.history].reverse().find((e) => e.bodyweight)?.bodyweight;
   numpadSheet({
     title: 'Bodyweight',
-    sub: last ? `Optional — weigh 1–2× a week, same conditions · last ${fmtW(last)} lb` : 'Optional — weigh 1–2× a week, same conditions',
+    sub: `Tonight’s weight, optional — morning weigh-ins live on Mission Control${last ? ` · last ${fmtW(last)} lb` : ''}`,
     value: store.draft.bodyweight ?? last ?? 215,
     unit: 'lb', step: 0.5, decimals: true, max: 400,
     onConfirm(v) { store.draft.bodyweight = v || null; store.saveDraft(store.draft); render(root); },
@@ -1724,13 +1724,6 @@ export function conditioningSheet() {
           startedAt: Date.now(),
         };
         store.upsertEntry(entry); // its own path (…-cardio.json) — never clobbers the lift
-        // reflect it in the weekly cardio target, but only on a fresh log
-        if (!prior) {
-          const wk = weekKey(today);
-          const arr = store.settings.cardio[wk] || [false, false, false];
-          const slot = arr.indexOf(false);
-          if (slot !== -1) { arr[slot] = true; store.settings.cardio[wk] = arr; store.saveSettings(); }
-        }
         haptic(10); sfx('objDone');
         close();
         toast(`Conditioning logged — ${mins} min ${modality.toLowerCase()} · kept off your lifting numbers`, 'ok', 3000);

@@ -19,6 +19,7 @@ import * as E from '../js/engine.js';
 // The app's own ISO week helper (tested in scripts/test-app.mjs) — the
 // review's week buckets and the app's must be the same weeks.
 import { weekKey } from '../js/util.js';
+import { normalizeConditioning, weighIns, bodyTrend } from '../js/body.js';
 import { previousPacket, notesToAnswer, prepFacts, cardNames, duplicateMovements, appBugs, gymFacts } from './coach-ledger.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -342,7 +343,29 @@ const dossier = {
     ...(e.notes ? [{ date: e.date, session: e.session_type, scope: 'session', note: e.notes }] : []),
     ...(e.exercises ?? []).filter((x) => x.note).map((x) => ({ date: e.date, session: e.session_type, scope: x.id, note: x.note })),
   ]),
-  bodyweight_trend: history.filter((e) => e.bodyweight).map((e) => ({ date: e.date, lb: e.bodyweight })),
+  // Morning weigh-ins from the day log first; a night's own bodyweight (taken
+  // at the gym, after training) is kept apart so the two are never averaged.
+  bodyweight_trend: history.filter((e) => e.bodyweight).map((e) => ({ date: e.date, lb: e.bodyweight, when: 'night' })),
+  body: (() => {
+    const bodyDir = join(root, 'data/body');
+    const days = existsSync(bodyDir) ? Object.fromEntries(readdirSync(bodyDir).filter((f) => f.endsWith('.json'))
+      .map((f) => JSON.parse(readFileSync(join(bodyDir, f), 'utf8'))).filter((d) => d?.date && d.date <= today).map((d) => [d.date, d])) : {};
+    const cardio = history.filter((e) => e.supplemental && e.conditioning);
+    const weeks = {};
+    for (const e of cardio) {
+      const w = (weeks[weekKey(e.date)] ??= { sessions: 0, minutes: 0 });
+      w.sessions++; w.minutes += e.conditioning.mins ?? 0;
+    }
+    return {
+      note: 'The day log he keeps on Mission Control: morning weigh-ins (data/body/<date>.json), daily steps, and every cardio session (the supplemental entries). prescribed is what program.conditioning tells his screen; a null there means the app shows him no cardio or step target at all.',
+      prescribed: normalizeConditioning(program?.conditioning),
+      weigh_ins: weighIns(days),
+      trend: bodyTrend(days, today),
+      steps: Object.values(days).filter((d) => Number.isInteger(d.steps)).map((d) => ({ date: d.date, steps: d.steps })).sort((a, b) => a.date.localeCompare(b.date)),
+      cardio_by_week: weeks,
+      cardio: cardio.map((e) => ({ date: e.date, ...e.conditioning })),
+    };
+  })(),
   // Pacing: REAL median rest vs work per recent session, split by the
   // work-start bell stamped on each set (restEndedAt). Rising rest or falling
   // work density across sessions is a fatigue signal.

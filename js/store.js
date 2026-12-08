@@ -1,6 +1,7 @@
 // Offline-first store. localStorage is the write buffer and always wins locally;
 // GitHub is the durable source of truth, fed by the sync queue.
 import { todayStr } from './util.js';
+import { dayPath } from './body.js';
 // engine is pure logic with no imports of its own — no cycle.
 import { effectivePlan as engineEffectivePlan, applyGymProfile, applyGymSteps, programChangesSince } from './engine.js';
 
@@ -15,6 +16,7 @@ const KEYS = {
   coach: 'p3.coach',
   decisions: 'p3.decisions',
   program: 'p3.program',
+  days: 'p3.days',
 };
 
 // Reads are shape-checked against the fallback: a corrupt blob (extension,
@@ -90,6 +92,9 @@ export const store = {
   // The trainer-owned program (data/coach/program.json). Null until the first
   // pull; then it IS the program the app runs.
   program: read(KEYS.program, null),
+  // The day log: { "<date>": { date, weight?, weighed_at?, steps?, note? } },
+  // one file per day at data/body/<date>.json (2026-12-08).
+  days: read(KEYS.days, {}),
   syncing: false,
 
   sub(fn) { listeners.add(fn); return () => listeners.delete(fn); },
@@ -254,6 +259,26 @@ export const store = {
     this.history.sort((a, b) => a.date.localeCompare(b.date));
     write(KEYS.history, this.history);
     if (!quiet) this.emit();
+  },
+
+  // Record part of a day (a weigh-in, the step count). Merged over what the
+  // day already holds; a null clears that field. Enqueue first, same as a
+  // night: the repo copy is the one the trainer reads.
+  upsertDay(date, patch) {
+    const day = { ...(this.days[date] ?? {}), ...patch, date };
+    for (const [k, v] of Object.entries(day)) if (v == null) delete day[k];
+    this.enqueue(dayPath(date), day);
+    this.days = { ...this.days, [date]: day };
+    write(KEYS.days, this.days);
+    this.emit();
+    return day;
+  },
+
+  // A day file from the repo (pull). Quiet: the pull emits once at the end.
+  mergeDay(day) {
+    if (!day || !/^\d{4}-\d{2}-\d{2}$/.test(day.date ?? '')) return;
+    this.days = { ...this.days, [day.date]: day };
+    write(KEYS.days, this.days);
   },
 
   replaceHistory(entries) {

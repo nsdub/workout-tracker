@@ -80,6 +80,8 @@
     "what": "The program format has no way to prescribe cardio (machine, minutes, intensity) or a daily step target, and the card has nowhere to show or log it. Prep starts 9 December, and fat loss in prep is normally driven partly by cardio or steps.",
     "where": "data/coach/program.json slot schema (sets/reps/repUnit sec only) and the session card; no log field for cardio or steps",
     "consequence": "When the bodyweight trend says fat loss is too slow, the trainer can only write a cardio or step target into the brief as prose, which the card does not show and the log cannot record, so tomorrow's review cannot tell whether it was done.",
-    "status": "open"
+    "status": "fixed",
+    "fixed_in": "v99",
+    "fix_note": "v99: program.conditioning (steps_per_day, cardio[], weigh_in, note) is shown on Mission Control's weigh station; he logs morning weight and steps there (data/body/<date>.json) and cardio as before; the dossier's body section carries all of it. Cardio inside a lifting day can be a slot with repUnit \"min\" (v98). The app's own 2–3× cardio rule is no longer shown."
   }
 ]

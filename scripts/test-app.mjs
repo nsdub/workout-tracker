@@ -633,7 +633,7 @@ await ok("pullRemote bypasses the HTTP cache on every request (plan, coach, deci
     return resJson({}, 404);
   };
   await pullRemote();
-  assert.equal(caches.length, 6, 'expected the plan GET, the coach GET, the program GET, the decisions GET, the listing, and one file GET');
+  assert.equal(caches.length, 7, 'expected the plan GET, the coach GET, the program GET, the decisions GET, the history listing, one file GET, and the day-log listing');
   assert.ok(caches.every((c) => c === 'no-store'),
     "GitHub's 60s HTTP cache must never serve a stale sha or file body to a pull");
   store.history = []; store.remoteIndex = {};
@@ -1552,6 +1552,47 @@ await ok('the dossier carries the new tools: direct sets, the notes owed, prep, 
   assert.ok(Array.isArray(d.tonight_duplicate_movements));
   assert.ok(Array.isArray(d.app_bugs));
   assert.ok(d.gym_facts && typeof d.gym_facts === 'object');
+  assert.ok(d.body && Array.isArray(d.body.weigh_ins) && Array.isArray(d.body.steps) && Array.isArray(d.body.cardio) && 'prescribed' in d.body && d.body.trend, 'the day log reaches the trainer');
+});
+
+await ok('the day log: a weigh-in and steps queue to data/body/<date>.json, merge, clear with null, and a pull never overwrites a queued day', async () => {
+  const body = await import('../js/body.js');
+  store.queue = []; store.days = {};
+  store.upsertDay('2026-12-09', { weight: 205.4, weighed_at: 1 });
+  store.upsertDay('2026-12-09', { steps: 8200 });
+  assert.deepEqual(store.days['2026-12-09'], { date: '2026-12-09', weight: 205.4, weighed_at: 1, steps: 8200 });
+  const q = store.queue.filter((x) => x.path === 'data/body/2026-12-09.json');
+  assert.equal(q.length, 1, 'one queued write per day, the newest');
+  assert.equal(q[0].content.steps, 8200);
+  store.upsertDay('2026-12-09', { steps: null });
+  assert.equal('steps' in store.days['2026-12-09'], false);
+  assert.equal(JSON.parse(localStorage.getItem('p3.days'))['2026-12-09'].weight, 205.4, 'persisted locally');
+  // a pull that lists the same day with an older body leaves the queued one alone
+  store.settings.token = 't';
+  fetchImpl = async (url) => {
+    const u = String(url);
+    if (u.includes('/contents/data/body?')) return resJson([{ name: '2026-12-09.json', sha: 'old' }, { name: '2026-12-08.json', sha: 's8' }]);
+    if (u.includes('/contents/data/body/2026-12-08.json')) return resJson({ sha: 's8', content: b64({ date: '2026-12-08', weight: 206.0 }) });
+    if (u.includes('/contents/data/body/2026-12-09.json')) return resJson({ sha: 'old', content: b64({ date: '2026-12-09', weight: 199 }) });
+    if (u.includes('/contents/data/history?')) return resJson([]);
+    return resJson({}, 404);
+  };
+  await pullRemote();
+  assert.equal(store.days['2026-12-09'].weight, 205.4, 'queued local day wins');
+  assert.equal(store.days['2026-12-08'].weight, 206.0, 'a new remote day arrives');
+  store.settings.token = ''; fetchImpl = async () => ({ ok: false, status: 404, json: async () => ({}), text: async () => '' });
+  store.queue = [];
+  // the trend reads the weekly average, not one morning
+  const days = { a: { date: '2026-12-01', weight: 208 }, b: { date: '2026-12-03', weight: 207 }, c: { date: '2026-12-08', weight: 206 }, d: { date: '2026-12-09', weight: 205 } };
+  const t = body.bodyTrend(days, '2026-12-09');
+  assert.equal(t.avg7, 206); assert.equal(t.prev7, 208); assert.equal(t.change, -2); assert.equal(t.n7, 3);
+  // conditioning: shown as written, unreadable parts dropped, nothing invented
+  assert.equal(body.normalizeConditioning(null), null);
+  assert.equal(body.normalizeConditioning({ cardio: [{ minutes: 20 }] }), null);
+  const c = body.normalizeConditioning({ steps_per_day: 8000, cardio: [{ what: 'Incline walk', minutes: 30, per_week: 3 }] });
+  assert.equal(c.steps_per_day, 8000); assert.equal(c.cardio[0].what, 'Incline walk');
+  const cw = body.cardioWeek([{ date: '2026-12-08', supplemental: true, conditioning: { mins: 30 } }, { date: '2026-12-01', supplemental: true, conditioning: { mins: 20 } }], '2026-12-09');
+  assert.deepEqual([cw.sessions, cw.minutes], [1, 30]);
 });
 
 console.log(`\n${n} app tests passed`);

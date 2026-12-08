@@ -206,6 +206,20 @@ export async function pullRemote() {
         changed = true;
       }
     }
+    // The day log (weigh-ins, steps): same rules as history, its own folder.
+    // A missing folder (no day logged yet) lists as empty.
+    for (const f of await listDir('data/body')) {
+      if (!f.name.endsWith('.json')) continue;
+      const path = `data/body/${f.name}`;
+      if (queuedNow(path) || store.remoteIndex[path] === f.sha) continue;
+      const file = await getFile(path);
+      if (queuedNow(path)) continue;
+      if (file) {
+        store.mergeDay(file.content);
+        store.remoteIndex[path] = f.sha;
+        changed = true;
+      }
+    }
     // Persist the LIVE index — never a start-of-pull snapshot, which would
     // revert every sha a concurrent flushQueue landed while we awaited.
     store.setRemoteIndex(store.remoteIndex);

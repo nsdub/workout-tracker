@@ -3,16 +3,18 @@
 // zones, ordered by what he needs while standing in a gym:
 //   1 COMMAND DECK   where am I in the campaign (phase, week, show, nights)
 //   2 WAITING ON YOU decisions the trainers are blocked on (only when real)
-//   3 FLIGHT PLAN    the next seven days + fuel cells (cardio) in one place
+//   3 FLIGHT PLAN    the next seven days
+//   3b WEIGH STATION morning weight, steps, cardio against the trainer's prescription
 //   4 THE HANGAR     the six workouts, one tap to any card
 //   5 THE CAMPAIGN   the star map, folded behind a tap instead of mid-page
 // Everything else — the rulebook, sync, device switches — is two buttons at
 // the bottom. Nothing on this page scrolls past a decision to reach a fact.
-import { $, esc, fmtW, fmtWU, fmtWUnit, todayStr, fmtDate, daysBetween, weekKey, haptic, syncErrorHint } from '../util.js';
+import { $, esc, fmtW, fmtWU, fmtWUnit, todayStr, fmtDate, daysBetween, haptic, syncErrorHint } from '../util.js';
 import { store } from '../store.js';
 import * as engine from '../engine.js';
 import { flushQueue, pullRemote } from '../github.js';
-import { optionSheet, confirmSheet, openSheet, toast, ICONS } from '../components.js';
+import { optionSheet, confirmSheet, openSheet, toast, numpadSheet, ICONS } from '../components.js';
+import { normalizeConditioning, bodyTrend, cardioWeek, stepsWeek } from '../body.js';
 import { connectSheet, handleSeedFile, rebaseDraft } from './session.js';
 import { applyWorld, universeOf, returnWorld } from '../worlds.js';
 import { sfx } from '../audio.js';
@@ -38,6 +40,7 @@ export function render(el) {
     <div class="space-title">Mission Control</div>
     ${commandDeck(plan, info, today)}
     ${programCard()}
+    ${weighStation(today)}
     ${beaconCard(plan, stalls)}
     ${flightPlan(plan, today)}
     ${hangar(plan)}
@@ -171,8 +174,7 @@ function stallOwner(s) {
 }
 
 // ——— 4 · THE FLIGHT PLAN ———
-// The next seven days and the cardio punchcard in ONE card — both are
-// scheduling. Honest "Today": once tonight is banked, rotationNext has
+// The next seven days. Honest "Today": once tonight is banked, rotationNext has
 // already advanced, so the banked night shows dimmed-and-checked and the
 // live rows start at Tomorrow (never relabeling tomorrow's session "Today").
 function flightPlan(plan, today) {
@@ -218,24 +220,116 @@ function flightPlan(plan, today) {
     d++;
   }
 
-  const wk = weekKey(today);
-  const cardio = store.settings.cardio[wk] || [false, false, false];
-  const showFuel = engine.phaseForDate(plan, today, store.settings.phaseOverride).phase?.type !== 'prep';
   return `<div class="mc-card">
     <h3>The flight plan</h3>
     <div class="mc-days" id="mc-days">${rows.slice(0, 7).join('')}</div>
     ${store.settings.dayOverride ? `<div class="mc-line" style="margin-top:8px"><b>Set by hand:</b> tonight is ${esc(plan.sessions[store.settings.dayOverride]?.name ?? store.settings.dayOverride)}. Log it and the order continues from there.</div>` : ''}
     <div class="mc-line dim" style="margin-top:8px">Train daily and this is the order. Rest any day — it pauses, nothing is skipped.</div>
     <button class="btn quiet" id="mc-day-set" style="margin-top:10px">Set tonight’s workout</button>
-    ${showFuel ? `
-    <div class="mc-fuel">
-      <div class="mc-fuel-t">Fuel cells — ${plan.rules.cardio.sessionsPerWeek.join('–')}× easy cardio a week, ${plan.rules.cardio.minutes.join('–')} min, never before lifting</div>
-      <div class="mc-fuel-row">
-        <span id="mc-fuel-cells">${cardio.map((on, i) => `<button class="mc-cell ${on ? 'on' : ''}" data-ci="${i}" aria-label="cardio session ${i + 1}"><svg viewBox="0 0 24 24"><path d="M13 2 L5 14 h5 l-1 8 L18 9 h-6 Z"/></svg></button>`).join('')}</span>
-        <button class="mc-inline" id="mc-cardio-log">＋ log a session</button>
-      </div>
-    </div>` : ''}
   </div>`;
+}
+
+// ——— 3b · THE WEIGH STATION (2026-12-08) ———
+// Everything outside the gym that prep runs on: the morning weigh-in and its
+// weekly trend, the day's steps, the week's cardio — each against what the
+// trainer prescribed in program.json `conditioning`, and only that. The app
+// sets no target of its own (the old "fuel cells" card printed plan.json's
+// 2–3× easy cardio rule, which the trainer could not change, and vanished in
+// prep).
+function weighStation(today) {
+  const rx = normalizeConditioning(store.program?.conditioning);
+  const trend = bodyTrend(store.days, today);
+  const todayDay = store.days[today] ?? {};
+  const steps = stepsWeek(store.days, today);
+  const cw = cardioWeek(store.history, today);
+  const signed = (v) => `${v > 0 ? '+' : v < 0 ? '−' : '±'}${fmtW(Math.abs(v))}`;
+  const trendLine = trend.avg7 != null
+    ? `7-day average <b>${fmtW(trend.avg7)} lb</b> (${trend.n7} weigh-in${trend.n7 === 1 ? '' : 's'})${trend.change != null ? ` · ${signed(trend.change)} lb on the week before` : ''}`
+    : trend.last ? `No weigh-in in the last 7 days · last ${fmtW(trend.last.lb)} lb on ${esc(fmtDate(trend.last.date))}` : 'No weigh-ins yet.';
+  const cardioRx = rx?.cardio?.length
+    ? rx.cardio.map((c) => `<div class="mc-ws-rx">${esc(c.what)}${c.minutes ? ` · ${c.minutes} min` : ''}${c.per_week ? ` · ${c.per_week}× a week` : ''}${c.note ? `<span class="dim"> — ${esc(c.note)}</span>` : ''}</div>`).join('')
+    : '';
+  const rxWeekly = (rx?.cardio ?? []).reduce((t, c) => t + (c.per_week ?? 0), 0);
+  return `<div class="mc-card mc-ws">
+    <h3>The weigh station</h3>
+    <div class="mc-ws-row">
+      <button class="mc-ws-big tappable" id="mc-weigh" aria-label="Log this morning’s weight">
+        <span class="mc-ws-k">Morning weight</span>
+        <span class="mc-ws-v num">${todayDay.weight ? `${fmtW(todayDay.weight)}<u>lb</u>` : '<i>weigh in</i>'}</span>
+        <span class="mc-ws-s">${todayDay.weight ? '✓ today · tap to fix' : 'today'}</span>
+      </button>
+      <button class="mc-ws-big tappable" id="mc-steps" aria-label="Log today’s steps">
+        <span class="mc-ws-k">Steps today</span>
+        <span class="mc-ws-v num">${todayDay.steps != null ? todayDay.steps.toLocaleString('en-US') : '<i>log</i>'}</span>
+        <span class="mc-ws-s">${rx?.steps_per_day ? `trainer: ${rx.steps_per_day.toLocaleString('en-US')} a day` : 'no target set'}</span>
+      </button>
+    </div>
+    ${sparkline(trend.recent, today)}
+    <div class="mc-line">${trendLine}</div>
+    ${rx?.weigh_in ? `<div class="mc-line dim">Trainer: ${esc(rx.weigh_in)}</div>` : ''}
+    ${steps.days ? `<div class="mc-line dim">Steps this week: ${steps.avg.toLocaleString('en-US')} a day on average over ${steps.days} day${steps.days === 1 ? '' : 's'} logged</div>` : ''}
+    <div class="mc-ws-cardio">
+      <div class="mc-fuel-t">Cardio${rx?.cardio?.length ? ' — from your trainer' : ''}</div>
+      ${cardioRx || '<div class="mc-line dim">Your trainer has set no cardio.</div>'}
+      <div class="mc-fuel-row">
+        <span class="mc-line">This week: <b>${cw.sessions}${rxWeekly ? ` of ${rxWeekly}` : ''}</b> session${cw.sessions === 1 && !rxWeekly ? '' : 's'}${cw.minutes ? `, ${cw.minutes} min` : ''}</span>
+        <button class="mc-inline" id="mc-cardio-log">＋ log cardio</button>
+      </div>
+    </div>
+    ${rx?.note ? `<div class="mc-line dim" style="margin-top:8px">Trainer: ${esc(rx.note)}</div>` : ''}
+  </div>`;
+}
+
+// The last four weeks of weigh-ins as one line: each morning a dot, the
+// line through them. Nothing drawn under two points.
+function sparkline(points, today) {
+  if (!points || points.length < 2) return '';
+  // x runs from the first weigh-in shown to today; the labels sit in a left
+  // gutter so they never cover a point.
+  const W = 300, H = 56, P = 6, G = 34;
+  const day = (iso) => Math.round((new Date(iso + 'T12:00:00') - new Date(today + 'T12:00:00')) / 86400000);
+  const first = Math.min(day(points[0].date), -6);
+  const lbs = points.map((p) => p.lb);
+  const lo = Math.min(...lbs), hi = Math.max(...lbs), span = Math.max(hi - lo, 1);
+  const xy = points.map((p) => [G + ((day(p.date) - first) / -first) * (W - G - P), P + (1 - (p.lb - lo) / span) * (H - 2 * P)]);
+  return `<svg class="mc-ws-spark" viewBox="0 0 ${W} ${H}" role="img" aria-label="Weigh-ins over the last four weeks, ${fmtW(lo)} to ${fmtW(hi)} lb">
+    <polyline points="${xy.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ')}"/>
+    ${xy.map(([x, y]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3"/>`).join('')}
+    <text x="0" y="${P + 4}">${fmtW(hi)}</text><text x="0" y="${H - P + 3}">${fmtW(lo)}</text>
+  </svg>`;
+}
+
+function weighInSheet() {
+  const today = todayStr();
+  const last = store.days[today]?.weight ?? bodyTrend(store.days, today).last?.lb ?? null;
+  const rx = normalizeConditioning(store.program?.conditioning);
+  numpadSheet({
+    title: 'Morning weight',
+    sub: rx?.weigh_in ? `Trainer: ${rx.weigh_in}` : (last ? `last ${fmtW(last)} lb` : 'pounds'),
+    value: last ?? 200, unit: 'lb', step: 0.2, decimals: true, max: 600,
+    onConfirm(v) {
+      const lb = Math.round(v * 10) / 10;
+      store.upsertDay(today, lb > 0 ? { weight: lb, weighed_at: Date.now() } : { weight: null, weighed_at: null });
+      haptic(10); sfx('objDone');
+      toast(lb > 0 ? `Weigh-in saved — ${fmtW(lb)} lb · tomorrow’s review reads it` : 'Weigh-in cleared', 'ok', 3000);
+    },
+  });
+}
+
+function stepsSheet() {
+  const today = todayStr();
+  const rx = normalizeConditioning(store.program?.conditioning);
+  numpadSheet({
+    title: 'Steps today',
+    sub: rx?.steps_per_day ? `Trainer: ${rx.steps_per_day.toLocaleString('en-US')} a day` : 'from your phone or watch',
+    value: store.days[today]?.steps ?? 0, unit: '', step: 500, decimals: false, max: 100000,
+    onConfirm(v) {
+      const n = Math.round(v);
+      store.upsertDay(today, { steps: n > 0 ? n : null });
+      haptic(10); sfx('objDone');
+      toast(n > 0 ? `Steps saved — ${n.toLocaleString('en-US')} today` : 'Steps cleared', 'ok', 2600);
+    },
+  });
 }
 
 // ——— 5 · THE HANGAR ———
@@ -357,25 +451,8 @@ function wire(plan, info) {
     if (row) { haptic(4); previewSheet(row.dataset.t, { when: row.dataset.when, dateStr: row.dataset.date }); }
   });
   $('#mc-cardio-log', root)?.addEventListener('click', () => window.dispatchEvent(new CustomEvent('p3:log-cardio')));
-  $('#mc-fuel-cells', root)?.addEventListener('click', (e) => {
-    const cell = e.target.closest('.mc-cell');
-    if (!cell) return;
-    const wk = weekKey(todayStr());
-    const arr = store.settings.cardio[wk] || [false, false, false];
-    const i = Number(cell.dataset.ci);
-    arr[i] = !arr[i];
-    store.settings.cardio[wk] = arr;
-    // prune punch cards older than ~6 weeks — walked on the LOCAL calendar
-    // (an evening tap through toISOString lands a UTC day ahead and pruned
-    // a week early once)
-    const cutoff = weekKey(todayStr(new Date(Date.now() - 42 * 86400000)));
-    for (const k of Object.keys(store.settings.cardio)) if (k < cutoff) delete store.settings.cardio[k];
-    haptic(8);
-    sfx(arr[i] ? 'objDone' : 'tap');
-    store.saveSettings();
-    const done = arr.filter(Boolean).length;
-    toast(arr[i] ? `Fuel cell charged — cardio ${done}/${arr.length} this week · saved` : `Fuel cell drained — ${done}/${arr.length} this week`, 'ok', 2600);
-  });
+  $('#mc-weigh', root)?.addEventListener('click', weighInSheet);
+  $('#mc-steps', root)?.addEventListener('click', stepsSheet);
 }
 
 // ——— the rulebook ———
@@ -390,16 +467,14 @@ function rulebookSheet() {
     <h2>The rulebook</h2>
     <div class="sub">What decides a weight, in order</div>
     <div class="pv-list">
-      <div class="pv-row"><div class="pv-head"><span class="pv-name">1 · Your trainers</span></div>
-        <div class="pv-why">Every morning one trainer reads your entire log — every night, every lift's history, every muscle's weekly sets against its target, your notes, your bodyweight — and writes the program going forward and tonight's numbers, with a reason on every change and every card. A second reviewer then tries to break that review, and every finding is fixed, refuted with evidence, or handed to you as an open question. Two scripts check the whole thing before it can be committed: every number quoted must be true to the program, every claim must point at a logged night.</div></div>
-      <div class="pv-row"><div class="pv-head"><span class="pv-name">2 · The standing rules</span></div>
-        <div class="pv-why">Used for any lift the trainers didn't set, or whenever a review is stale. Hit the top of the rep range on every set → the lift goes up next visit. Miss it → same weight. Progress on one day carries to the same lift on every other day it appears. Same weight ${stall} sessions running lights a red beacon on the deck.</div></div>
+      <div class="pv-row"><div class="pv-head"><span class="pv-name">1 · Your trainer</span></div>
+        <div class="pv-why">Every morning your trainer reads your entire log — every night, every lift's history, every muscle's weekly sets, your notes, your weigh-ins, steps and cardio — and decides the training toward the show: the program going forward, tonight's numbers, and any cardio and step targets, with a reason on every change and every card. A second coach then audits that review, and every finding is fixed, refuted with evidence, or handed to you as an open question. Three scripts check it before it can be committed: the app can read it, every number quoted is true to the program and the log, and every note you wrote is answered.</div></div>
+      <div class="pv-row"><div class="pv-head"><span class="pv-name">2 · The app's fallback</span></div>
+        <div class="pv-why">Used only for a lift the trainer didn't set tonight, or when this morning's review is missing or stale. Hit the top of the rep range on every set → the lift goes up next visit. Miss it → same weight. Progress on one day carries to the same lift on every other day it appears. Same weight ${stall} sessions running lights a red beacon on the deck.</div></div>
       <div class="pv-row"><div class="pv-head"><span class="pv-name">3 · Your machines</span></div>
         <div class="pv-why">${incrementList(plan)}</div></div>
       <div class="pv-row"><div class="pv-head"><span class="pv-name">4 · You</span></div>
         <div class="pv-why">Tap any number to change it. What you actually log outranks every rule above and is what tomorrow's review reads. You do not approve program changes: the trainer makes them and this deck shows you what changed and why. If a change is wrong, do what you think is right and write a note — the next morning's review reads both.</div></div>
-      <div class="pv-row"><div class="pv-head"><span class="pv-name">Effort</span></div>
-        <div class="pv-why">Big lifts: stop 1–2 reps short of failure. The last set of small lifts can go to failure. Deloads: stay 4+ short.</div></div>
     </div>
     <button class="btn quiet" id="rb-close" style="margin-top:12px">Close</button>`, {
     onOpen(sheet, close) { $('#rb-close', sheet).addEventListener('click', close); },

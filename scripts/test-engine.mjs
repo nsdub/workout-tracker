@@ -1426,4 +1426,26 @@ ok('unlimited exercise range: any role, no muscle tags, minutes and metres pass 
   assert.equal(E.validateSet(live, history, 'sled-push', 90, 40, {}).some((w) => w.code === 'reps'), true);
 });
 
+ok('conditioning: the trainer\'s cardio and steps pass the gate as written; an unreadable one is refused', () => {
+  const prog = JSON.parse(readFileSync(join(root, 'data/coach/program.json'), 'utf8'));
+  prog.version += 1;
+  prog.changes.push({ version: prog.version, date: '2026-12-08', kind: 'conditioning', before: null, after: null, why: 'Test: cardio and a step floor for prep, shown on his screen.', evidence: [] });
+  prog.conditioning = { steps_per_day: 8000, cardio: [{ what: 'Incline walk', minutes: 30, per_week: 3, note: 'after lifting' }], weigh_in: 'Every morning, after the bathroom, before food.' };
+  const dir = mkdtempSync(join(tmpdir(), 'gate-'));
+  const f = join(dir, 'program.json');
+  const run = () => { writeFileSync(f, JSON.stringify(prog)); return spawnSync(process.execPath, [join(root, 'scripts/validate-program.mjs'), f], { cwd: root, encoding: 'utf8' }); };
+  let r = run();
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  // the same edit with no change entry is a silent edit
+  const named = prog.changes.pop();
+  r = run();
+  assert.match(r.stdout + r.stderr, /conditioning/);
+  assert.notEqual(r.status, 0);
+  prog.changes.push(named);
+  prog.conditioning.steps_per_day = 'lots';
+  r = run();
+  assert.notEqual(r.status, 0);
+  assert.match(r.stdout + r.stderr, /steps_per_day/);
+});
+
 console.log(`\n${n} engine tests passed`);

@@ -2342,3 +2342,36 @@ details.trainer-why > summary { font-weight: 800; }
 details.trainer-why .basis-line + .basis-line { margin-top: 6px; }
 .check-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 13px; font-weight: 700; }
 .check-row input { width: 20px; height: 20px; accent-color: var(--acc); }
+
+/* ——— THE WEIGH STATION (v99): two cockpit readouts, a glowing trace ——— */
+.mc-ws { border-color: rgba(58, 220, 200, 0.5); box-shadow: 0 0 26px rgba(58, 220, 200, 0.12), var(--shadow-glass); }
+.mc-ws h3::before { content: '⚖ '; color: #3adcc8; }
+.mc-ws-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 4px 0 10px; }
+.mc-ws-big {
+  position: relative; display: grid; gap: 2px; text-align: left; padding: 10px 12px 9px;
+  border-radius: var(--r-2); background: radial-gradient(120% 140% at 0% 0%, #12345a 0%, #0a1430 70%);
+  border: 1.6px solid rgba(58, 220, 200, 0.45); color: var(--ink);
+  box-shadow: inset 0 0 18px rgba(58, 220, 200, 0.12);
+  transition: transform .18s cubic-bezier(.3, 1.6, .5, 1);
+}
+.mc-ws-big:active { transform: scale(.95) rotate(-1deg); }
+.mc-ws-k { font-family: var(--mono); font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase; color: #8fd8cc; }
+.mc-ws-v { font-family: var(--disp); font-size: 30px; line-height: 1.05; color: #eafff9; text-shadow: 0 0 14px rgba(58, 220, 200, 0.55); }
+.mc-ws-v u { text-decoration: none; font-size: 12px; margin-left: 3px; color: #8fd8cc; text-shadow: none; }
+.mc-ws-v i { font-style: normal; font-size: 19px; color: #ffd24a; text-shadow: 0 0 12px rgba(255, 210, 74, 0.6); }
+.mc-ws-s { font-family: var(--body); font-size: 11px; color: #aeb9dc; }
+.mc-ws-big:has(i)::after {
+  content: ''; position: absolute; inset: -4px; border-radius: inherit; border: 2px solid #ffd24a;
+  opacity: 0; animation: mc-ws-ping 2.4s ease-out infinite; pointer-events: none;
+}
+@keyframes mc-ws-ping { 0% { opacity: .7; transform: scale(.96); } 70%, 100% { opacity: 0; transform: scale(1.06); } }
+.mc-ws-spark { display: block; width: 100%; height: 56px; margin: 2px 0 6px; overflow: visible; }
+.mc-ws-spark polyline { fill: none; stroke: #3adcc8; stroke-width: 2.2; stroke-linejoin: round; filter: drop-shadow(0 0 4px rgba(58, 220, 200, 0.8)); stroke-dasharray: 600; stroke-dashoffset: 600; animation: mc-ws-draw 1.4s ease-out forwards; }
+.mc-ws-spark circle { fill: #eafff9; stroke: #3adcc8; stroke-width: 1.4; }
+.mc-ws-spark text { font-family: var(--mono); font-size: 9px; fill: #8a9ac8; }
+@keyframes mc-ws-draw { to { stroke-dashoffset: 0; } }
+.mc-ws-cardio { margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 10px; display: grid; gap: 6px; }
+.mc-ws-rx { font-family: var(--body); font-size: 13.5px; color: #eafff9; padding-left: 12px; border-left: 3px solid #ff9a5c; }
+.mc-ws-rx .dim { color: #aeb9dc; font-size: 12px; }
+@media (prefers-reduced-motion: reduce) { .mc-ws-big:has(i)::after, .mc-ws-spark polyline { animation: none; stroke-dashoffset: 0; } }
+.mc-ws .mc-fuel-row > span { display: block; flex: 1; }

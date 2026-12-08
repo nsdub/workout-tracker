@@ -151,6 +151,28 @@ if (program) {
     totals[sid] = n;
   }
 
+  // ——— conditioning (2026-12-08) ———
+  // { steps_per_day?, cardio?: [ { what, minutes?, per_week?, note? } ],
+  //   weigh_in?, note? }. Shape only; what the card cannot read is refused,
+  // never a coaching choice.
+  if (program.conditioning != null) {
+    const c = program.conditioning;
+    if (typeof c !== 'object' || Array.isArray(c)) fail('conditioning must be an object');
+    else {
+      for (const k of Object.keys(c)) if (!['steps_per_day', 'cardio', 'weigh_in', 'note'].includes(k)) fail(`conditioning: unknown field "${k}" — the app shows steps_per_day, cardio, weigh_in and note`);
+      if (c.steps_per_day != null && !(Number.isInteger(c.steps_per_day) && c.steps_per_day > 0)) fail(`conditioning.steps_per_day must be a whole number > 0 (got ${c.steps_per_day})`);
+      for (const k of ['weigh_in', 'note']) if (c[k] != null && typeof c[k] !== 'string') fail(`conditioning.${k} must be text`);
+      if (c.cardio != null && !Array.isArray(c.cardio)) fail('conditioning.cardio must be a list');
+      else for (const [i, x] of (c.cardio ?? []).entries()) {
+        const tag = `conditioning.cardio[${i}]`;
+        if (!x || typeof x !== 'object' || typeof x.what !== 'string' || !x.what.trim()) { fail(`${tag}: "what" (the text shown) is required`); continue; }
+        for (const k of Object.keys(x)) if (!['what', 'minutes', 'per_week', 'note'].includes(k)) fail(`${tag}: unknown field "${k}"`);
+        for (const k of ['minutes', 'per_week']) if (x[k] != null && !(typeof x[k] === 'number' && x[k] > 0)) fail(`${tag}.${k} must be a number > 0 (got ${x[k]})`);
+        if (x.note != null && typeof x.note !== 'string') fail(`${tag}.note must be text`);
+      }
+    }
+  }
+
   // ——— machine steps per gym ———
   // { "<gym>": { "<exercise-id>": <lb step> } }. The app climbs that lift by
   // the step and lands on its grid.
@@ -198,7 +220,7 @@ if (program) {
     const prevRaw = execFileSync('git', ['-C', root, 'show', 'HEAD:data/coach/program.json'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
     const prev = JSON.parse(prevRaw);
     const same = (k) => JSON.stringify(prev[k] ?? null) === JSON.stringify(program[k] ?? null);
-    const moved = !['sessions', 'targets', 'exercises', 'rotation', 'phases', 'gym_steps', 'sessions_per_week'].every(same);
+    const moved = !['sessions', 'targets', 'exercises', 'rotation', 'phases', 'gym_steps', 'sessions_per_week', 'conditioning'].every(same);
     if (moved && !(program.version > prev.version)) fail(`the program changed but version did not move past the committed v${prev.version}`);
     if (!moved && program.version !== prev.version) fail(`version moved to v${program.version} but nothing in the program changed — a version is a change`);
     if (moved) {
@@ -206,6 +228,7 @@ if (program) {
       if (!todays.length) fail('the program changed and no change entry carries the new version');
       // Every slot that differs must be named by a change entry.
       if (!same('rotation') && !todays.some((c) => c.kind === 'rotation')) fail('the order of days (rotation) changed and no change entry of kind "rotation" says so');
+      if (!same('conditioning') && !todays.some((c) => c.kind === 'conditioning')) fail('the conditioning (cardio, steps, weigh-in) changed and no change entry of kind "conditioning" says so');
       if (!same('phases') && !todays.some((c) => c.kind === 'phases')) fail('the calendar (phases) changed and no change entry of kind "phases" says so');
       for (const sid of new Set([...Object.keys(prev.sessions ?? {}), ...ids])) {
         const a = Object.fromEntries((prev.sessions?.[sid]?.exercises ?? []).map((x) => [x.id, x]));
