@@ -64,7 +64,7 @@ let seq = 0;
 // crash an install whose persisted blob predates it.
 const SETTINGS_DEFAULTS = {
   owner: 'nsdub', repo: 'workout-tracker', branch: 'main', token: '',
-  phaseOverride: null, dayOverride: null, haptics: true, restTimer: true, sound: true, cardio: {},
+  phaseOverride: null, dayOverride: null, haptics: true, restTimer: true, sound: true,
   pushUrl: '', // Cloudflare rest-alarm worker; empty = push disabled entirely
   // Where he is lifting, by name, and what he knows about each gym's
   // machines: gyms[name][exerciseId] = { unit: 'kg'|'lb', as: 'Barbell' }.
@@ -264,10 +264,18 @@ export const store = {
   // Record part of a day (a weigh-in, the step count). Merged over what the
   // day already holds; a null clears that field. Enqueue first, same as a
   // night: the repo copy is the one the trainer reads.
+  // A day is written from two moments (weight in the morning, steps at
+  // night) and maybe two devices, so the upload MERGES field by field with
+  // the repo's copy (github.js flushQueue): `cleared` names the fields this
+  // device emptied on purpose, so a merge never brings them back.
   upsertDay(date, patch) {
     const day = { ...(this.days[date] ?? {}), ...patch, date };
     for (const [k, v] of Object.entries(day)) if (v == null) delete day[k];
-    this.enqueue(dayPath(date), day);
+    const path = dayPath(date);
+    const prevCleared = this.queue.find((q) => q.path === path)?.cleared ?? [];
+    const cleared = [...new Set([...prevCleared, ...Object.keys(patch).filter((k) => patch[k] == null)])]
+      .filter((k) => patch[k] == null || !(k in patch));
+    this.enqueue(path, day, { merge: 'day', cleared });
     this.days = { ...this.days, [date]: day };
     write(KEYS.days, this.days);
     this.emit();
@@ -287,9 +295,9 @@ export const store = {
     this.emit();
   },
 
-  enqueue(path, content) {
+  enqueue(path, content, extra = {}) {
     this.queue = this.queue.filter((q) => q.path !== path);
-    this.queue.push({ path, content, attempts: 0, queuedAt: Date.now(), seq: ++seq });
+    this.queue.push({ path, content, ...extra, attempts: 0, queuedAt: Date.now(), seq: ++seq });
     write(KEYS.queue, this.queue);
     this.emit(true);
   },

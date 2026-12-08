@@ -28,6 +28,8 @@ export function normalizeConditioning(c) {
       minutes: posNum(x.minutes) ? x.minutes : null,
       per_week: posNum(x.per_week) ? x.per_week : null,
       note: text(x.note),
+      // the lift id of a slot that delivers this cardio inside a workout
+      exercise: text(x.exercise),
     }));
   const out = { steps_per_day: steps, cardio, weigh_in: text(c.weigh_in), note: text(c.note) };
   return steps || cardio.length || out.weigh_in || out.note ? out : null;
@@ -68,11 +70,29 @@ export function bodyTrend(days, today) {
   };
 }
 
-// Cardio logged in today's ISO week (the supplemental `…-cardio.json` nights).
-export function cardioWeek(history, today) {
+// Cardio done in today's ISO week: every logged cardio session (the
+// supplemental `…-cardio*.json` nights), plus each lifting night on which a
+// slot the trainer named in conditioning.cardio[].exercise was done.
+// `minuteSlots` holds the lift ids whose slot counts minutes (repUnit "min"),
+// so their reps add to the minutes.
+export function cardioWeek(history, today, rx = null, { minuteSlots = new Set() } = {}) {
   const wk = weekKey(today);
-  const list = (history ?? []).filter((e) => e?.supplemental && e.conditioning && weekKey(e.date) === wk);
-  return { sessions: list.length, minutes: list.reduce((t, e) => t + (posNum(e.conditioning.mins) ? e.conditioning.mins : 0), 0), list };
+  const inWeek = (history ?? []).filter((e) => e && weekKey(e.date ?? '') === wk);
+  const list = inWeek.filter((e) => e.supplemental && e.conditioning);
+  let minutes = list.reduce((t, e) => t + (posNum(e.conditioning.mins) ? e.conditioning.mins : 0), 0);
+  let sessions = list.length;
+  const linked = new Set((rx?.cardio ?? []).map((c) => c.exercise).filter(Boolean));
+  for (const e of inWeek) {
+    if (e.supplemental) continue;
+    for (const x of e.exercises ?? []) {
+      if (!linked.has(x.id)) continue;
+      const done = (x.sets ?? []).filter((q) => posNum(q.reps));
+      if (!done.length) continue;
+      sessions++;
+      if (minuteSlots.has(x.id)) minutes += done.reduce((t, q) => t + q.reps, 0);
+    }
+  }
+  return { sessions, minutes, list };
 }
 
 // Steps logged in today's ISO week: days with a count, and their average.
@@ -80,4 +100,14 @@ export function stepsWeek(days, today) {
   const wk = weekKey(today);
   const list = Object.values(days ?? {}).filter((d) => d && Number.isInteger(d.steps) && d.steps >= 0 && weekKey(d.date) === wk);
   return { days: list.length, avg: list.length ? Math.round(mean(list.map((d) => d.steps))) : null };
+}
+
+// His most recent bodyweight of either kind: a morning weigh-in from the day
+// log or a weight entered at the gym on a night. { date, lb, when } or null.
+export function lastBodyweight(history, days) {
+  const all = [
+    ...(history ?? []).filter((e) => e && posNum(e.bodyweight)).map((e) => ({ date: e.date, lb: e.bodyweight, when: 'night' })),
+    ...weighIns(days).map((w) => ({ ...w, when: 'morning' })),
+  ].sort((a, b) => a.date.localeCompare(b.date) || (a.when === 'morning' ? 1 : -1));
+  return all.at(-1) ?? null;
 }

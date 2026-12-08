@@ -2,6 +2,7 @@
 // world-verb button, trophies for banked sets. Backend logic untouched.
 import { $, esc, fmtW, fmtWU, fmtWUnit, todayStr, fmtDate, haptic, sessionMins, fmtSetLine, restWorkStats, mmss, repShort, repLabel, repWord } from '../util.js';
 import { store } from '../store.js';
+import { lastBodyweight } from '../body.js';
 import * as engine from '../engine.js';
 import { flushQueue, checkConnection, pullRemote, importSeedBundle } from '../github.js';
 import { numpadSheet, optionSheet, confirmSheet, openSheet, toast, showRestTimer, hideRestTimer, restBellAt, burstAt, flashCard, prOverlay, ICONS } from '../components.js';
@@ -37,7 +38,8 @@ const asOf = (id) => {
 };
 const gymName = () => (store.settings.gym || '').trim();
 // A set line in the unit the card is showing ("45×8  45×8  50×5").
-const setsLine = (sets, unit) => (sets ?? []).map((s) => `${fmtWU(s.weight, unit)}×${Number(s.reps) || 0}`).join('  ');
+// `ru` is what the rep numbers count when not reps (sec, min, m, yd).
+const setsLine = (sets, unit, ru = null) => (sets ?? []).map((s) => `${fmtWU(s.weight, unit)}×${Number(s.reps) || 0}${repShort(ru)}`).join('  ');
 // Set numbers as "2", "2–4" or "2, 4". A range is written ONLY when the
 // numbers are consecutive: "sets 2–4" over a 2-and-4 change names set 3 as
 // moved when it did not, and every number this app says out loud has to be
@@ -790,7 +792,7 @@ function renderWorldScreen(draft, phaseInfo) {
     // The deload/calibration arithmetic below is the APP's rule. When the
     // trainer's review sets tonight, its numbers stand as written and the
     // notice must not promise a cut they do not make.
-    phase?.type === 'deload' ? { p: 5, k: 'deload', ic: 'snowflake', txt: weekNotice('Deload week', 'target −20% load (rounded down to each lift’s own step), 60% sets, 4+ RIR', 'the deload’s −20% load and 60% sets') } : null,
+    phase?.type === 'deload' ? { p: 5, k: 'deload', ic: 'snowflake', txt: weekNotice('Deload week', 'target −20% load (rounded down to each lift’s own step), 60% sets', 'the deload’s −20% load and 60% sets') } : null,
     phase?.type === 'calibration' ? { p: 5, k: 'cal', ic: 'gauge', txt: weekNotice('Calibration week', 'seeds at ~90%, rounded down to each lift’s own step', 'seeds at ~90%') } : null,
     // Array#sort is stable, so packet order survives within a rank.
   ].filter(Boolean).sort((a, b) => (a.p ?? 9) - (b.p ?? 9));
@@ -870,10 +872,10 @@ function renderWorldScreen(draft, phaseInfo) {
       <div class="last-strip">
         ${x.prev ? `
         <div class="ls-r"><b>${esc((x.prev.day || 'last').toUpperCase())}</b><span class="d">${fmtDate(x.prev.date)}${x.prev.tag ? ` · ${x.prev.tag}` : ''}${gymTag(x.prev)}${x.prev.as ? ` · ${esc(x.prev.as)}` : ''}</span></div>
-        <div class="ls-sets num">${esc(setsLine(x.prev.sets, unit))}</div>` : ''}
+        <div class="ls-sets num">${esc(setsLine(x.prev.sets, unit, x.repUnit))}</div>` : ''}
         ${x.other ? `
         <div class="ls-r ls-other"><b>${esc(x.other.day.toUpperCase())}</b><span class="d">${fmtDate(x.other.date)}${x.other.tag ? ` · ${x.other.tag}` : ''}${gymTag(x.other)}${x.other.as ? ` · ${esc(x.other.as)}` : ''}</span></div>
-        <div class="ls-sets num ls-other-sets">${esc(setsLine(x.other.sets, unit))}</div>` : ''}
+        <div class="ls-sets num ls-other-sets">${esc(setsLine(x.other.sets, unit, x.repUnit))}</div>` : ''}
         ${x.prevNote ? `<div class="ls-note">${ICONS.pencil} ${noteReceipt(x.prevNote.date)}</div>` : ''}
         ${whyBlock(x)}
       </div>` : whyBlock(x)}
@@ -881,7 +883,7 @@ function renderWorldScreen(draft, phaseInfo) {
       ${x.sets.some((s) => s.done) ? `
         <div class="trophy-note">${esc(U.copy.trophyNote)}</div>
         <div class="trophies">
-          ${x.sets.map((s, si) => s.done ? `<button class="trophy${isFresh(s) ? ' fresh' : ''}" data-si="${si}"><span class="num">${fmtWU(s.weight, unit)}×${s.reps}${s.pr ? ' ★' : ''}</span><span class="tb">↩ tap again to take back</span></button>` : '').join('')}
+          ${x.sets.map((s, si) => s.done ? `<button class="trophy${isFresh(s) ? ' fresh' : ''}" data-si="${si}"><span class="num">${fmtWU(s.weight, unit)}×${s.reps}${repShort(x.repUnit)}${s.pr ? ' ★' : ''}</span><span class="tb">↩ tap again to take back</span></button>` : '').join('')}
         </div>` : ''}
 
       ${lastWarned ? `<div class="warnbox">${ICONS.warn} ${esc(lastWarned.warn)}<button class="dismiss" id="warn-dismiss" aria-label="dismiss warning">${ICONS.close}</button></div>` : ''}
@@ -906,7 +908,7 @@ function renderWorldScreen(draft, phaseInfo) {
             const txt = w == null ? '—' : (w === 0 ? 'BW' : fmtWU(w, unit));
             const cls = s.done ? 'done' : s.skipped ? 'skip' : si === curIdx ? 'cur' : '';
             const edited = s.rxWeight != null && s.weight !== s.rxWeight;
-            return `<span class="sp-set ${cls}${edited ? ' edited' : ''}"><b class="num">${txt}</b><i>×${s.reps}</i></span>`;
+            return `<span class="sp-set ${cls}${edited ? ' edited' : ''}"><b class="num">${txt}</b><i>×${s.reps}${repShort(x.repUnit)}</i></span>`;
           }).join('')}
         </div>
         <div class="c-vals">
@@ -1168,7 +1170,7 @@ function editValue(x, s, si, field) {
     step: isW ? (engine.increment(store.livePlan(), x.id, s.weight ?? null) || x.inc) : 1,
     stepKg: isW ? engine.DEFAULT_KG_STEP : 1,
     decimals: isW,
-    max: isW ? 9999 : 999,
+    max: isW ? 9999 : (x.repUnit === 'm' || x.repUnit === 'yd' ? 99999 : 999),
     onUnit(u) {
       // the toggle inside the numpad is the same fact as the chip on the card
       if (u !== unitOf(x.id)) store.setGymFact(x.id, { unit: u });
@@ -1271,7 +1273,7 @@ function logSet(x, s, U) {
   burstAt(consoleEl?.querySelector('.g-log') ?? root.querySelector('.obj-done'), { pr: s.pr });
 
   if (s.pr) {
-    prOverlay(U.copy.pr, s.repPr ? `${fmtWU(s.weight, unitOf(x.id))}×${s.reps}` : fmtWUnit(s.weight, unitOf(x.id)));
+    prOverlay(U.copy.pr, s.repPr ? `${fmtWU(s.weight, unitOf(x.id))}×${s.reps}${repShort(x.repUnit)}` : fmtWUnit(s.weight, unitOf(x.id)));
     // the whole world reacts: scene sprites surge, panels shake (CSS per universe)
     document.documentElement.classList.add('pr-moment');
     setTimeout(() => document.documentElement.classList.remove('pr-moment'), 3000);
@@ -1382,13 +1384,13 @@ export function howtoSheet(exId) {
         ${ex.sets.map((s) => {
           const w = s.weight ?? s.rxWeight; // the live number, same as the card's strip
           const txt = w == null ? '—' : (w === 0 ? 'BW' : fmtWU(w, wu));
-          return `<span class="sp-set${s.done ? ' done' : ''}"><b class="num">${txt}</b><i>×${s.reps}</i></span>`;
+          return `<span class="sp-set${s.done ? ' done' : ''}"><b class="num">${txt}</b><i>×${s.reps}${repShort(ex.repUnit)}</i></span>`;
         }).join('')}
       </div>
       <div class="basis-line" style="margin:6px 0 0">${BASIS[ex.basis]?.({ ...ex, unit: wu }) ?? ''}</div>
     </div>` : ''}
-    ${ex?.prev ? `<div class="sub">${esc(ex.prev.day)} · ${fmtDate(ex.prev.date)}${ex.prev.tag ? ` · ${esc(ex.prev.tag)}` : ''}${ex.prev.gym ? ` · @ ${esc(ex.prev.gym)}` : ''} — <span class="num">${esc(setsLine(ex.prev.sets, wu))}</span></div>` : ''}
-    ${ex?.other ? `<div class="sub">${esc(ex.other.day)} · ${fmtDate(ex.other.date)}${ex.other.tag ? ` · ${esc(ex.other.tag)}` : ''}${ex.other.gym ? ` · @ ${esc(ex.other.gym)}` : ''} — <span class="num">${esc(setsLine(ex.other.sets, wu))}</span></div>` : ''}
+    ${ex?.prev ? `<div class="sub">${esc(ex.prev.day)} · ${fmtDate(ex.prev.date)}${ex.prev.tag ? ` · ${esc(ex.prev.tag)}` : ''}${ex.prev.gym ? ` · @ ${esc(ex.prev.gym)}` : ''} — <span class="num">${esc(setsLine(ex.prev.sets, wu, ex.repUnit))}</span></div>` : ''}
+    ${ex?.other ? `<div class="sub">${esc(ex.other.day)} · ${fmtDate(ex.other.date)}${ex.other.tag ? ` · ${esc(ex.other.tag)}` : ''}${ex.other.gym ? ` · @ ${esc(ex.other.gym)}` : ''} — <span class="num">${esc(setsLine(ex.other.sets, wu, ex.repUnit))}</span></div>` : ''}
     ${ex?.prevNote ? `<div class="sub" style="font-style:italic">${noteReceipt(ex.prevNote.date)} — the text is in the Atlas entry</div>` : ''}
     ${meta?.howto
       ? `<div class="howto">${meta.howto.map((p) => `<p>${esc(p)}</p>`).join('')}</div>`
@@ -1584,7 +1586,7 @@ function switchSheet() {
 }
 
 function bodyweightSheet() {
-  const last = [...store.history].reverse().find((e) => e.bodyweight)?.bodyweight;
+  const last = lastBodyweight(store.history, store.days)?.lb;
   numpadSheet({
     title: 'Bodyweight',
     sub: `Tonight’s weight, optional — morning weigh-ins live on Mission Control${last ? ` · last ${fmtW(last)} lb` : ''}`,
@@ -1677,24 +1679,43 @@ export function conditioningToday() {
   return store.history.find((e) => e.supplemental && e.date === t && e.conditioning) || null;
 }
 
-export function conditioningSheet() {
+// Every cardio session logged today, oldest first. Each has its own file
+// (…-cardio.json, …-cardio-2.json, …), so a second session never replaces
+// the first (2026-12-08: a morning walk and an evening bike are two).
+function conditioningsToday() {
+  const t = todayStr();
+  return store.history.filter((e) => e.supplemental && e.date === t && e.conditioning)
+    .sort((a, b) => (a.startedAt ?? 0) - (b.startedAt ?? 0));
+}
+
+// Opens on a NEW session; today's earlier ones are listed at the top, one tap
+// to edit any of them.
+export function conditioningSheet(edit = null) {
   const today = todayStr();
-  const prior = conditioningToday();
+  const prior = edit;
+  const others = conditioningsToday().filter((e) => e !== edit);
+  const freeType = () => {
+    const taken = new Set(store.history.filter((e) => e.date === today).map((e) => e.session_type));
+    for (let i = 1; ; i++) { const t = i === 1 ? 'cardio' : `cardio-${i}`; if (!taken.has(t)) return t; }
+  };
   let modality = prior?.conditioning.modality ?? 'Run';
   let mins = prior?.conditioning.mins ?? 25;
   let effort = prior?.conditioning.intensity ?? 'Easy';
   openSheet(`
-    <h2>Log conditioning</h2>
-    <div class="sub">A separate cardio session — kept off your lifting numbers</div>
+    <h2>${prior ? 'Edit cardio session' : 'Log cardio'}</h2>
+    <div class="sub">${prior ? 'Changes this session only' : 'A new session — kept off your lifting numbers'}</div>
+    ${others.length ? `<div class="pick-row" id="cx-others">${others.map((e, i) => `<button class="pick" data-i="${i}">✎ ${esc(e.conditioning.modality)} · ${e.conditioning.mins} min</button>`).join('')}</div>` : ''}
     <div class="card">
       <div class="field"><label>Type</label>
         <div class="pick-row" id="cx-mode">${CARDIO_MODES.map((m) => `<button class="pick${m === modality ? ' sel' : ''}" data-m="${esc(m)}">${esc(m)}</button>`).join('')}</div>
       </div>
       <div class="field"><label>Minutes</label>
         <div style="display:flex;align-items:center;gap:16px">
-          <button class="np-step" id="cx-minus" aria-label="less">−</button>
+          <button class="np-step" id="cx-minus5" aria-label="5 minutes less">−5</button>
+          <button class="np-step" id="cx-minus" aria-label="1 minute less">−1</button>
           <span class="num" id="cx-mins" style="font-size:22px;min-width:44px;text-align:center">${mins}</span>
-          <button class="np-step" id="cx-plus" aria-label="more">+</button>
+          <button class="np-step" id="cx-plus" aria-label="1 minute more">+1</button>
+          <button class="np-step" id="cx-plus5" aria-label="5 minutes more">+5</button>
         </div>
       </div>
       <div class="field"><label>Effort</label>
@@ -1704,6 +1725,10 @@ export function conditioningSheet() {
     </div>
     <button class="btn primary" id="cx-save">${prior ? 'Update session' : 'Log it'}</button>`, {
     onOpen(sheet, close) {
+      $('#cx-others', sheet)?.addEventListener('click', (e) => {
+        const btn = e.target.closest('.pick'); if (!btn) return;
+        close(); conditioningSheet(others[Number(btn.dataset.i)]);
+      });
       $('#cx-mode', sheet).addEventListener('click', (e) => {
         const b = e.target.closest('.pick'); if (!b) return;
         modality = b.dataset.m; haptic(4);
@@ -1714,14 +1739,18 @@ export function conditioningSheet() {
         effort = b.dataset.v; haptic(4);
         sheet.querySelectorAll('#cx-int .pick').forEach((x) => x.classList.toggle('sel', x === b));
       });
-      $('#cx-minus', sheet).addEventListener('click', () => { mins = Math.max(5, mins - 5); $('#cx-mins', sheet).textContent = mins; haptic(4); });
-      $('#cx-plus', sheet).addEventListener('click', () => { mins = Math.min(180, mins + 5); $('#cx-mins', sheet).textContent = mins; haptic(4); });
+      // any whole minute from 1 to 300 (a prescribed 12 or 32 minutes logs as itself)
+      const by = (d) => () => { mins = Math.min(300, Math.max(1, mins + d)); $('#cx-mins', sheet).textContent = mins; haptic(4); };
+      $('#cx-minus5', sheet).addEventListener('click', by(-5));
+      $('#cx-minus', sheet).addEventListener('click', by(-1));
+      $('#cx-plus', sheet).addEventListener('click', by(1));
+      $('#cx-plus5', sheet).addEventListener('click', by(5));
       $('#cx-save', sheet).addEventListener('click', () => {
         const note = $('#cx-note', sheet).value.trim();
         const entry = {
-          date: today, session_type: 'cardio', supplemental: true, exercises: [],
+          date: prior?.date ?? today, session_type: prior?.session_type ?? freeType(), supplemental: true, exercises: [],
           conditioning: { modality, mins, intensity: effort, ...(note ? { note } : {}) },
-          startedAt: Date.now(),
+          startedAt: prior?.startedAt ?? Date.now(),
         };
         store.upsertEntry(entry); // its own path (…-cardio.json) — never clobbers the lift
         haptic(10); sfx('objDone');
@@ -1845,7 +1874,9 @@ function finishSheet() {
   const U = universeOf(d.session_type);
   const dn = d.exercises.reduce((n, x) => n + x.sets.filter((s) => s.done).length, 0);
   const tt = d.exercises.reduce((n, x) => n + x.sets.filter((s) => !s.skipped).length, 0);
-  const lastBw = [...store.history].reverse().find((e) => e.bodyweight);
+  // his newest bodyweight of either kind (a morning weigh-in or a gym night)
+  const lb0 = lastBodyweight(store.history, store.days);
+  const lastBw = lb0 ? { bodyweight: lb0.lb, date: lb0.date, when: lb0.when } : null;
   openSheet(`
     <h2>${esc(U.copy.finish)}</h2>
     <div class="sub">${dn} of ${tt} sets logged${dn < tt ? ' — unlogged sets are dropped from the record' : ''}</div>
@@ -1858,7 +1889,7 @@ function finishSheet() {
       </div>
     </div>
     <div class="basis-line" style="margin:2px 2px 0">${lastBw
-      ? `Your last reading is <b>${fmtW(lastBw.bodyweight)} lb</b> from ${fmtDate(lastBw.date)}. Leave it blank and tonight still banks.`
+      ? `Your last reading is <b>${fmtW(lastBw.bodyweight)} lb</b> from ${fmtDate(lastBw.date)}${lastBw.when === 'morning' ? ' (morning weigh-in)' : ''}. Leave it blank and tonight still banks.`
       : 'No reading on record. Leave it blank and tonight still banks.'}</div>
     <!-- Keep lifting comes FIRST: it lands where the dock's finish button
          was, so a second tap in the same place keeps the night open instead
@@ -1911,6 +1942,9 @@ function finishSession() {
         // tell the next card will show it (a tonight-only swap will not)
         ...(as && typeof x.asTonight !== 'string' ? { as_kept: true } : {}),
         ...(unit === 'kg' ? { unit: 'kg' } : {}),
+        // what the rep numbers count when not reps (sec, min, m, yd), so the
+        // log, the tonnage and the trainer never read 40 m as 40 reps
+        ...(x.repUnit ? { repUnit: x.repUnit } : {}),
         sets: x.sets.filter((s) => s.done).map((s) => ({
           weight: s.weight ?? 0, reps: s.reps,
           ...(unit === 'kg' && s.weight > 0 ? { kg: Math.round(engine.toKg(s.weight) * 100) / 100 } : {}),

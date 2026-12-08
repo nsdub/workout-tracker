@@ -114,7 +114,7 @@ window.addEventListener('p3:nav', (e) => {
   if (program) setTimeout(openProgramSheet, 220);
 });
 
-// Log a conditioning session from anywhere (Mission tab's Fuel cells) without a
+// Log a cardio session from anywhere (Mission Control's weigh station) without a
 // plan→session import cycle.
 window.addEventListener('p3:log-cardio', () => session.conditioningSheet());
 

@@ -17,7 +17,7 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as E from '../js/engine.js';
-import { previousPacket, notesToAnswer, prepFacts, cardNames, duplicateMovements, appBugs, BODYWEIGHT_STALE_DAYS, PREP_WINDOW_DAYS } from './coach-ledger.mjs';
+import { loadDays, changeTouchesMuscle, previousPacket, notesToAnswer, prepFacts, cardNames, duplicateMovements, appBugs, BODYWEIGHT_STALE_DAYS, PREP_WINDOW_DAYS } from './coach-ledger.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const pktPath = process.argv[2] ?? join(root, 'data/coach/latest.json');
@@ -114,10 +114,7 @@ if (!program) {
     // so no verdict can quote whichever count happens to suit it.
     if (Math.abs((r.direct_weekly_sets ?? -1) - direct[m]) > 0.05) fail(`${tag}: direct_weekly_sets ${r.direct_weekly_sets} but the program plans ${direct[m]} direct (primary-mover) sets — copy muscle_week.planned_direct`);
     if (r.acts === true) {
-      const touched = todays.some((c) => {
-        const ex = plan.exercises[c.exercise ?? c.after?.id];
-        return c.kind === 'targets' || (ex?.muscles?.primary ?? []).includes(m) || (ex?.muscles?.secondary ?? []).includes(m);
-      });
+      const touched = todays.some((c) => changeTouchesMuscle(plan, c, m));
       const def = deferred.some((d) => d.muscle === m);
       if (!touched && !def) fail(`${tag}: marked acts:true ("${r.verdict}"), but no change today touches ${m} and nothing in deferred[] says when it will`);
     }
@@ -178,13 +175,13 @@ if (!program) {
 // Inside the prep window every packet carries review.prep, and its numbers are
 // recomputed here.
 {
-  const facts = prepFacts(plan, history, pkt.date);
+  const facts = prepFacts(plan, history, pkt.date, loadDays(root, pkt.date));
   if (facts?.in_window) {
     const p = pkt.review?.prep;
     if (!p || typeof p !== 'object') fail(`review.prep missing — the show is ${facts.days_away} days away; every review inside ${PREP_WINDOW_DAYS} days of the show states the prep plan`);
     else {
       if (p.weeks_out !== facts.weeks_out) fail(`review.prep.weeks_out ${p.weeks_out} but the show is ${facts.weeks_out} weeks out`);
-      if ((p.bodyweight_last ?? null) !== (facts.bodyweight_last?.date ?? null)) fail(`review.prep.bodyweight_last ${p.bodyweight_last} but the last logged bodyweight is ${facts.bodyweight_last?.date ?? 'none'}`);
+      if ((p.bodyweight_last ?? null) !== (facts.bodyweight_last?.date ?? null)) fail(`review.prep.bodyweight_last ${p.bodyweight_last} but the last logged bodyweight is ${facts.bodyweight_last?.date ?? 'none'}${facts.bodyweight_last ? ` (${facts.bodyweight_last.when === 'morning' ? 'a morning weigh-in' : 'entered at the gym'})` : ''}`);
       if (!text(p.plan)) fail('review.prep.plan required — your plan for getting him to the show, in your words');
       if (p.data_missing != null && !Array.isArray(p.data_missing)) fail('review.prep.data_missing, when given, is a list');
       const stale = facts.days_since_bodyweight == null || facts.days_since_bodyweight > BODYWEIGHT_STALE_DAYS;
@@ -245,9 +242,11 @@ for (const o of pkt.overrides ?? []) {
     // zero), reps a positive count. The amounts are the trainer's call.
     const bw = !!plan.exercises[o.exercise]?.bodyweight;
     if (bw ? (s.weight ?? 0) !== 0 : !(s.weight > 0) || !Number.isFinite(s.weight)) {
-      fail(`override ${o.exercise}: weight ${s.weight} cannot be shown — ${bw ? 'bodyweight slots take weight 0' : 'a loaded slot needs a positive weight in lb'}`);
+      fail(`override ${o.exercise}: weight ${s.weight} cannot be shown — ${bw ? 'bodyweight slots take weight 0' : 'a loaded slot needs a positive weight in lb (a lift with no load needs "bodyweight": true in its exercises entry)'}`);
     }
-    if (!(Number.isFinite(s.reps) && s.reps >= 1)) fail(`override ${o.exercise}: reps ${s.reps} must be a positive number`);
+    // The card counts reps, seconds, minutes, metres and yards in whole
+    // numbers; 2.5 minutes would be shown as 3 (write 150 on a "sec" slot).
+    if (!(Number.isInteger(s.reps) && s.reps >= 1)) fail(`override ${o.exercise}: reps ${s.reps} must be a whole number ≥ 1 — the card cannot show a fraction (for 2.5 minutes use a "sec" slot and 150)`);
     if (s.note != null && typeof s.note !== 'string') fail(`override ${o.exercise}: a set note must be text`);
   }
   const pain = painRecent[o.exercise];
@@ -281,7 +280,7 @@ for (const slot of plan.sessions[type].exercises) {
       console.log(`    ✗ the app would show ${rx.sets.length} sets, you wrote ${o.sets.length} — an app bug, file it in app-bugs.json`);
     }
     o.sets.slice(0, rx.sets.length).forEach((s, i) => {
-      if (s.weight !== rx.sets[i].weight || Math.round(s.reps) !== rx.sets[i].reps) {
+      if (s.weight !== rx.sets[i].weight || s.reps !== rx.sets[i].reps) {
         altered = true;
         console.log(`    ✗ set ${i + 1}: you wrote ${s.weight}×${s.reps}, the app would show ${rx.sets[i].weight}×${rx.sets[i].reps} — an app bug, file it in app-bugs.json`);
       }

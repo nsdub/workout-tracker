@@ -52,9 +52,13 @@ export async function getFile(filePath) {
   return { content: JSON.parse(b64decode(data.content)), sha: data.sha };
 }
 
-export async function putFile(filePath, content, message) {
+export async function putFile(filePath, content, message, { merge = null } = {}) {
   const { branch } = store.settings;
   const existing = await gh(`${repoPath(filePath)}?ref=${branch}`);
+  // A merge write folds this device's fields over the repo's current copy
+  // (read in the same breath as its sha), so a field another device wrote
+  // since is kept.
+  if (merge && existing?.content) content = merge(JSON.parse(b64decode(existing.content)));
   const body = {
     message,
     branch,
@@ -62,7 +66,15 @@ export async function putFile(filePath, content, message) {
     ...(existing ? { sha: existing.sha } : {}),
   };
   const res = await gh(repoPath(filePath), { method: 'PUT', body: JSON.stringify(body) });
-  return res.content.sha;
+  return merge ? { sha: res.content.sha, content } : res.content.sha;
+}
+
+// The day-file merge: the repo's fields, then this device's, minus the
+// fields this device cleared.
+export function mergeDayFile(remote, local, cleared = []) {
+  const out = { ...(remote && typeof remote === 'object' ? remote : {}), ...local };
+  for (const k of cleared) delete out[k];
+  return out;
 }
 
 // Mirror of putFile's sha-refresh, pointed at the DELETE endpoint. A 404 on
@@ -126,9 +138,19 @@ export async function flushQueue({ force = false } = {}) {
             delete store.remoteIndex[item.path];
             store.setRemoteIndex(store.remoteIndex);
           } else {
-            const sha = await putFile(item.path, item.content, `log: ${label}`);
-            store.remoteIndex[item.path] = sha;
-            store.setRemoteIndex(store.remoteIndex);
+            if (item.merge === 'day') {
+              const res = await putFile(item.path, item.content, `log: ${label}`, { merge: (remote) => mergeDayFile(remote, item.content, item.cleared) });
+              store.remoteIndex[item.path] = res.sha;
+              store.setRemoteIndex(store.remoteIndex);
+              // the phone now shows what the repo holds — unless a newer
+              // local save of this day is already queued behind this one
+              const newer = store.queue.find((q) => q.path === item.path);
+              if (!newer || (newer.queuedAt === item.queuedAt && newer.seq === item.seq)) store.mergeDay(res.content);
+            } else {
+              const sha = await putFile(item.path, item.content, `log: ${label}`);
+              store.remoteIndex[item.path] = sha;
+              store.setRemoteIndex(store.remoteIndex);
+            }
           }
           // Only dequeue what we actually uploaded — a re-save during the PUT
           // replaces the queue item, and that newer write must survive. seq

@@ -20,7 +20,7 @@ import * as E from '../js/engine.js';
 // review's week buckets and the app's must be the same weeks.
 import { weekKey } from '../js/util.js';
 import { normalizeConditioning, weighIns, bodyTrend } from '../js/body.js';
-import { previousPacket, notesToAnswer, prepFacts, cardNames, duplicateMovements, appBugs, gymFacts } from './coach-ledger.mjs';
+import { loadDays, previousPacket, notesToAnswer, prepFacts, cardNames, duplicateMovements, appBugs, gymFacts } from './coach-ledger.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -96,6 +96,8 @@ const trajectoryOf = (exId) => {
       ...(e.gym ? { gym: e.gym } : {}),
       ...(x.as && !E.sameLiftName(x.as, x.name) ? { as: x.as } : {}),
       ...(x.unit ? { unit: x.unit } : {}),
+      // what the rep numbers count when they are not reps (sec, min, m, yd)
+      ...(x.repUnit ? { repUnit: x.repUnit } : {}),
       sets: E.performedOrder(x.sets).map((s) => ({ weight: s.weight, reps: s.reps })),
       top: top ? `${top.weight}×${top.reps}` : null,
       ...(x.note ? { note: x.note } : {}),
@@ -163,7 +165,10 @@ const bestOf = (traj, bodyweight) => {
 // up, holding, or down against the visit before — stated as counts, so the
 // trainer's `trend` verdict has something to be checked against.
 const trendOf = (traj, bodyweight) => {
-  const same = traj.filter((v) => !v.as);
+  // the same movement counted in the same unit as the latest night (45 sec and
+  // 2 min are not a regression)
+  const unit = traj.at(-1)?.repUnit ?? null;
+  const same = traj.filter((v) => !v.as && (v.repUnit ?? null) === unit);
   const pts = same.slice(-5).map((v) => (bodyweight ? repsOf(v) : topOf(v) * 1000 + repsOf(v)));
   if (same.length === 0) return 'unlogged';
   if (same.length < 3) return 'new';
@@ -204,7 +209,7 @@ const muscleWeek = (() => {
   const lastFour = (completed.length ? completed : lastEight).slice(-4);
   const avg4 = Object.fromEntries(E.MUSCLES.map((m) => [m, lastFour.length
     ? Math.round((lastFour.reduce((t, k) => t + (done[k][m] ?? 0), 0) / lastFour.length) * 10) / 10 : 0]));
-  const untagged = Object.keys(plan.exercises).filter((id) => Object.values(plan.sessions).some((s) => s.exercises.some((x) => x.id === id)) && !plan.exercises[id].muscles?.primary?.length);
+  const untagged = Object.keys(plan.exercises).filter((id) => Object.values(plan.sessions).some((s) => s.exercises.some((x) => x.id === id)) && !plan.exercises[id].muscles?.primary?.length && !plan.exercises[id].muscles?.secondary?.length);
   return {
     convention: `a set credits 1 to each primary mover and 0.5 to each secondary; planned = one pass through the rotation scaled to sessions per week (${E.sessionsPerWeek(plan).toFixed(1)}; one rest day after each pass unless the program sets sessions_per_week); done = sets with reps ≥ 1 in that ISO week`,
     targets: program?.targets ?? null,
@@ -225,7 +230,7 @@ const lifts = Object.fromEntries(programLiftIds.map((id) => {
   const meta = E.exMeta(plan, id);
   const traj = trajectoryOf(id);
   const where = Object.entries(plan.sessions).filter(([, s]) => s.exercises.some((x) => x.id === id))
-    .map(([type, s]) => { const x = s.exercises.find((q) => q.id === id); return { session: type, sets: x.sets, repMin: x.repMin, repMax: x.repMax, rest: x.rest ?? null, stalled: E.isStalled(plan, history, type, x) }; });
+    .map(([type, s]) => { const x = s.exercises.find((q) => q.id === id); return { session: type, sets: x.sets, repMin: x.repMin, repMax: x.repMax, repUnit: x.repUnit ?? null, rest: x.rest ?? null, stalled: E.isStalled(plan, history, type, x) }; });
   // Compliance: over the last six visits, sets done against what the program
   // asks NOW for that day (the prescription at the time is not recorded).
   const last6 = traj.slice(-6);
@@ -329,7 +334,7 @@ const dossier = {
   notes_to_answer: notesToAnswer(history, prevPacket, today),
   // Show prep: the countdown, where the prep phase sits, and how stale the
   // bodyweight is. Inside the prep window the packet must carry review.prep.
-  prep: prepFacts(plan, history, today),
+  prep: prepFacts(plan, history, today, loadDays(root, today)),
   // Bugs in the APP you have filed (data/coach/app-bugs.json). You may not
   // fix app code; file what is wrong so it gets fixed.
   app_bugs: appBugs(root),
@@ -347,23 +352,38 @@ const dossier = {
   // at the gym, after training) is kept apart so the two are never averaged.
   bodyweight_trend: history.filter((e) => e.bodyweight).map((e) => ({ date: e.date, lb: e.bodyweight, when: 'night' })),
   body: (() => {
-    const bodyDir = join(root, 'data/body');
-    const days = existsSync(bodyDir) ? Object.fromEntries(readdirSync(bodyDir).filter((f) => f.endsWith('.json'))
-      .map((f) => JSON.parse(readFileSync(join(bodyDir, f), 'utf8'))).filter((d) => d?.date && d.date <= today).map((d) => [d.date, d])) : {};
+    const days = loadDays(root, today);
     const cardio = history.filter((e) => e.supplemental && e.conditioning);
+    const rx = normalizeConditioning(program?.conditioning);
+    const linked = new Set((rx?.cardio ?? []).map((c) => c.exercise).filter(Boolean));
+    const minuteSlots = new Set(Object.values(plan.sessions).flatMap((x) => x.exercises).filter((x) => x.repUnit === 'min').map((x) => x.id));
     const weeks = {};
     for (const e of cardio) {
       const w = (weeks[weekKey(e.date)] ??= { sessions: 0, minutes: 0 });
       w.sessions++; w.minutes += e.conditioning.mins ?? 0;
     }
+    // cardio delivered as a slot inside a lifting night (conditioning.cardio[].exercise)
+    const in_workout = [];
+    for (const e of history) {
+      if (e.supplemental) continue;
+      for (const x of e.exercises ?? []) {
+        const done = (x.sets ?? []).filter((q) => q.reps > 0);
+        if (!linked.has(x.id) || !done.length) continue;
+        const mins = minuteSlots.has(x.id) ? done.reduce((t, q) => t + q.reps, 0) : null;
+        const w = (weeks[weekKey(e.date)] ??= { sessions: 0, minutes: 0 });
+        w.sessions++; w.minutes += mins ?? 0;
+        in_workout.push({ date: e.date, exercise: x.id, minutes: mins });
+      }
+    }
     return {
       note: 'The day log he keeps on Mission Control: morning weigh-ins (data/body/<date>.json), daily steps, and every cardio session (the supplemental entries). prescribed is what program.conditioning tells his screen; a null there means the app shows him no cardio or step target at all.',
-      prescribed: normalizeConditioning(program?.conditioning),
+      prescribed: rx,
       weigh_ins: weighIns(days),
       trend: bodyTrend(days, today),
       steps: Object.values(days).filter((d) => Number.isInteger(d.steps)).map((d) => ({ date: d.date, steps: d.steps })).sort((a, b) => a.date.localeCompare(b.date)),
       cardio_by_week: weeks,
       cardio: cardio.map((e) => ({ date: e.date, ...e.conditioning })),
+      cardio_in_workout: in_workout,
     };
   })(),
   // Pacing: REAL median rest vs work per recent session, split by the
@@ -389,7 +409,7 @@ const dossier = {
     : {
       date: e.date, session: e.session_type, phase: e.phase, mins: e.mins ?? null, gym: e.gym ?? null,
       bodyweight: e.bodyweight ?? null, notes: e.notes ?? null,
-      exercises: (e.exercises ?? []).map((x) => ({ id: x.id, ...(x.as && !E.sameLiftName(x.as, x.name) ? { as: x.as } : {}), ...(x.unit ? { unit: x.unit } : {}), sets: plainSets(x.sets), ...(x.note ? { note: x.note } : {}) })),
+      exercises: (e.exercises ?? []).map((x) => ({ id: x.id, ...(x.as && !E.sameLiftName(x.as, x.name) ? { as: x.as } : {}), ...(x.unit ? { unit: x.unit } : {}), ...(x.repUnit ? { repUnit: x.repUnit } : {}), sets: plainSets(x.sets), ...(x.note ? { note: x.note } : {}) })),
     })),
   gear_note: 'There is NO machine model (v84). He changes gyms often and each gym\'s machines differ, so the app never snaps weights to a ladder. Every weight in this file is in POUNDS; a set logged on a kg-labelled machine also carries `kg` and its exercise carries `unit: "kg"`. An exercise with `as` is what he ACTUALLY did in that slot at that gym — treat it as the lift performed. Entries carry `gym`; numbers from different gyms are different machines and do not compare 1:1. Write overrides in lb; the engine caps a raise at two steps above proven work.',
 };

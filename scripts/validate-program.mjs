@@ -117,7 +117,7 @@ if (program) {
     const m = ex?.muscles;
     if (m != null && (typeof m !== 'object' || (m.primary != null && !Array.isArray(m.primary)) || (m.secondary != null && !Array.isArray(m.secondary)))) fail(`${id}: muscles must be { primary: [...], secondary: [...] }`);
     else if (!m?.primary?.length && !m?.secondary?.length) warn(`${id}: tagged to none of the 19 muscles — runs on the card, counts toward no muscle's weekly sets`);
-    for (const k of [...(Array.isArray(m?.primary) ? m.primary : []), ...(Array.isArray(m?.secondary) ? m.secondary : [])]) if (!E.MUSCLES.includes(k)) warn(`${id}: "${k}" is not one of the 19 muscles — the weekly table will not count it`);
+    for (const k of [...(Array.isArray(m?.primary) ? m.primary : []), ...(Array.isArray(m?.secondary) ? m.secondary : [])]) if (!E.MUSCLES.includes(k)) fail(`${id}: "${k}" is not one of the 19 muscles (${E.MUSCLES.join(', ')}) — the app cannot count it; leave the lift untagged if it trains none of them`);
   }
 
   const totals = {};
@@ -129,7 +129,7 @@ if (program) {
     let n = 0;
     for (const x of list) {
       const tag = `${sid}/${x.id}`;
-      if (!catalogue[x.id]) { fail(`${tag}: unknown exercise — add it under "exercises" with name, role, muscles and howto`); continue; }
+      if (!catalogue[x.id]) { fail(`${tag}: unknown exercise — add it under "exercises" with at least a name and a howto`); continue; }
       if (seen.has(x.id)) fail(`${tag}: appears twice in one session (the card keys sets by lift id; use a second catalogue id)`);
       seen.add(x.id);
       if (!Number.isInteger(x.sets) || x.sets < 1) fail(`${tag}: sets must be a whole number ≥ 1 (got ${x.sets})`);
@@ -137,6 +137,7 @@ if (program) {
       if (x.rest != null && !(typeof x.rest === 'number' && x.rest >= 0)) fail(`${tag}: rest must be seconds (got ${x.rest})`);
       if (x.superset && !list.some((y) => y !== x && y.superset === x.superset)) fail(`${tag}: superset "${x.superset}" has no partner in ${sid}`);
       if (x.repUnit != null && !Object.hasOwn(REP_UNITS, x.repUnit)) fail(`${tag}: repUnit is one of ${Object.keys(REP_UNITS).join(', ')} or absent for reps (got "${x.repUnit}") — the card cannot show another; file it in app-bugs.json`);
+      if (x.repUnit && x.repUnit !== 'sec' && !catalogue[x.id]?.bodyweight) warn(`${tag}: a "${x.repUnit}" slot on a lift without "bodyweight": true — the card asks a weight on every set; if it carries no load, set bodyweight: true on the exercise`);
       if (catalogue[x.id]?.timed && !x.repUnit) warn(`${tag}: a timed hold without repUnit "sec" — the card will say reps`);
       if (x.note != null && typeof x.note !== 'string') fail(`${tag}: note must be text (the card shows it as the trainer's cue)`);
       if (x.alternates != null) {
@@ -166,7 +167,8 @@ if (program) {
       else for (const [i, x] of (c.cardio ?? []).entries()) {
         const tag = `conditioning.cardio[${i}]`;
         if (!x || typeof x !== 'object' || typeof x.what !== 'string' || !x.what.trim()) { fail(`${tag}: "what" (the text shown) is required`); continue; }
-        for (const k of Object.keys(x)) if (!['what', 'minutes', 'per_week', 'note'].includes(k)) fail(`${tag}: unknown field "${k}"`);
+        for (const k of Object.keys(x)) if (!['what', 'minutes', 'per_week', 'note', 'exercise'].includes(k)) fail(`${tag}: unknown field "${k}"`);
+        if (x.exercise != null && !catalogue[x.exercise]) fail(`${tag}.exercise "${x.exercise}" is not in the catalogue — name the lift id of the slot that delivers this cardio`);
         for (const k of ['minutes', 'per_week']) if (x[k] != null && !(typeof x[k] === 'number' && x[k] > 0)) fail(`${tag}.${k} must be a number > 0 (got ${x[k]})`);
         if (x.note != null && typeof x.note !== 'string') fail(`${tag}.note must be text`);
       }
@@ -228,6 +230,16 @@ if (program) {
       if (!todays.length) fail('the program changed and no change entry carries the new version');
       // Every slot that differs must be named by a change entry.
       if (!same('rotation') && !todays.some((c) => c.kind === 'rotation')) fail('the order of days (rotation) changed and no change entry of kind "rotation" says so');
+      // Every other part of the program a change can reach must be named too:
+      // a lift entry by its id, a machine step, the targets, the frequency, a
+      // day's name.
+      for (const id of new Set([...Object.keys(prev.exercises ?? {}), ...Object.keys(program.exercises ?? {})])) {
+        if (JSON.stringify(prev.exercises?.[id] ?? null) !== JSON.stringify(program.exercises?.[id] ?? null) && !todays.some((c) => c.exercise === id || c.after?.id === id)) fail(`exercises.${id} changed (name, muscles, howto, flags) and no change entry names it — a silent edit is the thing he cannot forgive`);
+      }
+      if (!same('gym_steps') && !todays.some((c) => c.kind === 'gym_steps')) fail('gym_steps changed and no change entry of kind "gym_steps" says so');
+      if (!same('targets') && !todays.some((c) => c.kind === 'targets')) fail('targets changed and no change entry of kind "targets" says so');
+      if (!same('sessions_per_week') && !todays.some((c) => c.kind === 'sessions_per_week' || c.kind === 'rotation')) fail('sessions_per_week changed and no change entry of kind "sessions_per_week" says so');
+      for (const sid of ids) if (prev.sessions?.[sid] && prev.sessions[sid].name !== sessions[sid]?.name && !todays.some((c) => c.session === sid && !c.exercise)) fail(`${sid}: the day was renamed and no change entry for that day says so`);
       if (!same('conditioning') && !todays.some((c) => c.kind === 'conditioning')) fail('the conditioning (cardio, steps, weigh-in) changed and no change entry of kind "conditioning" says so');
       if (!same('phases') && !todays.some((c) => c.kind === 'phases')) fail('the calendar (phases) changed and no change entry of kind "phases" says so');
       for (const sid of new Set([...Object.keys(prev.sessions ?? {}), ...ids])) {

@@ -1,7 +1,7 @@
 // THE ATLAS — zoom out of the worlds and into the cosmos they float in.
 // Every finished night is a planet on a winding star-path; months are
 // sectors; PR nights wear a crown. Lifts are charted as constellations.
-import { $, esc, fmtW, fmtWU, fmtDate, monthLabel, dayParts, sessionMins, haptic } from '../util.js';
+import { $, esc, fmtW, fmtWU, fmtDate, monthLabel, dayParts, sessionMins, haptic, repShort, repWord } from '../util.js';
 import { sfx } from '../audio.js';
 import { store } from '../store.js';
 import { topSet, increment, sameLiftName } from '../engine.js';
@@ -177,7 +177,8 @@ function renderList() {
       </button>`;
     }
     const sets = e.exercises.reduce((n, x) => n + x.sets.length, 0);
-    const tonnage = Math.round(e.exercises.reduce((n, x) => n + x.sets.reduce((m, s) => m + (s.weight || 0) * s.reps, 0), 0));
+    // tonnage is weight × reps; a set counted in seconds, minutes or metres has no tonnage
+    const tonnage = Math.round(e.exercises.filter((x) => !x.repUnit).reduce((n, x) => n + x.sets.reduce((m, s) => m + (s.weight || 0) * s.reps, 0), 0));
     const ats = e.exercises.flatMap((x) => x.sets.map((q) => q.at).filter(Boolean));
     const mins = e.mins ?? sessionMins(e.startedAt ?? null, ats);
     const hasPr = false; // records live on the star itself below when known
@@ -263,7 +264,7 @@ function renderDetail() {
       ${entry.exercises.map((x) => {
         const top = topSet(x.sets);
         return `<div class="d-ex"><div class="n">${esc(x.as && !sameLiftName(x.as, x.name) ? x.as : x.name)}${x.as && !sameLiftName(x.as, x.name) ? ` <span class="d-as">for ${esc(x.name)}</span>` : ''}</div>
-          <div class="d-sets">${x.sets.map((s) => `<span class="d-set ${top && s === top ? 'top' : ''}"><b class="num">${fmtWU(s.weight, x.unit === 'kg' ? 'kg' : 'lb')}</b>×${s.reps}</span>`).join('')}${x.unit === 'kg' ? '<span class="d-unit">kg</span>' : ''}</div>
+          <div class="d-sets">${x.sets.map((s) => `<span class="d-set ${top && s === top ? 'top' : ''}"><b class="num">${fmtWU(s.weight, x.unit === 'kg' ? 'kg' : 'lb')}</b>×${s.reps}${repShort(x.repUnit)}</span>`).join('')}${x.unit === 'kg' ? '<span class="d-unit">kg</span>' : ''}</div>
           ${x.note ? `<div class="d-note">“${esc(x.note)}”</div>` : ''}
         </div>`;
       }).join('')}
@@ -332,7 +333,7 @@ function draftFromEntry(entry) {
     return {
       prev: null,
       id: x.id, name: x.name,
-      repMin: slot?.repMin ?? 8, repMax: slot?.repMax ?? 12, repUnit: slot?.repUnit || null,
+      repMin: slot?.repMin ?? 8, repMax: slot?.repMax ?? 12, repUnit: x.repUnit || slot?.repUnit || null,
       rest: slot?.rest || 90,
       basis: 'verify', prevTop: null,
       note: 'Re-opened from the Atlas — these are the night’s saved numbers',
@@ -501,10 +502,12 @@ function renderChart() {
   root.onclick = null;
   const points = [];
   let name = state.exId;
+  let unit = null;
   for (const e of [...store.history].sort((a, b) => a.date.localeCompare(b.date))) {
     const x = e.exercises.find((q) => q.id === state.exId);
     if (!x) continue;
     name = x.name;
+    unit = x.repUnit ?? unit;
     const top = topSet(x.sets);
     if (top) points.push({ date: e.date, w: top.weight, reps: top.reps });
   }
@@ -519,7 +522,7 @@ function renderChart() {
     <div class="debrief" style="padding-bottom:8px;--c:#ffd24a">
       <button class="back" id="back">← Back to the lifts</button>
       <h1>${esc(name)}</h1>
-      <div class="m dim">${useReps ? 'Top-set reps' : 'Top set'} per night — the trajectory</div>
+      <div class="m dim">${useReps ? `Top-set ${repWord(unit)}` : 'Top set'} per night — the trajectory</div>
     </div>
     <div class="chart-box">
       ${chartSvg(series)}

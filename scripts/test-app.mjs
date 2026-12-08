@@ -17,7 +17,7 @@ Object.defineProperty(globalThis, 'navigator', { value: { onLine: true }, config
 let fetchImpl = async () => ({ ok: false, status: 404, json: async () => ({}), text: async () => '' });
 globalThis.fetch = (...args) => fetchImpl(...args);
 
-// Seed a settings blob that PREDATES the cardio field (defaults-merge test)
+// Seed a settings blob that PREDATES the newer fields (defaults-merge test)
 localStorage.setItem('p3.settings', JSON.stringify({ owner: 'nsdub', repo: 'workout-tracker', branch: 'main', token: '' }));
 
 const { fmtW, fmtWU, fmtWUnit, fmtSetLine, weekKey, daysBetween, sessionMins, restWorkStats, mmss } = await import('../js/util.js');
@@ -122,7 +122,8 @@ await ok('sessionMins: the night is the set span, and startedAt is ignored', () 
 
 // ——— store ———
 await ok('settings defaults merge over pre-existing blobs (no crash on new fields)', () => {
-  assert.deepEqual(store.settings.cardio, {});
+  assert.equal(store.settings.seenProgramVersion, 0);
+  assert.deepEqual(store.settings.gyms, {});
   assert.equal(store.settings.haptics, true);
   assert.equal(store.settings.owner, 'nsdub');
 });
@@ -1499,9 +1500,13 @@ await ok('prep facts: weeks out, the prep phase, and how stale the bodyweight is
   assert.equal(f.prep_weeks_before_show, 11);
   assert.equal(f.days_until_prep, 22);
   assert.equal(f.prep_is_placeholder, true);
-  assert.deepEqual(f.bodyweight_last, { date: '2026-08-23', lb: 207 });
+  assert.deepEqual(f.bodyweight_last, { date: '2026-08-23', lb: 207, when: 'night' });
   assert.equal(f.days_since_bodyweight, 86);
   assert.equal(f.bodyweights_last_8wk, 0);
+  // a morning weigh-in in the day log is a bodyweight too (2026-12-08 review)
+  const g = L.prepFacts(plan, [{ date: '2026-08-23', bodyweight: 207 }], '2026-11-17', { '2026-11-16': { date: '2026-11-16', weight: 204.6 } });
+  assert.deepEqual(g.bodyweight_last, { date: '2026-11-16', lb: 204.6, when: 'morning' });
+  assert.equal(g.days_since_bodyweight, 1);
   assert.equal(f.in_window, true);
   assert.equal(L.prepFacts({ phases: [] }, [], '2026-11-17'), null, 'no show, no prep facts');
 });
@@ -1593,6 +1598,53 @@ await ok('the day log: a weigh-in and steps queue to data/body/<date>.json, merg
   assert.equal(c.steps_per_day, 8000); assert.equal(c.cardio[0].what, 'Incline walk');
   const cw = body.cardioWeek([{ date: '2026-12-08', supplemental: true, conditioning: { mins: 30 } }, { date: '2026-12-01', supplemental: true, conditioning: { mins: 20 } }], '2026-12-09');
   assert.deepEqual([cw.sessions, cw.minutes], [1, 30]);
+});
+
+await ok('2026-12-08 review fixes: day merge across devices, cited weigh-ins/steps/cardio, a change reaching a muscle, cardio in a workout, the newest bodyweight', async () => {
+  const body = await import('../js/body.js');
+  const L = await import('./coach-ledger.mjs');
+  const G = await import('../js/github.js');
+  // a second device's steps never erase the first device's weight; a field
+  // cleared here stays cleared
+  assert.deepEqual(G.mergeDayFile({ date: 'd', weight: 205.4 }, { date: 'd', steps: 9000 }, []), { date: 'd', weight: 205.4, steps: 9000 });
+  assert.deepEqual(G.mergeDayFile({ date: 'd', weight: 205.4, steps: 1 }, { date: 'd', weight: 205.4 }, ['steps']), { date: 'd', weight: 205.4 });
+  store.queue = []; store.days = {}; store.remoteIndex = {};
+  store.upsertDay('2026-12-10', { steps: 9000 });
+  store.settings.token = 't';
+  let put = null;
+  fetchImpl = async (url, opts = {}) => {
+    const u = String(url);
+    if (opts.method === 'PUT') { put = JSON.parse(Buffer.from(JSON.parse(opts.body).content, 'base64').toString()); return resJson({ content: { sha: 'new' } }); }
+    if (u.includes('/contents/data/body/2026-12-10.json')) return resJson({ sha: 'other', content: b64({ date: '2026-12-10', weight: 204.8 }) });
+    return resJson({}, 404);
+  };
+  await flushQueue({ force: true });
+  assert.deepEqual(put, { date: '2026-12-10', steps: 9000, weight: 204.8 }, 'the upload keeps the weight another device wrote');
+  assert.equal(store.days['2026-12-10'].weight, 204.8, 'and this phone now shows it');
+  store.upsertDay('2026-12-10', { steps: null });
+  assert.deepEqual(store.queue.find((q) => q.path === 'data/body/2026-12-10.json').cleared, ['steps']);
+  store.upsertDay('2026-12-10', { steps: 100 });
+  assert.deepEqual(store.queue.find((q) => q.path === 'data/body/2026-12-10.json').cleared, [], 'set again = no longer cleared');
+  store.settings.token = ''; store.queue = []; fetchImpl = async () => ({ ok: false, status: 404, json: async () => ({}), text: async () => '' });
+  // citations: a morning weigh-in, steps and cardio on a day with no lifting night
+  const history = [{ date: '2026-12-09', session_type: 'cardio', supplemental: true, conditioning: { mins: 30 }, exercises: [] }];
+  const days = { '2026-12-09': { date: '2026-12-09', weight: 205, steps: 8000 } };
+  for (const c of ['2026-12-09:bodyweight', '2026-12-09:steps', '2026-12-09:cardio']) assert.equal(L.citationProblem(c, { history, days, catalogue: {} }), null, c);
+  assert.match(L.citationProblem('2026-12-08:steps', { history, days, catalogue: {} }), /none were logged/);
+  assert.match(L.citationProblem('2026-12-08:bodyweight', { history, days, catalogue: {} }), /no logged session/);
+  // a change reaches a muscle through the week's shape or a whole new day
+  const plan = { exercises: { 'db-press': { muscles: { primary: ['chest'] } }, curl: { muscles: { primary: ['biceps'] } } }, sessions: { Chest2: { exercises: [{ id: 'db-press' }] } } };
+  assert.equal(L.changeTouchesMuscle(plan, { kind: 'sessions_per_week' }, 'chest'), true);
+  assert.equal(L.changeTouchesMuscle(plan, { kind: 'add', session: 'Chest2' }, 'chest'), true);
+  assert.equal(L.changeTouchesMuscle(plan, { kind: 'add', session: 'Chest2' }, 'biceps'), false);
+  assert.equal(L.changeTouchesMuscle(plan, { kind: 'sets', exercise: 'curl' }, 'chest'), false);
+  // cardio the trainer delivers as a slot inside a lifting night counts
+  const rx = body.normalizeConditioning({ cardio: [{ what: 'Incline walk', per_week: 3, exercise: 'incline-walk' }] });
+  const cw = body.cardioWeek([{ date: '2026-12-09', session_type: 'LegsA', exercises: [{ id: 'incline-walk', repUnit: 'min', sets: [{ weight: 0, reps: 20 }] }] }], '2026-12-09', rx, { minuteSlots: new Set(['incline-walk']) });
+  assert.deepEqual([cw.sessions, cw.minutes], [1, 20]);
+  // the newest bodyweight of either kind
+  assert.deepEqual(body.lastBodyweight([{ date: '2026-08-23', bodyweight: 207 }], { x: { date: '2026-12-09', weight: 205.2 } }), { date: '2026-12-09', lb: 205.2, when: 'morning' });
+  assert.deepEqual(body.lastBodyweight([{ date: '2026-08-23', bodyweight: 207 }], {}), { date: '2026-08-23', lb: 207, when: 'night' });
 });
 
 console.log(`\n${n} app tests passed`);

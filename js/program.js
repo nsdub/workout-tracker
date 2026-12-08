@@ -4,7 +4,7 @@
 // is the one place a program change is turned into a sentence, so the
 // Mission card, the session notice and the "what changed" sheet never
 // describe the same change three different ways.
-import { $, esc, fmtDate, todayStr, daysBetween } from './util.js';
+import { $, esc, fmtDate, todayStr, daysBetween, repShort, repWord } from './util.js';
 import { store } from './store.js';
 import * as engine from './engine.js';
 import { openSheet } from './components.js';
@@ -15,20 +15,24 @@ const where = (plan, c) => (c.session ? esc(plan.sessions[c.session]?.name ?? c.
 // One plain line per change. HTML: names in <b>, nothing else.
 export function changeLine(c, plan = store.livePlan() ?? store.plan) {
   const on = where(plan, c);
+  // what the slot counts (sec, min, m, yd), from the change or the program
+  const ru = c.after?.repUnit ?? c.before?.repUnit
+    ?? Object.values(plan?.sessions ?? {}).flatMap((x) => x.exercises ?? []).find((x) => x.id === c.exercise && (!c.session || plan.sessions[c.session]?.exercises?.includes(x)))?.repUnit ?? null;
   const at = on ? ` on ${on}` : '';
   const b = (s) => `<b>${s}</b>`;
   switch (c.kind) {
     case 'sets': return `${b(name(plan, c.exercise))}${at}: ${c.before?.sets ?? '?'} → ${c.after?.sets ?? '?'} sets`;
     case 'swap': return `${b(name(plan, c.exercise))} → ${b(name(plan, c.after?.id))}${at}`;
-    case 'add': return `Added ${b(name(plan, c.exercise))}${at}${c.after?.sets ? `, ${c.after.sets} × ${c.after.repMin ?? '?'}–${c.after.repMax ?? '?'}` : ''}`;
+    case 'add': return `Added ${b(name(plan, c.exercise))}${at}${c.after?.sets ? `, ${c.after.sets} × ${c.after.repMin ?? '?'}–${c.after.repMax ?? '?'}${repShort(ru)}` : ''}`;
     case 'remove': return `Dropped ${b(name(plan, c.exercise))}${on ? ` from ${on}` : ''}`;
     case 'reorder': return `Moved ${b(name(plan, c.exercise))}${at}${Number.isInteger(c.after?.position) ? ` to slot ${c.after.position + 1}` : ''}`;
-    case 'reprange': return `${b(name(plan, c.exercise))}${at}: reps ${c.before ? `${c.before.repMin}–${c.before.repMax} → ` : ''}${c.after?.repMin}–${c.after?.repMax}`;
+    case 'reprange': return `${b(name(plan, c.exercise))}${at}: ${repWord(ru)} ${c.before ? `${c.before.repMin}–${c.before.repMax} → ` : ''}${c.after?.repMin}–${c.after?.repMax}`;
     case 'rest': return `${b(name(plan, c.exercise))}${at}: rest ${c.before?.rest ?? '?'}s → ${c.after?.rest ?? '?'}s`;
     case 'targets': return `Weekly set targets changed${c.after?.muscle ? ` for ${b(esc(c.after.muscle))}` : ''}`;
     case 'retract': return `Put ${b(name(plan, c.exercise))} back${at}`;
     case 'rename': return `${b(esc(c.before?.name ?? c.session ?? ''))} renamed ${b(esc(c.after?.name ?? ''))}`;
     case 'snapshot': return 'Program file created from the plan you were running';
+    case 'conditioning': return 'Cardio, steps or weigh-in changed — on Mission Control’s weigh station';
     default: return esc(`${c.kind} ${c.exercise ?? ''}`);
   }
 }

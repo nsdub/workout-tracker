@@ -14,7 +14,7 @@ import { store } from '../store.js';
 import * as engine from '../engine.js';
 import { flushQueue, pullRemote } from '../github.js';
 import { optionSheet, confirmSheet, openSheet, toast, numpadSheet, ICONS } from '../components.js';
-import { normalizeConditioning, bodyTrend, cardioWeek, stepsWeek } from '../body.js';
+import { normalizeConditioning, bodyTrend, cardioWeek, stepsWeek, lastBodyweight } from '../body.js';
 import { connectSheet, handleSeedFile, rebaseDraft } from './session.js';
 import { applyWorld, universeOf, returnWorld } from '../worlds.js';
 import { sfx } from '../audio.js';
@@ -229,6 +229,8 @@ function flightPlan(plan, today) {
   </div>`;
 }
 
+const shiftDay = (iso, n) => { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n); return d.toLocaleDateString('sv-SE'); };
+
 // ——— 3b · THE WEIGH STATION (2026-12-08) ———
 // Everything outside the gym that prep runs on: the morning weigh-in and its
 // weekly trend, the day's steps, the week's cardio — each against what the
@@ -241,15 +243,24 @@ function weighStation(today) {
   const trend = bodyTrend(store.days, today);
   const todayDay = store.days[today] ?? {};
   const steps = stepsWeek(store.days, today);
-  const cw = cardioWeek(store.history, today);
+  const live = store.livePlan();
+  const minuteSlots = new Set(Object.values(live?.sessions ?? {}).flatMap((x) => x.exercises).filter((x) => x.repUnit === 'min').map((x) => x.id));
+  const cw = cardioWeek(store.history, today, rx, { minuteSlots });
   const signed = (v) => `${v > 0 ? '+' : v < 0 ? '−' : '±'}${fmtW(Math.abs(v))}`;
+  const anyBw = lastBodyweight(store.history, store.days);
+  const n = (k) => `${k} weigh-in${k === 1 ? '' : 's'}`;
   const trendLine = trend.avg7 != null
-    ? `7-day average <b>${fmtW(trend.avg7)} lb</b> (${trend.n7} weigh-in${trend.n7 === 1 ? '' : 's'})${trend.change != null ? ` · ${signed(trend.change)} lb on the week before` : ''}`
-    : trend.last ? `No weigh-in in the last 7 days · last ${fmtW(trend.last.lb)} lb on ${esc(fmtDate(trend.last.date))}` : 'No weigh-ins yet.';
+    ? `7-day average <b>${fmtW(trend.avg7)} lb</b> (${n(trend.n7)})${trend.change != null ? ` · ${signed(trend.change)} lb on the week before (${n(trend.nPrev7)})` : ''}`
+    : trend.last ? `No morning weigh-in in the last 7 days · last ${fmtW(trend.last.lb)} lb on ${esc(fmtDate(trend.last.date))}`
+      : anyBw ? `No morning weigh-ins yet · last bodyweight ${fmtW(anyBw.lb)} lb, entered at the gym on ${esc(fmtDate(anyBw.date))}` : 'No weigh-ins yet.';
   const cardioRx = rx?.cardio?.length
     ? rx.cardio.map((c) => `<div class="mc-ws-rx">${esc(c.what)}${c.minutes ? ` · ${c.minutes} min` : ''}${c.per_week ? ` · ${c.per_week}× a week` : ''}${c.note ? `<span class="dim"> — ${esc(c.note)}</span>` : ''}</div>`).join('')
     : '';
-  const rxWeekly = (rx?.cardio ?? []).reduce((t, c) => t + (c.per_week ?? 0), 0);
+  // "of N" only when the trainer gave one cardio line with a weekly count:
+  // two lines may be alternatives, and adding them would double the target.
+  const rxWeekly = rx?.cardio?.length === 1 ? rx.cardio[0].per_week : null;
+  const yesterday = shiftDay(today, -1);
+  const missedYesterday = store.days[yesterday]?.steps == null;
   return `<div class="mc-card mc-ws">
     <h3>The weigh station</h3>
     <div class="mc-ws-row">
@@ -267,6 +278,7 @@ function weighStation(today) {
     ${sparkline(trend.recent, today)}
     <div class="mc-line">${trendLine}</div>
     ${rx?.weigh_in ? `<div class="mc-line dim">Trainer: ${esc(rx.weigh_in)}</div>` : ''}
+    ${missedYesterday ? `<button class="mc-inline" id="mc-steps-y" style="margin:2px 0 6px">＋ yesterday’s steps</button>` : ''}
     ${steps.days ? `<div class="mc-line dim">Steps this week: ${steps.avg.toLocaleString('en-US')} a day on average over ${steps.days} day${steps.days === 1 ? '' : 's'} logged</div>` : ''}
     <div class="mc-ws-cardio">
       <div class="mc-fuel-t">Cardio${rx?.cardio?.length ? ' — from your trainer' : ''}</div>
@@ -289,8 +301,12 @@ function sparkline(points, today) {
   const W = 300, H = 56, P = 6, G = 34;
   const day = (iso) => Math.round((new Date(iso + 'T12:00:00') - new Date(today + 'T12:00:00')) / 86400000);
   const first = Math.min(day(points[0].date), -6);
+  // the scale spans at least 1 lb, centred on the readings, and the labels
+  // print the scale's own ends so a dot always sits where its label says
   const lbs = points.map((p) => p.lb);
-  const lo = Math.min(...lbs), hi = Math.max(...lbs), span = Math.max(hi - lo, 1);
+  const mid = (Math.min(...lbs) + Math.max(...lbs)) / 2;
+  const half = Math.max((Math.max(...lbs) - Math.min(...lbs)) / 2, 0.5);
+  const lo = Math.round((mid - half) * 10) / 10, hi = Math.round((mid + half) * 10) / 10, span = hi - lo;
   const xy = points.map((p) => [G + ((day(p.date) - first) / -first) * (W - G - P), P + (1 - (p.lb - lo) / span) * (H - 2 * P)]);
   return `<svg class="mc-ws-spark" viewBox="0 0 ${W} ${H}" role="img" aria-label="Weigh-ins over the last four weeks, ${fmtW(lo)} to ${fmtW(hi)} lb">
     <polyline points="${xy.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ')}"/>
@@ -300,15 +316,23 @@ function sparkline(points, today) {
 }
 
 function weighInSheet() {
-  const today = todayStr();
-  const last = store.days[today]?.weight ?? bodyTrend(store.days, today).last?.lb ?? null;
+  const opened = todayStr();
+  const already = store.days[opened]?.weight ?? null;
+  const last = lastBodyweight(store.history, store.days);
   const rx = normalizeConditioning(store.program?.conditioning);
+  // Opens EMPTY unless today already has a weigh-in (then it edits it): a
+  // prefilled number saved by a stray tap would be a weigh-in he never took.
+  const lastTxt = last ? `last ${fmtW(last.lb)} lb on ${fmtDate(last.date)}${last.when === 'night' ? ' at the gym' : ''}` : 'type this morning’s weight';
   numpadSheet({
-    title: 'Morning weight',
-    sub: rx?.weigh_in ? `Trainer: ${rx.weigh_in}` : (last ? `last ${fmtW(last)} lb` : 'pounds'),
-    value: last ?? 200, unit: 'lb', step: 0.2, decimals: true, max: 600,
+    title: already ? 'Fix this morning’s weight' : 'Morning weight',
+    sub: `${lastTxt}${rx?.weigh_in ? ` · Trainer: ${rx.weigh_in}` : ''}`,
+    value: already ?? 0, unit: 'lb', step: 0.2, decimals: true, max: 600,
     onConfirm(v) {
       const lb = Math.round(v * 10) / 10;
+      if (!(lb > 0) && !already) { toast('Nothing saved — type this morning’s weight', 'bad', 2600); return; }
+      // the day is the day he confirms on (a sheet left open past midnight
+      // files under the new day)
+      const today = todayStr();
       store.upsertDay(today, lb > 0 ? { weight: lb, weighed_at: Date.now() } : { weight: null, weighed_at: null });
       haptic(10); sfx('objDone');
       toast(lb > 0 ? `Weigh-in saved — ${fmtW(lb)} lb · tomorrow’s review reads it` : 'Weigh-in cleared', 'ok', 3000);
@@ -316,18 +340,21 @@ function weighInSheet() {
   });
 }
 
-function stepsSheet() {
-  const today = todayStr();
+// Steps are a running total, often entered the next morning: the sheet
+// takes today or yesterday.
+function stepsSheet(daysAgo = 0) {
+  const today = shiftDay(todayStr(), -daysAgo);
   const rx = normalizeConditioning(store.program?.conditioning);
   numpadSheet({
-    title: 'Steps today',
+    title: daysAgo ? `Steps yesterday, ${fmtDate(today)}` : 'Steps today',
     sub: rx?.steps_per_day ? `Trainer: ${rx.steps_per_day.toLocaleString('en-US')} a day` : 'from your phone or watch',
     value: store.days[today]?.steps ?? 0, unit: '', step: 500, decimals: false, max: 100000,
     onConfirm(v) {
       const n = Math.round(v);
+      if (!(n > 0) && store.days[today]?.steps == null) return;
       store.upsertDay(today, { steps: n > 0 ? n : null });
       haptic(10); sfx('objDone');
-      toast(n > 0 ? `Steps saved — ${n.toLocaleString('en-US')} today` : 'Steps cleared', 'ok', 2600);
+      toast(n > 0 ? `Steps saved — ${n.toLocaleString('en-US')} ${daysAgo ? `on ${fmtDate(today)}` : 'today'}` : 'Steps cleared', 'ok', 2600);
     },
   });
 }
@@ -452,7 +479,8 @@ function wire(plan, info) {
   });
   $('#mc-cardio-log', root)?.addEventListener('click', () => window.dispatchEvent(new CustomEvent('p3:log-cardio')));
   $('#mc-weigh', root)?.addEventListener('click', weighInSheet);
-  $('#mc-steps', root)?.addEventListener('click', stepsSheet);
+  $('#mc-steps', root)?.addEventListener('click', () => stepsSheet(0));
+  $('#mc-steps-y', root)?.addEventListener('click', () => stepsSheet(1));
 }
 
 // ——— the rulebook ———
@@ -470,7 +498,7 @@ function rulebookSheet() {
       <div class="pv-row"><div class="pv-head"><span class="pv-name">1 · Your trainer</span></div>
         <div class="pv-why">Every morning your trainer reads your entire log — every night, every lift's history, every muscle's weekly sets, your notes, your weigh-ins, steps and cardio — and decides the training toward the show: the program going forward, tonight's numbers, and any cardio and step targets, with a reason on every change and every card. A second coach then audits that review, and every finding is fixed, refuted with evidence, or handed to you as an open question. Three scripts check it before it can be committed: the app can read it, every number quoted is true to the program and the log, and every note you wrote is answered.</div></div>
       <div class="pv-row"><div class="pv-head"><span class="pv-name">2 · The app's fallback</span></div>
-        <div class="pv-why">Used only for a lift the trainer didn't set tonight, or when this morning's review is missing or stale. Hit the top of the rep range on every set → the lift goes up next visit. Miss it → same weight. Progress on one day carries to the same lift on every other day it appears. Same weight ${stall} sessions running lights a red beacon on the deck.</div></div>
+        <div class="pv-why">Used for a lift the trainer didn't set tonight, and for every lift when this morning's review is missing or stale or was written for a different kind of week than tonight's (your phase locked by hand to a deload, say). In a prep phase the weight holds. Otherwise: Hit the top of the rep range on every set → the lift goes up next visit. Miss it → same weight. Progress on one day carries to the same lift on every other day it appears. Same weight ${stall} sessions running lights a red beacon on the deck.</div></div>
       <div class="pv-row"><div class="pv-head"><span class="pv-name">3 · Your machines</span></div>
         <div class="pv-why">${incrementList(plan)}</div></div>
       <div class="pv-row"><div class="pv-head"><span class="pv-name">4 · You</span></div>

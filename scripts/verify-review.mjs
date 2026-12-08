@@ -17,6 +17,7 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { loadDays, citationProblem } from './coach-ledger.mjs';
 
 const root = join(dirname(dirname(fileURLToPath(import.meta.url))), '.');
 const date = process.argv[2] ?? new Date().toLocaleDateString('sv-SE');
@@ -35,26 +36,14 @@ const pkt = JSON.parse(readFileSync(join(root, 'data/coach/latest.json'), 'utf8'
 if (pkt.date !== date) fail(`latest.json is dated ${pkt.date}, expected ${date}`);
 
 // ——— 1. CITATIONS MUST RESOLVE ———
-// "<YYYY-MM-DD>:<exercise-id>" or "<YYYY-MM-DD>:note" or "<YYYY-MM-DD>:bodyweight".
-const entryFor = (d) => history.filter((e) => e.date === d && !e.supplemental);
+// "<YYYY-MM-DD>:<exercise-id>" or "<YYYY-MM-DD>:note" or "<YYYY-MM-DD>:bodyweight",
+// ":steps" or ":cardio" (the last three may be days with no lifting night).
+const days = loadDays(root);
 let cited = 0;
 function checkCitation(where, c) {
   cited++;
-  const m = /^(\d{4}-\d{2}-\d{2}):(.+)$/.exec(String(c));
-  if (!m) return fail(`${where}: citation "${c}" is not <date>:<exercise-id|note|bodyweight>`);
-  const [, d, what] = m;
-  const entries = entryFor(d);
-  if (!entries.length) return fail(`${where}: cites ${d}, which has no logged session`);
-  if (what === 'note') {
-    if (!entries.some((e) => e.notes || (e.exercises ?? []).some((x) => x.note))) fail(`${where}: cites a note on ${d}, but that session carries none`);
-    return;
-  }
-  if (what === 'bodyweight') {
-    if (!entries.some((e) => e.bodyweight)) fail(`${where}: cites a bodyweight on ${d}, but none was logged`);
-    return;
-  }
-  if (!catalogue[what]) return fail(`${where}: cites unknown exercise "${what}"`);
-  if (!entries.some((e) => (e.exercises ?? []).some((x) => x.id === what && x.sets?.length))) fail(`${where}: cites ${what} on ${d}, but it was not logged that day`);
+  const problem = citationProblem(c, { history, days, catalogue });
+  if (problem) fail(`${where}: ${problem}`);
 }
 const checkAll = (where, item) => {
   if (!item || typeof item !== 'object') return;

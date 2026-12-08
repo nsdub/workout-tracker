@@ -10,6 +10,7 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { sameLiftName } from '../js/engine.js';
+import { weighIns } from '../js/body.js';
 
 // The notes ledger starts with the New York block (2026-10-28). Notes before
 // it were read by the old panel; the ones since are the ones he has been
@@ -61,12 +62,34 @@ export function notesToAnswer(history, prev, date) {
 }
 
 // The show-prep numbers a review must state truthfully.
-export function prepFacts(plan, history, today) {
+// The day log (data/body/<date>.json: morning weight, steps) as { date: day },
+// up to today. Missing folder = no days.
+export function loadDays(root, today = null) {
+  const dir = join(root, 'data/body');
+  if (!existsSync(dir)) return {};
+  const out = {};
+  for (const f of readdirSync(dir).filter((x) => x.endsWith('.json'))) {
+    const d = JSON.parse(readFileSync(join(dir, f), 'utf8'));
+    if (d?.date && (!today || d.date <= today)) out[d.date] = d;
+  }
+  return out;
+}
+
+// Every bodyweight he has logged: morning weigh-ins from the day log (v99)
+// and weights entered at the gym on a night, each marked with which it is.
+export function allBodyweights(history, days = {}) {
+  return [
+    ...history.filter((e) => e.bodyweight).map((e) => ({ date: e.date, lb: e.bodyweight, when: 'night' })),
+    ...weighIns(days).map((w) => ({ ...w, when: 'morning' })),
+  ].sort((a, b) => a.date.localeCompare(b.date) || (a.when === 'morning' ? 1 : -1));
+}
+
+export function prepFacts(plan, history, today, dayLog = {}) {
   const show = plan.show?.date ?? null;
   if (!show) return null;
   const days = daysBetween(today, show);
   const prep = plan.phases.find((p) => p.type === 'prep') ?? null;
-  const bws = history.filter((e) => e.bodyweight).map((e) => ({ date: e.date, lb: e.bodyweight })).sort((a, b) => a.date.localeCompare(b.date));
+  const bws = allBodyweights(history, dayLog).filter((b) => b.date <= today);
   const last = bws[bws.length - 1] ?? null;
   const eightWeeksAgo = new Date(new Date(today + 'T12:00').getTime() - 56 * dayMs).toLocaleDateString('sv-SE');
   return {
@@ -146,4 +169,36 @@ export function appBugs(root) {
 export function gymFacts(root) {
   const p = join(root, 'data/coach/gyms.json');
   return existsSync(p) ? JSON.parse(readFileSync(p, 'utf8')) : {};
+}
+
+// Does change `c` reach muscle `m`? Through a lift tagged to it, a whole day
+// added or dropped that holds such a lift, or the shape of the week itself
+// (rotation, frequency, calendar, targets), which moves every muscle's
+// weekly sets. (2026-12-08 review: a new chest day marked chest acts:true
+// was refused as "no change touches chest".)
+export function changeTouchesMuscle(plan, c, m) {
+  const tagged = (id) => { const mm = plan.exercises[id]?.muscles; return (mm?.primary ?? []).includes(m) || (mm?.secondary ?? []).includes(m); };
+  if (['targets', 'rotation', 'sessions_per_week', 'phases'].includes(c.kind)) return true;
+  if (tagged(c.exercise ?? c.after?.id)) return true;
+  if (c.session && !c.exercise && !c.after?.id) return c.kind === 'remove' || (plan.sessions[c.session]?.exercises ?? []).some((x) => tagged(x.id));
+  return false;
+}
+
+// Why citation `c` does not resolve, or null when it does.
+// "<date>:<exercise-id>" | ":note" | ":bodyweight" | ":steps" | ":cardio".
+// A morning weigh-in, a step count and a cardio session need no lifting
+// night that day.
+export function citationProblem(c, { history, days = {}, catalogue }) {
+  const m = /^(\d{4}-\d{2}-\d{2}):(.+)$/.exec(String(c));
+  if (!m) return `citation "${c}" is not <date>:<exercise-id|note|bodyweight|steps|cardio>`;
+  const [, d, what] = m;
+  if (what === 'bodyweight' && days[d]?.weight) return null;
+  if (what === 'steps') return Number.isInteger(days[d]?.steps) ? null : `cites steps on ${d}, but none were logged`;
+  if (what === 'cardio') return history.some((e) => e.date === d && e.supplemental && e.conditioning) ? null : `cites cardio on ${d}, but none was logged`;
+  const entries = history.filter((e) => e.date === d && !e.supplemental);
+  if (!entries.length) return `cites ${d}, which has no logged session`;
+  if (what === 'note') return entries.some((e) => e.notes || (e.exercises ?? []).some((x) => x.note)) ? null : `cites a note on ${d}, but that session carries none`;
+  if (what === 'bodyweight') return entries.some((e) => e.bodyweight) ? null : `cites a bodyweight on ${d}, but none was logged`;
+  if (!catalogue[what]) return `cites unknown exercise "${what}"`;
+  return entries.some((e) => (e.exercises ?? []).some((x) => x.id === what && x.sets?.length)) ? null : `cites ${what} on ${d}, but it was not logged that day`;
 }

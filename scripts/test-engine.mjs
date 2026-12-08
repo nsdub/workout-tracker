@@ -1403,7 +1403,7 @@ ok('unlimited exercise range: any role, no muscle tags, minutes and metres pass 
   const day = Object.keys(prog.sessions)[0];
   prog.exercises = { ...(prog.exercises ?? {}),
     'posing-practice': { name: 'Posing practice', role: 'posing', bodyweight: true, howto: ['Hit the mandatory poses in order.', 'Hold each one and breathe.'] },
-    'sled-push': { name: 'Sled push', role: 'conditioning', muscles: { primary: ['quads'], secondary: ['calves-feet'] }, howto: ['Drive the sled with arms locked.', 'Short fast steps.'] } };
+    'sled-push': { name: 'Sled push', role: 'conditioning', muscles: { primary: ['quads'], secondary: ['calves'] }, howto: ['Drive the sled with arms locked.', 'Short fast steps.'] } };
   prog.version += 1;
   for (const id of ['posing-practice', 'sled-push']) prog.changes.push({ version: prog.version, date: '2026-12-08', kind: 'add', session: day, exercise: id, before: null, after: null, why: 'Test: an exercise outside the catalogue and the 19 muscles.', evidence: [] });
   prog.sessions[day].exercises.push({ id: 'posing-practice', sets: 1, repMin: 10, repMax: 10, repUnit: 'min' }, { id: 'sled-push', sets: 4, repMin: 20, repMax: 40, repUnit: 'm' });
@@ -1446,6 +1446,46 @@ ok('conditioning: the trainer\'s cardio and steps pass the gate as written; an u
   r = run();
   assert.notEqual(r.status, 0);
   assert.match(r.stdout + r.stderr, /steps_per_day/);
+});
+
+ok('2026-12-08 review fixes in the program gate: a silent lift retag, an unknown muscle, an unflagged unit slot', () => {
+  const base = JSON.parse(readFileSync(join(root, 'data/coach/program.json'), 'utf8'));
+  const dir = mkdtempSync(join(tmpdir(), 'gate-'));
+  const f = join(dir, 'program.json');
+  const run = (p) => { writeFileSync(f, JSON.stringify(p)); const r = spawnSync(process.execPath, [join(root, 'scripts/validate-program.mjs'), f], { cwd: root, encoding: 'utf8' }); return { ok: r.status === 0, out: r.stdout + r.stderr }; };
+  const bump = (p, entry) => { p.version += 1; p.changes.push({ version: p.version, date: '2026-12-08', before: null, after: null, why: 'Test: a change entry for this version only.', evidence: [], ...entry }); return p; };
+  // retagging a lift under an entry that names something else is a silent edit
+  const day = Object.keys(base.sessions)[0];
+  const lift = base.sessions[day].exercises[0].id;
+  let p = bump(structuredClone(base), { kind: 'rest', session: day, exercise: base.sessions[day].exercises[1].id });
+  p.sessions[day].exercises[1].rest = (p.sessions[day].exercises[1].rest ?? 90) + 15;
+  p.exercises = { ...(p.exercises ?? {}), [lift]: { ...(p.exercises?.[lift] ?? {}), muscles: { primary: ['chest'], secondary: [] } } };
+  let r = run(p);
+  assert.equal(r.ok, false); assert.match(r.out, new RegExp(`exercises.${lift} changed`));
+  // named, it passes
+  p.changes.push({ version: p.version, date: '2026-12-08', kind: 'retag', exercise: lift, before: null, after: null, why: 'Test: retag named by its own change entry.', evidence: [] });
+  r = run(p); assert.equal(r.ok, true, r.out);
+  // a muscle name the app cannot count is refused
+  p = bump(structuredClone(base), { kind: 'add', session: day, exercise: 'sled-push' });
+  p.exercises = { ...(p.exercises ?? {}), 'sled-push': { name: 'Sled push', muscles: { primary: ['quad'] }, howto: ['Drive the sled.', 'Short steps.'] } };
+  p.sessions[day].exercises.push({ id: 'sled-push', sets: 3, repMin: 20, repMax: 20, repUnit: 'm' });
+  r = run(p); assert.equal(r.ok, false); assert.match(r.out, /"quad" is not one of the 19 muscles/);
+  // fixed, it passes with a heads-up that a metres slot without bodyweight asks a weight
+  p.exercises['sled-push'].muscles.primary = ['quads'];
+  r = run(p); assert.equal(r.ok, true, r.out); assert.match(r.out, /asks a weight on every set/);
+});
+
+ok('2026-12-08 review fix: an override fraction the card would round is refused', () => {
+  const pkt = JSON.parse(readFileSync(join(root, 'data/coach/latest.json'), 'utf8'));
+  const o = (pkt.overrides ?? [])[0];
+  if (!o) return;
+  o.sets[0].reps = 2.5;
+  const dir = mkdtempSync(join(tmpdir(), 'pkt-'));
+  const f = join(dir, 'latest.json');
+  writeFileSync(f, JSON.stringify(pkt));
+  const r = spawnSync(process.execPath, [join(root, 'scripts/validate-coach.mjs'), f, pkt.date], { cwd: root, encoding: 'utf8', env: { ...process.env, P3_SCHEDULED: '1' } });
+  assert.notEqual(r.status, 0);
+  assert.match(r.stdout + r.stderr, /whole number/);
 });
 
 console.log(`\n${n} engine tests passed`);

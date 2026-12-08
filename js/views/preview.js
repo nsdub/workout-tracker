@@ -2,7 +2,7 @@
 // Same engine call the session screen makes (engine.previewSession wraps the
 // very same prescribe), so what you read here is exactly what the console
 // will prefill. No second guess, no drift.
-import { esc, fmtWU, fmtWUnit, fmtDate, fmtSetLine, estimateMins, repWord } from '../util.js';
+import { esc, fmtWU, fmtWUnit, fmtDate, fmtSetLine, estimateMins, repWord, repShort } from '../util.js';
 import { store } from '../store.js';
 import * as engine from '../engine.js';
 // ICONS lives in components.js — util.js has its own smaller set without
@@ -105,8 +105,8 @@ export const BASIS = {
   // left the count to be noticed: on 7 Dec he did 4 sets of low leg press,
   // the card for next time showed 3 under "Up 220 → 230".
   progress: (x) => (x.bump > 0
-    ? `<span class="up">Up <span class="num">${W(x, x.prevTop)}</span> → <span class="num">${W(x, x.prevTop + x.bump)}</span> ${x.unit === 'kg' ? 'kg' : 'lb'}</span> — you hit the top of the rep range on every set${x.srcDate ? ` on ${fmtDate(x.srcDate)}` : ' last time'}.`
-    : `<span class="up">Holding</span> at <span class="num">${WU(x, x.prevTop)}</span>. Keep owning the reps.`) + setCountNote(x),
+    ? `<span class="up">Up <span class="num">${W(x, x.prevTop)}</span> → <span class="num">${W(x, x.prevTop + x.bump)}</span> ${x.unit === 'kg' ? 'kg' : 'lb'}</span> — you hit the top of the ${x.repUnit ? `${repWord(x.repUnit).replace(/s$/, '')} range` : 'rep range'} on every set${x.srcDate ? ` on ${fmtDate(x.srcDate)}` : ' last time'}.`
+    : `<span class="up">Holding</span> at <span class="num">${WU(x, x.prevTop)}</span>. Keep owning the ${repsWord(x)}.`) + setCountNote(x),
   // "Repeating" must only be said when it is TRUE. The engine reorders sets
   // into performed order, never steps backwards mid-session, and pads a
   // short night up to the planned set count — so the
@@ -144,10 +144,10 @@ export const BASIS = {
   cross: (x) => {
     const count = setCountNote(x, ', keeping the heaviest');
     return x.cross
-      ? `Raised to <span class="num">${WU(x, topRx(x))}</span> to match what you already did on ${esc(dayName(x.cross.sessionType))} (${fmtDate(x.cross.date)}: <span class="num">${W(x, x.cross.weight)}×${x.cross.reps}</span>). Progress counts wherever it happens.${count}`
+      ? `Raised to <span class="num">${WU(x, topRx(x))}</span> to match what you already did on ${esc(dayName(x.cross.sessionType))} (${fmtDate(x.cross.date)}: <span class="num">${W(x, x.cross.weight)}×${x.cross.reps}${repShort(x.repUnit)}</span>). Progress counts wherever it happens.${count}`
       : `Raised to match your latest work on another day.${count}`;
   },
-  hold: (x) => `Prep block — the weight holds at <span class="num">${WU(x, x.prevTop)}</span> on purpose; matching last time’s reps is the win.`,
+  hold: (x) => `Prep block — the weight holds at <span class="num">${WU(x, x.prevTop)}</span> on purpose; matching last time’s ${repsWord(x)} is the win.`,
   // x.prev on a session card, x.last in the preview — either means "there is
   // older work on record for this lift, just not on this day yet".
   seed: (x) => (x.prev || x.last) ? `Program starting weight — this day hasn’t logged this lift yet (your older log is shown for reference).` : `Program starting weight — first time logging this lift.`,
