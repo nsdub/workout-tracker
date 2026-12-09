@@ -83,5 +83,13 @@
     "status": "fixed",
     "fixed_in": "v99",
     "fix_note": "v99: program.conditioning (steps_per_day, cardio[], weigh_in, note) is shown on Mission Control's weigh station; he logs morning weight and steps there (data/body/<date>.json) and cardio as before; the dossier's body section carries all of it. Cardio inside a lifting day can be a slot with repUnit \"min\" (v98). The app's own 2–3× cardio rule is no longer shown."
+  },
+  {
+    "id": "substitute-credited-to-slot-muscles",
+    "found": "2026-12-09",
+    "what": "The weekly muscle count credits a substitute movement (`as`) to the muscles of the slot it replaced, whatever the substitute trains. On 8 December he did the Push B cable lateral raise slot as \"Low to high cable crossover\" (17.5 for 12, 11): the week of 7 December counts those 2 sets as side delts and none as chest.",
+    "where": "js/engine.js doneByMuscle (comment: substitutes are credited to the slot’s own muscles); feeds the dossier muscle_week.weeks and avg_4wk_done",
+    "consequence": "When he swaps a lift for one that trains a different muscle, the weekly table the trainer reads (and must copy into review.muscles) overstates the slot muscle and understates the one he actually trained; this week side delts read 2 sets high and chest 2 low, which could argue for cutting side-delt work he did not do.",
+    "status": "open"
   }
 ]

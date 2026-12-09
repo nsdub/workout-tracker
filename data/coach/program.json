@@ -1,6 +1,6 @@
 {
-  "version": 23,
-  "date": "2026-12-08",
+  "version": 24,
+  "date": "2026-12-09",
   "written_by": "daily-training-brief",
   "note": "v1 is the snapshot of plan.json with every decision the athlete accepted through 2026-10-13. From here the daily review owns this file.",
   "sessions": {
@@ -87,20 +87,20 @@
           "seedNote": "Verify in week 1 — logs conflict: 150 vs 90"
         },
         {
-          "id": "seated-cable-row-wide",
-          "sets": 4,
-          "repMin": 10,
-          "repMax": 12,
-          "rest": 120,
-          "seed": 97.5
-        },
-        {
           "id": "cable-lateral-raise",
           "sets": 3,
           "repMin": 12,
           "repMax": 15,
           "rest": 60,
           "seed": 10
+        },
+        {
+          "id": "seated-cable-row-wide",
+          "sets": 4,
+          "repMin": 10,
+          "repMax": 12,
+          "rest": 120,
+          "seed": 97.5
         },
         {
           "id": "db-curl",
@@ -217,14 +217,6 @@
           "repMax": 15,
           "rest": 75,
           "seed": 15
-        },
-        {
-          "id": "cable-lateral-raise",
-          "sets": 3,
-          "repMin": 12,
-          "repMax": 15,
-          "rest": 60,
-          "note": "A second side-delt lift tonight, on purpose: side delts are the stage priority, and a cable from across the body loads them differently from the dumbbell raise. One arm at a time, handle at the bottom of the stack; lead with the elbow and stop at shoulder height."
         },
         {
           "id": "reverse-pec-deck",
@@ -3215,6 +3207,78 @@
         "2026-12-07:leg-extension",
         "2026-12-07:leg-curl"
       ]
+    },
+    {
+      "version": 24,
+      "date": "2026-12-09",
+      "session": "PushB",
+      "exercise": "cable-lateral-raise",
+      "kind": "remove",
+      "before": {
+        "id": "cable-lateral-raise",
+        "sets": 3,
+        "repMin": 12,
+        "repMax": 15,
+        "rest": 60,
+        "note": "A second side-delt lift tonight, on purpose: side delts are the stage priority, and a cable from across the body loads them differently from the dumbbell raise. One arm at a time, handle at the bottom of the stack; lead with the elbow and stop at shoulder height."
+      },
+      "after": null,
+      "why": "The one-arm cable lateral raise comes off Push B, one day after I put it there. On 8 December you did three sets of dumbbell raises and then refused a second raise in the same night, and you have asked about lateral-raise frequency on 12 and 28 November. Six sets of raises in one night is a common prescription and not an injury risk at 20 lb, but you are the one doing them, and a set you will not do is worth nothing. Side delts keep three nights a week: dumbbell raises on Push A and Push B, the cable raise on Pull A. That is 9 direct sets a week, what they had before 8 December.",
+      "evidence": [
+        "2026-12-08:note",
+        "2026-12-08:db-lateral-raise",
+        "2026-11-28:note",
+        "2026-11-12:note"
+      ]
+    },
+    {
+      "version": 24,
+      "date": "2026-12-09",
+      "kind": "conditioning",
+      "before": null,
+      "after": {
+        "steps_per_day": 10000,
+        "weigh_in": "Every morning: after the bathroom, before you eat or drink, same scale, light clothes or none. Enter it on the weigh station here. One number a day; I read the 7-day average, not any single morning.",
+        "note": "No cardio yet; it is set from your morning weights once there are two weeks of them, on or soon after 23 December. Until then: the steps, walked anywhere, and keep your food where it is now: do not add food as prep goes on."
+      },
+      "why": "Prep started today, so your Mission Control now shows what I want outside the gym: 10,000 steps a day and a morning weigh-in every day. The app can show this since yesterday's update. With 82 days to go and no weight trend yet, the steps start now rather than waiting: they are the one fat-loss lever that needs no machine. Your weight on 8 December was 202 at the gym in the evening; a night weight moves with food and water, so it cannot tell me how fast you are losing fat. Two weeks of morning weights can, and cardio is set from them.",
+      "evidence": [
+        "2026-12-08:bodyweight"
+      ]
+    },
+    {
+      "version": 24,
+      "date": "2026-12-09",
+      "session": "PullA",
+      "exercise": "cable-lateral-raise",
+      "kind": "reorder",
+      "before": {
+        "order": [
+          "deadlift",
+          "lat-pulldown-wide",
+          "seated-cable-row-wide",
+          "cable-lateral-raise",
+          "db-curl",
+          "cable-hammer-curl"
+        ]
+      },
+      "after": {
+        "order": [
+          "deadlift",
+          "lat-pulldown-wide",
+          "cable-lateral-raise",
+          "seated-cable-row-wide",
+          "db-curl",
+          "cable-hammer-curl"
+        ]
+      },
+      "why": "On Pull A the cable lateral raise moves up to third, straight after the wide pulldown and before the seated row. It is now one of three side-delt slots a week, and on Pull A it has been the set that gets dropped at the end of the night: 2 sets on 2 November, 10 November and 6 December, none on 28 November. Earlier in the night it gets done.",
+      "evidence": [
+        "2026-12-06:cable-lateral-raise",
+        "2026-11-10:cable-lateral-raise",
+        "2026-11-02:cable-lateral-raise",
+        "2026-11-28:note"
+      ]
     }
   ],
   "phases": [
@@ -3311,5 +3375,10 @@
       "leg-extension": 7.5,
       "leg-curl": 7.5
     }
+  },
+  "conditioning": {
+    "steps_per_day": 10000,
+    "weigh_in": "Every morning: after the bathroom, before you eat or drink, same scale, light clothes or none. Enter it on the weigh station here. One number a day; I read the 7-day average, not any single morning.",
+    "note": "No cardio yet; it is set from your morning weights once there are two weeks of them, on or soon after 23 December. Until then: the steps, walked anywhere, and keep your food where it is now: do not add food as prep goes on."
   }
 }
