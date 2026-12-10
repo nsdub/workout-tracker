@@ -1,0 +1,179 @@
+{
+  "date": "2026-12-09",
+  "session_type": "PullB",
+  "phase": "meso3",
+  "week": 11,
+  "exercises": [
+    {
+      "id": "chest-supported-db-row",
+      "name": "Chest-Supported DB Row",
+      "sets": [
+        {
+          "weight": 60,
+          "reps": 12,
+          "at": 1796861571268
+        },
+        {
+          "weight": 60,
+          "reps": 12,
+          "at": 1796861728648,
+          "restEndedAt": 1796861721301
+        },
+        {
+          "weight": 60,
+          "reps": 12,
+          "at": 1796861953392,
+          "restEndedAt": 1796861878665
+        }
+      ]
+    },
+    {
+      "id": "lat-pulldown-close",
+      "name": "Lat Pulldown (close)",
+      "sets": [
+        {
+          "weight": 142.5,
+          "reps": 9,
+          "at": 1796862167493,
+          "restEndedAt": 1796862103453
+        },
+        {
+          "weight": 142.5,
+          "reps": 9,
+          "at": 1796862325308,
+          "restEndedAt": 1796862287605
+        },
+        {
+          "weight": 142.5,
+          "reps": 9,
+          "at": 1796862520403,
+          "restEndedAt": 1796862445353
+        }
+      ]
+    },
+    {
+      "id": "straight-arm-pulldown",
+      "name": "Straight-Arm Pulldown",
+      "sets": [
+        {
+          "weight": 52.5,
+          "reps": 11,
+          "at": 1796862662435,
+          "restEndedAt": 1796862640423
+        },
+        {
+          "weight": 52.5,
+          "reps": 11,
+          "at": 1796862812096,
+          "restEndedAt": 1796862737487
+        },
+        {
+          "weight": 52.5,
+          "reps": 11,
+          "at": 1796863005695,
+          "restEndedAt": 1796862887120
+        }
+      ]
+    },
+    {
+      "id": "db-shrug",
+      "name": "DB Shrug",
+      "sets": [
+        {
+          "weight": 80,
+          "reps": 15,
+          "at": 1796863193460,
+          "restEndedAt": 1796863080716
+        },
+        {
+          "weight": 80,
+          "reps": 15,
+          "at": 1796863373511,
+          "restEndedAt": 1796863268508
+        },
+        {
+          "weight": 80,
+          "reps": 15,
+          "at": 1796863520683,
+          "restEndedAt": 1796863448525
+        }
+      ]
+    },
+    {
+      "id": "plate-neck-extension",
+      "name": "Lying Plate Neck Extension",
+      "sets": [
+        {
+          "weight": 12.5,
+          "reps": 14,
+          "at": 1796863740751,
+          "restEndedAt": 1796863595704
+        },
+        {
+          "weight": 12.5,
+          "reps": 15,
+          "at": 1796863932741,
+          "restEndedAt": 1796863800774
+        }
+      ]
+    },
+    {
+      "id": "incline-db-curl",
+      "name": "Incline DB Curl",
+      "sets": [
+        {
+          "weight": 35,
+          "reps": 8,
+          "at": 1796864211431,
+          "restEndedAt": 1796863992771
+        },
+        {
+          "weight": 35,
+          "reps": 8,
+          "at": 1796864529816,
+          "restEndedAt": 1796864286447
+        }
+      ]
+    },
+    {
+      "id": "cable-reverse-curl",
+      "name": "Cable Reverse Curl",
+      "sets": [
+        {
+          "weight": 40.5,
+          "reps": 11,
+          "at": 1796864669515,
+          "restEndedAt": 1796864604839
+        },
+        {
+          "weight": 40.5,
+          "reps": 11,
+          "at": 1796864795226,
+          "restEndedAt": 1796864744527
+        }
+      ]
+    },
+    {
+      "id": "face-pulls",
+      "name": "Face Pulls",
+      "sets": [
+        {
+          "weight": 37.5,
+          "reps": 13,
+          "at": 1796864906932,
+          "restEndedAt": 1796864870233
+        },
+        {
+          "weight": 37.5,
+          "reps": 13,
+          "at": 1796865038579,
+          "restEndedAt": 1796864966948
+        }
+      ]
+    }
+  ],
+  "world": "storm",
+  "gym": "NYC",
+  "mins": 58,
+  "startedAt": 1796857533906
+}
