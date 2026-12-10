@@ -1,6 +1,6 @@
 {
-  "version": 24,
-  "date": "2026-12-09",
+  "version": 25,
+  "date": "2026-12-10",
   "written_by": "daily-training-brief",
   "note": "v1 is the snapshot of plan.json with every decision the athlete accepted through 2026-10-13. From here the daily review owns this file.",
   "sessions": {
@@ -250,7 +250,7 @@
       "exercises": [
         {
           "id": "chest-supported-db-row",
-          "sets": 4,
+          "sets": 3,
           "repMin": 8,
           "repMax": 12,
           "rest": 150,
@@ -3279,6 +3279,42 @@
         "2026-11-02:cable-lateral-raise",
         "2026-11-28:note"
       ]
+    },
+    {
+      "version": 25,
+      "date": "2026-12-10",
+      "session": "PullB",
+      "exercise": "chest-supported-db-row",
+      "kind": "sets",
+      "before": {
+        "sets": 4
+      },
+      "after": {
+        "sets": 3
+      },
+      "why": "The chest-supported row on Pull B goes from four sets to three. On 2 December you asked whether this many sets of one exercise is backed by evidence, since returns fall off with each extra set of the same lift. They do, and the fourth set is the one that adds least. You did all four through 24 November, then stopped after three on both 2 and 9 December, and on 9 December the three were 60 for 12 on every set, the top of the range. So three hard sets it is, and the next Pull B the row goes to 70, the next dumbbell after 60, for three sets. Back still gets the close pulldown and straight-arm pulldown on Pull B and the wide pulldown and seated row on Pull A.",
+      "evidence": [
+        "2026-12-09:chest-supported-db-row",
+        "2026-12-02:chest-supported-db-row",
+        "2026-11-24:chest-supported-db-row",
+        "2026-12-02:note"
+      ]
+    },
+    {
+      "version": 25,
+      "date": "2026-12-10",
+      "kind": "conditioning",
+      "before": {
+        "steps_per_day": 10000,
+        "weigh_in": "Every morning: after the bathroom, before you eat or drink, same scale, light clothes or none. Enter it on the weigh station here. One number a day; I read the 7-day average, not any single morning.",
+        "note": "No cardio yet; it is set from your morning weights once there are two weeks of them, on or soon after 23 December. Until then: the steps, walked anywhere, and keep your food where it is now: do not add food as prep goes on."
+      },
+      "after": {
+        "steps_per_day": 10000,
+        "weigh_in": "Every morning: after the bathroom, before you eat or drink, same scale, light clothes or none. Enter it on the weigh station here. One number a day; I read the 7-day average, not any single morning.",
+        "note": "No cardio yet; it is set from your morning weights once there are two weeks of them, on or soon after 23 December. Until then: the steps, walked anywhere, and keep your food where it is now: do not add food as prep goes on. Posing, from today: 10 minutes every day in front of a mirror, barefoot. Front relaxed, quarter turn right, back relaxed, quarter turn left; hold each 20 seconds, breathing, abs drawn in. When you tell me your division I add its mandatory poses."
+      },
+      "why": "Posing practice starts today, 10 minutes a day, on your Mission Control. Posing is judged on stage as much as the physique, holding poses under fatigue takes weeks to build, and 81 days out is when it should start. The quarter turns and relaxed stances are in every division; the mandatory poses get added once I know which division you compete in."
     }
   ],
   "phases": [
@@ -3379,6 +3415,6 @@
   "conditioning": {
     "steps_per_day": 10000,
     "weigh_in": "Every morning: after the bathroom, before you eat or drink, same scale, light clothes or none. Enter it on the weigh station here. One number a day; I read the 7-day average, not any single morning.",
-    "note": "No cardio yet; it is set from your morning weights once there are two weeks of them, on or soon after 23 December. Until then: the steps, walked anywhere, and keep your food where it is now: do not add food as prep goes on."
+    "note": "No cardio yet; it is set from your morning weights once there are two weeks of them, on or soon after 23 December. Until then: the steps, walked anywhere, and keep your food where it is now: do not add food as prep goes on. Posing, from today: 10 minutes every day in front of a mirror, barefoot. Front relaxed, quarter turn right, back relaxed, quarter turn left; hold each 20 seconds, breathing, abs drawn in. When you tell me your division I add its mandatory poses."
   }
 }
