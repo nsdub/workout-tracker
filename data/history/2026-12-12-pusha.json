@@ -1,0 +1,168 @@
+{
+  "date": "2026-12-12",
+  "session_type": "PushA",
+  "phase": "meso3",
+  "week": 11,
+  "exercises": [
+    {
+      "id": "smith-incline-press",
+      "name": "Smith Incline Press",
+      "sets": [
+        {
+          "weight": 190,
+          "reps": 7,
+          "at": 1797099140176
+        },
+        {
+          "weight": 190,
+          "reps": 7,
+          "at": 1797099432163
+        },
+        {
+          "weight": 190,
+          "reps": 7,
+          "at": 1797099580533
+        },
+        {
+          "weight": 190,
+          "reps": 7,
+          "at": 1797099849011,
+          "restEndedAt": 1797099760541
+        }
+      ]
+    },
+    {
+      "id": "machine-chest-press",
+      "name": "Machine Chest Press",
+      "sets": [
+        {
+          "weight": 172.5,
+          "reps": 12,
+          "at": 1797099414719,
+          "restEndedAt": 1797099320263
+        },
+        {
+          "weight": 172.5,
+          "reps": 12,
+          "at": 1797100202103,
+          "restEndedAt": 1797100195617
+        },
+        {
+          "weight": 172.5,
+          "reps": 12,
+          "at": 1797100402192,
+          "restEndedAt": 1797100322111
+        }
+      ]
+    },
+    {
+      "id": "cable-crossover-low-high",
+      "name": "Cable Crossover (low→high)",
+      "sets": [
+        {
+          "weight": 17.5,
+          "reps": 12,
+          "at": 1797100615586,
+          "restEndedAt": 1797100522212
+        },
+        {
+          "weight": 17.5,
+          "reps": 12,
+          "at": 1797100816060,
+          "restEndedAt": 1797100690599
+        },
+        {
+          "weight": 17.5,
+          "reps": 12,
+          "at": 1797101009900,
+          "restEndedAt": 1797100891088
+        }
+      ]
+    },
+    {
+      "id": "db-lateral-raise",
+      "name": "DB Lateral Raise",
+      "sets": [
+        {
+          "weight": 20,
+          "reps": 12,
+          "at": 1797101157849,
+          "restEndedAt": 1797101084913
+        },
+        {
+          "weight": 20,
+          "reps": 12,
+          "at": 1797101338020,
+          "restEndedAt": 1797101232862
+        }
+      ],
+      "note": "You've arbitrarily decided on a fixed number of sets for the delta. Show me the science that this is a smart routine"
+    },
+    {
+      "id": "chest-dip",
+      "name": "Chest Dip",
+      "sets": [
+        {
+          "weight": 0,
+          "reps": 13,
+          "at": 1797101443622,
+          "restEndedAt": 1797101413030
+        },
+        {
+          "weight": 0,
+          "reps": 13,
+          "at": 1797101553689,
+          "restEndedAt": 1797101533636
+        },
+        {
+          "weight": 0,
+          "reps": 13,
+          "at": 1797101671307,
+          "restEndedAt": 1797101643701
+        }
+      ]
+    },
+    {
+      "id": "cable-overhead-rope-extension",
+      "name": "Overhead Rope Triceps Extension",
+      "sets": [
+        {
+          "weight": 45.5,
+          "reps": 12,
+          "at": 1797101823815,
+          "restEndedAt": 1797101761316
+        },
+        {
+          "weight": 50.5,
+          "reps": 11,
+          "at": 1797101966543,
+          "restEndedAt": 1797101898822
+        }
+      ]
+    },
+    {
+      "id": "plate-neck-flexion",
+      "name": "Lying Plate Neck Flexion",
+      "sets": [
+        {
+          "weight": 12.5,
+          "reps": 10,
+          "at": 1797102123163,
+          "restEndedAt": 1797102041555
+        },
+        {
+          "weight": 12.5,
+          "reps": 12,
+          "at": 1797102251026,
+          "restEndedAt": 1797102183176
+        }
+      ],
+      "note": "What's the science? This many reps for neck seems crazy"
+    }
+  ],
+  "world": "hall",
+  "gym": "NYC",
+  "bodyweight": 202.2,
+  "mins": 52,
+  "startedAt": 1797097736701
+}
