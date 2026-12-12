@@ -1,6 +1,6 @@
 {
-  "version": 25,
-  "date": "2026-12-10",
+  "version": 26,
+  "date": "2026-12-12",
   "written_by": "daily-training-brief",
   "note": "v1 is the snapshot of plan.json with every decision the athlete accepted through 2026-10-13. From here the daily review owns this file.",
   "sessions": {
@@ -53,8 +53,8 @@
           "repMin": 10,
           "repMax": 12,
           "rest": 75,
-          "seed": 30,
-          "seedNote": "Rope on a cable, back to the stack, rope behind your head. 30 is a starting guess for this gym, not a measurement: pick the weight where 10 is hard."
+          "seed": 45,
+          "seedNote": "Rope on a cable, back to the stack, rope behind your head. 45 starts just under the 47.5 you did for 10 on this overhead extension at this gym on 31 October, because it comes after the presses and dips: pick the weight where 10 is hard."
         },
         {
           "id": "plate-neck-flexion",
@@ -3315,6 +3315,40 @@
         "note": "No cardio yet; it is set from your morning weights once there are two weeks of them, on or soon after 23 December. Until then: the steps, walked anywhere, and keep your food where it is now: do not add food as prep goes on. Posing, from today: 10 minutes every day in front of a mirror, barefoot. Front relaxed, quarter turn right, back relaxed, quarter turn left; hold each 20 seconds, breathing, abs drawn in. When you tell me your division I add its mandatory poses."
       },
       "why": "Posing practice starts today, 10 minutes a day, on your Mission Control. Posing is judged on stage as much as the physique, holding poses under fatigue takes weeks to build, and 81 days out is when it should start. The quarter turns and relaxed stances are in every division; the mandatory poses get added once I know which division you compete in."
+    },
+    {
+      "version": 26,
+      "date": "2026-12-12",
+      "session": "PushA",
+      "exercise": "cable-overhead-rope-extension",
+      "kind": "seed",
+      "before": {
+        "seed": 30
+      },
+      "after": {
+        "seed": 45
+      },
+      "why": "The Push A overhead rope triceps extension now starts at 45 instead of 30. The 30 was a guess written on 2 December. At this gym on 31 October you did this overhead extension at 42.5, 47.5 and 47.5 for 12, 12 and 10, so 30 would have wasted both sets. 45 and 47.5 sit just under that, because it comes last after the presses and the dips and has not been done under this name since 31 October.",
+      "evidence": [
+        "2026-10-31:overhead-cable-triceps",
+        "2026-12-05:overhead-cable-triceps"
+      ]
+    },
+    {
+      "version": 26,
+      "date": "2026-12-12",
+      "kind": "conditioning",
+      "before": {
+        "note": "No cardio yet; it is set from your morning weights once there are two weeks of them, on or soon after 23 December. Until then: the steps, walked anywhere, and keep your food where it is now: do not add food as prep goes on. Posing, from today: 10 minutes every day in front of a mirror, barefoot. Front relaxed, quarter turn right, back relaxed, quarter turn left; hold each 20 seconds, breathing, abs drawn in. When you tell me your division I add its mandatory poses."
+      },
+      "after": {
+        "note": "No cardio yet. I decide it on 23 December from the weights I have by then: morning weights if you have logged them, and the weights taken at the gym at night if not, so a missing morning weight does not push the decision later. Until then: the steps, walked anywhere, and keep your food where it is now: do not add food as prep goes on. Posing, from today: 10 minutes every day in front of a mirror, barefoot. Front relaxed, quarter turn right, back relaxed, quarter turn left; hold each 20 seconds, breathing, abs drawn in. When you tell me your division I add its mandatory poses."
+      },
+      "why": "The cardio decision is now fixed for 23 December. Before, it waited for two weeks of morning weights, and none have been logged, so it would have slipped past that date and cost you a prep week. On 23 December I decide from what exists: morning weights if you have them, and the weights from the gym at night if not (202.0 on 8 December, 202.2 on 10 December). Morning weights still make the decision better.",
+      "evidence": [
+        "2026-12-10:bodyweight",
+        "2026-12-08:bodyweight"
+      ]
     }
   ],
   "phases": [
@@ -3415,6 +3449,6 @@
   "conditioning": {
     "steps_per_day": 10000,
     "weigh_in": "Every morning: after the bathroom, before you eat or drink, same scale, light clothes or none. Enter it on the weigh station here. One number a day; I read the 7-day average, not any single morning.",
-    "note": "No cardio yet; it is set from your morning weights once there are two weeks of them, on or soon after 23 December. Until then: the steps, walked anywhere, and keep your food where it is now: do not add food as prep goes on. Posing, from today: 10 minutes every day in front of a mirror, barefoot. Front relaxed, quarter turn right, back relaxed, quarter turn left; hold each 20 seconds, breathing, abs drawn in. When you tell me your division I add its mandatory poses."
+    "note": "No cardio yet. I decide it on 23 December from the weights I have by then: morning weights if you have logged them, and the weights taken at the gym at night if not, so a missing morning weight does not push the decision later. Until then: the steps, walked anywhere, and keep your food where it is now: do not add food as prep goes on. Posing, from today: 10 minutes every day in front of a mirror, barefoot. Front relaxed, quarter turn right, back relaxed, quarter turn left; hold each 20 seconds, breathing, abs drawn in. When you tell me your division I add its mandatory poses."
   }
 }
