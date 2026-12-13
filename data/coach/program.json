@@ -1,6 +1,6 @@
 {
-  "version": 26,
-  "date": "2026-12-12",
+  "version": 27,
+  "date": "2026-12-13",
   "written_by": "daily-training-brief",
   "note": "v1 is the snapshot of plan.json with every decision the athlete accepted through 2026-10-13. From here the daily review owns this file.",
   "sessions": {
@@ -14,6 +14,14 @@
           "repMax": 8,
           "rest": 180,
           "seed": 170
+        },
+        {
+          "id": "db-lateral-raise",
+          "sets": 3,
+          "repMin": 12,
+          "repMax": 15,
+          "rest": 75,
+          "seed": 12.5
         },
         {
           "id": "machine-chest-press",
@@ -30,14 +38,6 @@
           "repMax": 15,
           "rest": 75,
           "seed": 15.5
-        },
-        {
-          "id": "db-lateral-raise",
-          "sets": 3,
-          "repMin": 12,
-          "repMax": 15,
-          "rest": 75,
-          "seed": 12.5
         },
         {
           "id": "chest-dip",
@@ -59,10 +59,10 @@
         {
           "id": "plate-neck-flexion",
           "sets": 2,
-          "repMin": 15,
-          "repMax": 20,
+          "repMin": 10,
+          "repMax": 12,
           "rest": 60,
-          "seed": 10
+          "seed": 12.5
         }
       ]
     },
@@ -3348,6 +3348,63 @@
       "evidence": [
         "2026-12-10:bodyweight",
         "2026-12-08:bodyweight"
+      ]
+    },
+    {
+      "version": 27,
+      "date": "2026-12-13",
+      "session": "PushA",
+      "exercise": "plate-neck-flexion",
+      "kind": "reprange",
+      "before": {
+        "repMin": 15,
+        "repMax": 20,
+        "seed": 10
+      },
+      "after": {
+        "repMin": 10,
+        "repMax": 12,
+        "seed": 12.5
+      },
+      "why": "Neck flexion on Push A goes from 15 to 20 reps to 10 to 12, still two sets, starting at 12.5. You asked on 12 December what the science is for that many reps on the neck. There is no study behind 15 to 20: I chose it out of caution for the neck, and that is not evidence. Muscle grows across a wide range of reps, from heavy sets of about 8 to light sets of 30, as long as the set finishes close to failure, so 10 to 12 is as good as 20 and is where you already went: 12.5 for 10 and 12 on 12 December, when the card asked 10 for 17 and 17. When both sets reach 12, the plate gets heavier.",
+      "evidence": [
+        "2026-12-12:plate-neck-flexion",
+        "2026-12-12:note",
+        "2026-12-05:plate-neck-flexion"
+      ]
+    },
+    {
+      "version": 27,
+      "date": "2026-12-13",
+      "session": "PushA",
+      "exercise": "db-lateral-raise",
+      "kind": "reorder",
+      "before": {
+        "order": [
+          "smith-incline-press",
+          "machine-chest-press",
+          "cable-crossover-low-high",
+          "db-lateral-raise",
+          "chest-dip",
+          "cable-overhead-rope-extension",
+          "plate-neck-flexion"
+        ]
+      },
+      "after": {
+        "order": [
+          "smith-incline-press",
+          "db-lateral-raise",
+          "machine-chest-press",
+          "cable-crossover-low-high",
+          "chest-dip",
+          "cable-overhead-rope-extension",
+          "plate-neck-flexion"
+        ]
+      },
+      "why": "On Push A the dumbbell lateral raise moves up to second, right after the Smith incline press and before the chest press. Your side delts are the width the judges see, and on Push A the raise sat fourth, after three chest lifts, where its third set was left out on 12 December. Earlier in the night it gets done fresh, so the week keeps its 9 sets.",
+      "evidence": [
+        "2026-12-12:db-lateral-raise",
+        "2026-12-08:db-lateral-raise"
       ]
     }
   ],

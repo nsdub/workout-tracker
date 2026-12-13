@@ -1,41 +1,41 @@
 {
-  "date": "2026-12-12",
-  "reviewed_through": "2026-12-10",
-  "generated_at": "2026-12-12T15:41:11.947Z",
+  "date": "2026-12-13",
+  "reviewed_through": "2026-12-12",
+  "generated_at": "2026-12-13T15:25:24.102Z",
   "produced_by": "scheduled-task",
   "reviewer": "daily-training-brief (autonomous 6 AM run)",
-  "session_expected": "PushA",
-  "program_version": 26,
-  "brief": "Today is 12 December, prep week 1; the show is 1 March, 79 days away. Nothing new has been logged since Legs B on 10 December, so tonight’s numbers are the ones I wrote yesterday, unchanged. On 10 December you did the card exactly on every lift but one: Romanian deadlift 195 for 9 on all three, leg extension 165 for 12 on all four, leg curl up to 172.5 for 10 on all three, calf press up to 320 for 12 on all three, single-leg calf 30 for 13 a leg, ab wheel 12 and 12, crunch 75 for 12, 12. The leg press stopped at three of the four sets of 220 for 10. That is one night, so the fourth set stays; if it is left again next Legs B, it comes out, the way the row did. Two changes, program version 26. The Push A overhead rope triceps extension starts at 45 then 47.5, not the 30 guess written on 2 December: at this gym on 31 October you did it at 42.5, 47.5 and 47.5 for 12, 12 and 10, so 30 would have wasted both sets. And the cardio decision is now fixed for 23 December, using morning weights if you have logged them and the gym night weights if not, so it cannot slip past that date. Next is Push A (no Push A is logged after 5 December; if you trained it on 11 December it has not reached me yet, and tomorrow’s review reads it). Warm up first and do not log warm-ups. Smith incline press 190 for 7, 7, 6, 6; machine chest press 172.5 for 12 on all three; low-to-high cable crossover 17.5 for 12 on all three (you did 17.5 for 12 and 11 on 8 December); dumbbell lateral raise 20 for 12 on all three; chest dips at bodyweight 13, 13, 12; overhead rope triceps extension 45 for 10, then 47.5 for 10; neck flexion with the 10 lb plate, 17 and 17. Outside the gym: 10,000 steps a day, 10 minutes of posing, and a weight every morning on the weigh station before food or drink. There are still no morning weights and no steps logged. The cardio decision on 23 December is better with morning weights, so a weight every morning from now gives it the most to work with; it sets how fast you get lean. Still open: which division you compete in, and a weekly morning waist measurement at the navel in a note.",
+  "session_expected": "PullA",
+  "program_version": 27,
+  "brief": "Today is 13 December, prep week 1; the show is 1 March, 78 days away. Your Push A on 12 December is in the log and it went well: Smith incline 190 for 7 on all four sets, chest press 172.5 for 12 on all three, cable crossover 17.5 for 12 on all three, chest dips 13 on all three, and the overhead rope extension 45.5 for 12 and 50.5 for 11, better than the 45 and 47.5 for 10 I asked. Two sets of dumbbell lateral raise at 20 for 12, not three. Two changes today, program version 27: the dumbbell lateral raise moves to second on Push A, before the chest press, so its third set stops being the one left at the end; and neck flexion on Push A becomes 10 to 12 reps instead of 15 to 20, starting at 12.5, because you asked what the science was and there is none behind 15 to 20; you had already gone to 12.5 for 10 and 12. Your two notes from that night are answered below. Tonight is Pull A. Warm up first and do not log warm-ups. Deadlift 250 for 5 on all four sets (you reached 260 for 5 on 6 December, at the top of a climb; four straight sets at 250 is the new work, and if the fourth slows badly, stop at three). Wide lat pulldown 135 for 10 on all three sets. Cable lateral raise 12.5 for 11 on all three, third in the night (the 17.5 the card may show from 8 December was a cable crossover, not a raise). Seated cable row 105 for 11 on all four sets; if the machine is taken, do the smith row and log it as the swap, the card's weight is for the cable row. Dumbbell curl 35 for 10 on all three; stop the set if the wrist hurts. Cable hammer curl 44 for 11 on all three. Outside the gym: 10,000 steps, 10 minutes of posing, and a weight every morning on the weigh station before food or drink. Still no morning weights or steps in the log; the cardio decision is on 23 December and it is better with morning weights. Your night weight was 202.2 on 12 December, the same as 10 December. Still open: which division you compete in.",
   "flags": [
     {
       "kind": "program",
-      "note": "Program version 26: the Push A overhead rope extension starts at 45 then 47.5 instead of the 30 guess, and the cardio decision is fixed for 23 December."
+      "note": "Program version 27: Push A neck flexion is now 10 to 12 reps, two sets, starting at 12.5; the Push A dumbbell lateral raise moves to second in the night."
     },
     {
       "kind": "watch",
-      "note": "The fourth Legs B leg press set was left on 10 December; it stays for now and comes out if it is left again."
+      "note": "Pull A left its last sets out on 6 December (curl, hammer curl, lateral raise and row all one short) on a 22-set card; tonight's card is 20 sets. If sets are left out again, the night is too long and sets come off."
     },
     {
       "kind": "open",
-      "note": "No morning weight and no steps logged yet; the cardio decision is on 23 December and uses the gym night weights if there are no morning ones."
+      "note": "No morning weight and no steps logged yet; the cardio decision on 23 December uses the gym night weights if there are no morning ones."
     },
     {
       "kind": "open",
-      "note": "Still unknown: your division and how lean you are now, which decides how hard the next 11 weeks must push fat loss."
+      "note": "Still unknown: your division."
     }
   ],
   "review": {
     "block": {
       "phase": "prep",
-      "verdict": "prep week 1 of 5: training holds; the Push A overhead triceps starts at 45 (version 26) and the cardio decision is fixed for 23 December",
-      "why": "Prep runs 9 December to 10 January, a lighter week 11 to 17 January, prep 18 January to 21 February, the final week 22 February to 1 March. Legs B on 10 December went exactly to the card on every lift but one: Romanian deadlift 195 for 9 on all three, leg extension 165 for 12 on all four, leg curl up to 172.5 for 10 on all three, calf press up to 320 for 12 on all three, single-leg calf 30 for 13, ab wheel 12 and 12, crunch 75 for 12, 12. The one miss: the leg press stopped at three of four sets. That is one night and stays as written; if it repeats, it goes, like the row did. Strength is holding or climbing on most lifts in the first prep week, which is the goal while food stays flat. Two slipped: the seated row on 6 December (112.5, 105, 105 on three sets against four sets of 112.5 on 16 November) and the shrug on 9 December (80 for 15 against 80 for 20 on 2 December, with a 2-second hold added). One rule for every lift: a set left out two visits running comes out. The changes are a starting weight and the date of the cardio decision, so the program shape does not move: the split, the sets and the calendar are right for now, and changing them while nothing is failing would only blur what the weights will tell us. What still decides the next 11 weeks is fat loss, and there are still no morning weights or steps logged.",
+      "verdict": "prep week 1 of 5: training holds; one change, Push A neck flexion to 10 to 12 reps (version 27); the cardio decision stays fixed for 23 December",
+      "why": "Prep runs 9 December to 10 January, a lighter week 11 to 17 January, prep 18 January to 21 February, the final week 22 February to 1 March. Push A on 12 December went to the card or better on every lift except neck flexion (12.5 for 10 and 12 against 10 for 17 and 17, heavier but fewer reps): Smith incline 190 for 7 on all four, chest press 172.5 for 12 on all three, crossover 17.5 for 12 on all three, dips 13 on all three, overhead extension above the card at 45.5 for 12 and 50.5 for 11. The one miss is the third dumbbell lateral raise set, left out the same night you asked what the science is for it. That is one night and stays; it comes out if it repeats on Push B. Strength is holding or climbing on most lifts in the first prep week with food flat, which is the goal. Body weight at the gym was 202.2 on both 10 and 12 December, flat, which is expected while food is unchanged and steps just started. The program shape does not move: the split, the calendar and the sets are right while nothing is failing. What still decides the next 11 weeks is fat loss, and there are still no morning weights or steps logged.",
       "evidence": [
-        "2026-12-10:barbell-rdl",
-        "2026-12-10:leg-extension",
-        "2026-12-10:leg-press-low",
-        "2026-12-10:leg-curl",
-        "2026-12-10:standing-calf-raise",
+        "2026-12-12:smith-incline-press",
+        "2026-12-12:machine-chest-press",
+        "2026-12-12:cable-overhead-rope-extension",
+        "2026-12-12:db-lateral-raise",
+        "2026-12-12:bodyweight",
         "2026-12-10:bodyweight"
       ]
     },
@@ -45,10 +45,12 @@
         "direct_weekly_sets": 16,
         "done_4wk_avg": 16.8,
         "verdict": "hold",
-        "why": "16 direct sets a week since version 23. In the week of 30 November to 6 December, the last complete six-day pass, chest got 18 counted. Chest press reached 180 for 8, 8, 9 on 8 December, the first time at 180 since 27 August; smith incline 190 for 7 on 5 December. Chest is not what holds you back on stage; it keeps its sets.",
+        "why": "16 direct sets a week. On 12 December every chest lift went to the card or better: Smith incline 190 for 7 on all four, chest press 172.5 for 12 on all three, crossover 17.5 for 12 on all three, dips 13 on all three. Chest is not what holds you back on stage; no change.",
         "evidence": [
-          "2026-12-08:machine-chest-press",
-          "2026-12-05:smith-incline-press"
+          "2026-12-12:smith-incline-press",
+          "2026-12-12:machine-chest-press",
+          "2026-12-12:cable-crossover-low-high",
+          "2026-12-12:chest-dip"
         ],
         "acts": false
       },
@@ -68,13 +70,14 @@
         "planned_weekly_sets": 10.5,
         "direct_weekly_sets": 9,
         "done_4wk_avg": 7.6,
-        "verdict": "hold: three raises a week, dumbbell on Push A and Push B, cable on Pull A (third in the night since version 24)",
-        "why": "The 10 December change is in force and not yet trained: the next Pull A, after Push A tonight, is the first with the raise moved before the row. 9 direct sets a week planned (10.5 counting the shoulder press and other pressing at half), against 7.6 done on average over the last 4 weeks, the gap being the Pull A raise sets that got dropped at the end of the night. Judge after that Pull A.",
+        "verdict": "hold the 9 sets; Push A raise moved to second in the night (version 27)",
+        "why": "9 direct sets a week planned (10.5 counting the presses at half), against 7.6 done on average over four weeks. On 12 December Push A got two of its three dumbbell sets, both at 20 for 12. Tonight is the first Pull A with the cable raise moved to third in the night, before the row. The set number is explained in the answer to your 12 December note: weekly volume is what the research speaks to, the 3 per day is my judgement, and a third set left out on two visits running comes out. The 7.6 average is slightly flattered: on 8 December the Push B raise slot was done as two cable crossover sets, which the app counts as side-delt work (filed in app-bugs). Version 27 moves the Push A raise to second in the night, where it gets done fresh.",
         "evidence": [
+          "2026-12-12:db-lateral-raise",
           "2026-12-08:db-lateral-raise",
           "2026-12-06:cable-lateral-raise"
         ],
-        "acts": false
+        "acts": true
       },
       "rear-delts": {
         "planned_weekly_sets": 10,
@@ -128,13 +131,13 @@
         "planned_weekly_sets": 4,
         "direct_weekly_sets": 4,
         "done_4wk_avg": 2,
-        "verdict": "hold",
-        "why": "4 direct sets a week. Extension reached 20, 20 with the 10 lb plate on 2 December and went to 12.5 lb for 14 and 15 on 9 December; flexion 15, 15 on 5 December. Both new since late November.",
+        "verdict": "hold the sets; flexion reps changed to 10 to 12 (version 27)",
+        "why": "4 direct sets a week: flexion 2 on Push A, extension 2 on Pull B. Flexion on 12 December was 12.5 for 10 and 12, heavier than the 10 lb plate and the 17 reps the card asked. The rep range is now 10 to 12 to match. Extension went to 12.5 for 14 and 15 on 9 December.",
         "evidence": [
-          "2026-12-09:plate-neck-extension",
-          "2026-12-05:plate-neck-flexion"
+          "2026-12-12:plate-neck-flexion",
+          "2026-12-09:plate-neck-extension"
         ],
-        "acts": false
+        "acts": true
       },
       "lower-back": {
         "planned_weekly_sets": 3.5,
@@ -164,13 +167,11 @@
         "planned_weekly_sets": 18,
         "direct_weekly_sets": 10,
         "done_4wk_avg": 13.6,
-        "verdict": "hold the sets; the Push A overhead extension starts at 42.5, not the 30 guess (version 26)",
-        "why": "Triceps sets do not change: 18 counted, 10 direct a week. The only change is the starting weight of the Push A overhead rope extension, which has not been done under this name since 31 October: at this gym it was 42.5, 47.5, 47.5 for 12, 12, 10, so the 30 guess would waste the two sets. Four-week average done is 13.6 counted against 18 planned because the Push A slot was done as a rope pushdown on 5 December and not at all before 2 December.",
+        "verdict": "hold the sets; the overhead extension started at 45 and went to 45.5 for 12, 50.5 for 11",
+        "why": "Triceps sets do not change: 18 counted, 10 direct a week. The Push A overhead rope extension, last done under this name on 31 October, came back at 45.5 for 12 and 50.5 for 11 on 12 December, above the 45 and 47.5 for 10 asked, so the 42.5 to 47.5 numbers from October were a fair read and the next one starts higher.",
         "evidence": [
-          "2026-08-14:overhead-cable-triceps",
-          "2026-09-19:overhead-cable-triceps",
-          "2026-12-05:overhead-cable-triceps",
-          "2026-12-08:rope-pushdown"
+          "2026-12-12:cable-overhead-rope-extension",
+          "2026-10-31:overhead-cable-triceps"
         ],
         "acts": false
       },
@@ -272,83 +273,84 @@
     },
     "lifts": {
       "smith-incline-press": {
-        "trend": "climbing: 185 for 8 on 27 November; on 5 December 170 for 7, 185 for 6, then 190 for 6 and 7",
-        "verdict": "tonight 190 on all four working sets after warm-ups",
+        "trend": "185 for 8 on 27 November; 170 for 7, 185 for 6, then 190 for 6 and 7 on 5 December; 190 for 7 on all four on 12 December",
+        "verdict": "hold 190; next Push A aims at 8 on all four",
         "acts": false,
-        "why": "190 was done twice on 5 December for 6 and 7, inside the 6 to 8 range. In prep, holding a weight while eating less is the win; four sets at 190 is the step from two. Warm up first and do not log the warm-ups.",
+        "why": "190 for 7 on every set is the top of what you can do in the 6 to 8 range with one weight; the next step is 8 on all four sets, then more weight.",
         "evidence": [
+          "2026-12-12:smith-incline-press",
           "2026-12-05:smith-incline-press",
           "2026-11-27:smith-incline-press"
         ]
       },
       "machine-chest-press": {
-        "trend": "172.5 for 10, 12, 12 on 5 December (Push A, 10 to 12); 180 for 8, 8, 9 on 8 December (Push B, 8 to 10)",
-        "verdict": "Push A: 172.5 for 12 on all three tonight",
+        "trend": "172.5 for 10, 12, 12 on 5 December (Push A, 10 to 12); 180 for 8, 8, 9 on 8 December (Push B); 172.5 for 12 on all three on 12 December",
+        "verdict": "top of the range on Push A; weight goes up next Push A",
         "acts": false,
-        "why": "Push A is the 10 to 12 day and comes after four sets of incline press. Two of three sets reached 12 at 172.5 on 5 December; 12 on all three earns the next step. 180 belongs to Push B, where it is the second lift.",
+        "why": "12 on all three at 172.5 is the top of 10 to 12. Next Push A is set from this, with more weight.",
         "evidence": [
-          "2026-12-05:machine-chest-press",
-          "2026-12-08:machine-chest-press"
+          "2026-12-12:machine-chest-press",
+          "2026-12-08:machine-chest-press",
+          "2026-12-05:machine-chest-press"
         ]
       },
       "cable-crossover-low-high": {
-        "trend": "15.5 for 12, 12 on 27 November; 17.5 for 10 on all three on 5 December; the same crossover done in the Push B slot on 8 December, 17.5 for 12 and 11",
-        "verdict": "17.5 for 12 on all three tonight",
+        "trend": "15.5 for 12, 12 on 27 November; 17.5 for 10 on 5 December; 17.5 for 12 and 11 on 8 December (done in the Push B slot); 17.5 for 12 on all three on 12 December",
+        "verdict": "hold 17.5 until all three reach 15",
         "acts": false,
-        "why": "On 8 December, after presses and lateral raises, you did 17.5 for 12 and 11 on this same movement at this gym, so 12 at 17.5 is proven and inside the 12 to 15 range.",
+        "why": "17.5 for 12 on every set, in the 12 to 15 range; reps first, then weight.",
         "evidence": [
-          "2026-11-27:cable-crossover-low-high",
-          "2026-12-05:cable-crossover-low-high",
-          "2026-12-08:cable-lateral-raise"
+          "2026-12-12:cable-crossover-low-high",
+          "2026-12-05:cable-crossover-low-high"
         ]
       },
       "db-lateral-raise": {
-        "trend": "17.5 for 15 on every set on 27 November and 1 December; 20 for 10 on 5 December; 20 for 12, 11, 11 on 8 December",
-        "verdict": "20 for 12 on all three tonight",
-        "acts": false,
-        "why": "20 is the right dumbbell now: 12, 11, 11 on 8 December. One more rep on the last two sets is the target.",
+        "trend": "17.5 for 15 on 27 November and 1 December; 20 for 10 on 5 December; 20 for 12, 11, 11 on 8 December; 20 for 12 and 12 on 12 December (two of three sets, with your note)",
+        "verdict": "hold 20, three sets on each push day; second in the night on Push A (version 27)",
+        "acts": true,
+        "why": "20 is the right dumbbell and 12 reps on every set is at the bottom of the range. The set count is answered under your 12 December note. The third set was left out on 12 December; if it is left out again on Push B, it comes out. On Push A it now comes second, before the chest press.",
         "evidence": [
-          "2026-12-05:db-lateral-raise",
-          "2026-12-08:db-lateral-raise"
+          "2026-12-12:db-lateral-raise",
+          "2026-12-08:db-lateral-raise",
+          "2026-12-05:db-lateral-raise"
         ]
       },
       "chest-dip": {
-        "trend": "bodyweight 12, 12, 12 on 15 November, 11, 12, 12 on 27 November, 12, 12, 12 on 5 December",
-        "verdict": "13, 13, 12 tonight",
+        "trend": "bodyweight 12, 12, 12 on 15 November, 11, 12, 12 on 27 November, 12, 12, 12 on 5 December, 13, 13, 13 on 12 December",
+        "verdict": "hold; 14 next Push A",
         "acts": false,
-        "why": "Twelve on every set on 15 November and 5 December, with 11, 12, 12 between them on 27 November; the range is 12 to 15, so add a rep on the first two sets.",
+        "why": "13 on all three, one more than the card asked on the last set.",
         "evidence": [
-          "2026-11-15:chest-dip",
-          "2026-11-27:chest-dip",
+          "2026-12-12:chest-dip",
           "2026-12-05:chest-dip"
         ]
       },
       "cable-overhead-rope-extension": {
-        "trend": "at this gym 42.5, 47.5, 47.5 for 12, 12, 10 on 31 October; on 5 December the slot was done as a rope pushdown, 49 for 11, 52.5 for 10; the 53.75 to 57.5 numbers from July to September were on other equipment and are not used",
-        "verdict": "starts at 45 then 47.5, for 10 each, tonight (version 26), not the 30 guess",
-        "acts": true,
-        "why": "The 31 October night at this gym is the anchor: 47.5 for 10 on the last set. 45 then 47.5 sits at or just under it, because the lift comes last after the presses and dips. If 10 comes easily on both, the next visit goes up.",
+        "trend": "42.5, 47.5, 47.5 for 12, 12, 10 on 31 October; 45.5 for 12 and 50.5 for 11 on 12 December (the 5 December slot was done as a rope pushdown)",
+        "verdict": "hold two sets; next Push A starts above 50",
+        "acts": false,
+        "why": "Both sets beat the card (45 and 47.5 for 10). Last on the night, after presses and dips, so two sets stay.",
         "evidence": [
-          "2026-10-31:overhead-cable-triceps",
-          "2026-12-05:overhead-cable-triceps"
+          "2026-12-12:cable-overhead-rope-extension",
+          "2026-10-31:overhead-cable-triceps"
         ]
       },
       "plate-neck-flexion": {
-        "trend": "10 lb plate: 12, 12 on 27 November, 15, 15 on 5 December",
-        "verdict": "10 lb for 17, 17 tonight",
-        "acts": false,
-        "why": "Two reps a set on the same plate, inside the 15 to 20 range. Neck extension went 10 for 15, then 20, then 12.5; flexion follows the same path, a step at a time.",
+        "trend": "10 lb plate: 12, 12 on 27 November, 15, 15 on 5 December; 12.5 for 10 and 12 on 12 December",
+        "verdict": "10 to 12 reps, starting at 12.5 (version 27)",
+        "acts": true,
+        "why": "You went heavier than the card and fell to 10 and 12 reps. There is no evidence for 15 to 20 on the neck; 10 to 12 is where you trained. Next Push A is 12.5 again for 12 on both sets, then heavier.",
         "evidence": [
-          "2026-11-27:plate-neck-flexion",
+          "2026-12-12:plate-neck-flexion",
           "2026-12-05:plate-neck-flexion",
-          "2026-12-09:plate-neck-extension"
+          "2026-11-27:plate-neck-flexion"
         ]
       },
       "deadlift": {
         "trend": "250 for 6 on top on 28 November; 215, 245, 255, 260 for 5 on 6 December",
-        "verdict": "hold",
+        "verdict": "hold: 250 for 5 on all four tonight",
         "acts": false,
-        "why": "260 for 5 is the best since you came back to New York on 28 October, still under 265 for 5 here on 24 July, 1 and 28 August. Next Pull A asks one weight for all four working sets, 250 for 5. Every weight from 245 up has so far been a top set after a climb (250 on 16 and 28 November, 255 and 260 on 6 December), so four straight sets at 250 is new work, chosen because in July and August you did 255 to 265 for several straight sets here. If the fourth set slows badly, stop at three.",
+        "why": "260 for 5 on 6 December was the top of a climb, the best since you came back to New York. Four straight sets at 250 is new work, comparable to July and August, when you did 255 to 265 for several straight sets (gym not recorded on those nights). If the fourth set slows badly, stop at three.",
         "evidence": [
           "2026-12-06:deadlift",
           "2026-11-28:deadlift",
@@ -358,9 +360,9 @@
       },
       "lat-pulldown-wide": {
         "trend": "135 for 10 on 28 November; 120, 135, 142.5 for 8 on 6 December",
-        "verdict": "hold",
+        "verdict": "135 for 10 on all three tonight",
         "acts": false,
-        "why": "Climbing back toward 150 for 8 to 10 that you did here in July and August. Next Pull A asks 142.5 for 8 on all three.",
+        "why": "135 for 10 is inside the 8 to 10 range on every set, and 142.5 for 8 is the next step once all three reach 10.",
         "evidence": [
           "2026-12-06:lat-pulldown-wide",
           "2026-11-28:lat-pulldown-wide"
@@ -368,30 +370,29 @@
       },
       "seated-cable-row-wide": {
         "trend": "112.5 for 10 on 16 November; 112.5 for 10, 105 for 10 and 12 on 6 December, three of four sets (on 28 November the machine was taken and you did a smith row)",
-        "verdict": "hold",
+        "verdict": "105 for 11 on all four tonight",
         "acts": false,
-        "why": "The 135 logged here on 28 November was the smith row, a different movement, so it is not compared. Next Pull A asks 112.5 for 10 on all four.",
+        "why": "112.5 only held for the first set on 6 December and 105 gave 10 and 12. One weight, 105, for 11 on all four sets, and 112.5 returns when all four are at 12.",
         "evidence": [
           "2026-12-06:seated-cable-row-wide",
           "2026-11-16:seated-cable-row-wide"
         ]
       },
       "cable-lateral-raise": {
-        "trend": "10 for 12 to 15 through November; 12.5 for 10, 10 on 6 December (Pull A), two of three sets. On 8 December the new Push B slot was done as a low-to-high crossover, 17.5 for 12 and 11, which is a chest lift and not read as a raise",
-        "verdict": "hold: Pull A only, third in the night (version 24)",
+        "trend": "10 for 12 to 15 through November; 12.5 for 10, 10 on 6 December (Pull A), two of three sets",
+        "verdict": "12.5 for 11 on all three tonight",
         "acts": false,
-        "why": "Yesterday it came off Push B and moved before the row on Pull A. Not trained since; the next Pull A, after Push A tonight, is the first night in the new place.",
+        "why": "One more rep each than 6 December at the same stack, and the third set back. Third in the night, ahead of the row.",
         "evidence": [
           "2026-12-06:cable-lateral-raise",
-          "2026-11-10:cable-lateral-raise",
-          "2026-12-08:note"
+          "2026-11-10:cable-lateral-raise"
         ]
       },
       "db-curl": {
         "trend": "35 for 8 on 16 November; 35 for 10, 10 on 6 December (on 28 November the wrist hurt and you did a reverse barbell curl)",
-        "verdict": "hold",
+        "verdict": "35 for 10 on all three tonight",
         "acts": false,
-        "why": "No pain written on 6 December. Next Pull A asks 35 for 10 on all three; the 80 logged on 28 November was the barbell, a different lift.",
+        "why": "35 for 10 is the top of 8 to 10 and was only done for two sets, with a wrist problem on 28 November. Hold the weight for three sets before it goes up.",
         "evidence": [
           "2026-12-06:db-curl",
           "2026-11-16:db-curl"
@@ -399,9 +400,9 @@
       },
       "cable-hammer-curl": {
         "trend": "42.5 for 11 to 12 in November; 44 for 12 on 28 November, 42.5 and 44 for 11 on 6 December",
-        "verdict": "hold",
+        "verdict": "44 for 11 on all three tonight",
         "acts": false,
-        "why": "Flat. Next Pull A asks 44 for 12 on all three.",
+        "why": "Hold 44 until all three sets reach 12.",
         "evidence": [
           "2026-12-06:cable-hammer-curl",
           "2026-11-28:cable-hammer-curl"
@@ -635,182 +636,215 @@
     },
     "prep": {
       "weeks_out": 11,
-      "bodyweight_last": "2026-12-10",
-      "plan": "Prep runs from 9 December to the show on 1 March. Training: the same six days, version 26, 17 to 23 sets a night, one working weight per lift; while eating less, holding a weight at the same reps is a win, and a raise comes only when the reps pass the top of the range. Calendar: prep to 10 January; a lighter week 11 to 17 January; prep 18 January to 21 February; the final week 22 February to 1 March a taper, written as its own sessions before it starts; recovery from 2 March. Fat loss: 10,000 steps a day from today, food held where it is and a morning weigh-in every day, both on Mission Control. Cardio is decided on 23 December from the weights I have then, morning weights if logged and the gym night weights if not: if the 7-day average is falling about 1 to 1.5 lb a week, steps alone stay; slower than that, cardio is added. Posing: 10 minutes a day from 10 December, mandatory poses added once the division is known.",
+      "bodyweight_last": "2026-12-12",
+      "plan": "Prep runs from 9 December to the show on 1 March. Training: the same six days, version 27, 17 to 23 sets a night, one working weight per lift; while eating less, holding a weight at the same reps is a win, and a raise comes only when the reps pass the top of the range. Calendar: prep to 10 January; a lighter week 11 to 17 January; prep 18 January to 21 February; the final week 22 February to 1 March a taper, written as its own sessions before it starts; recovery from 2 March. Fat loss: 10,000 steps a day from today, food held where it is and a morning weigh-in every day, both on Mission Control. Cardio is decided on 23 December from the weights I have then, morning weights if logged and the gym night weights if not: if the 7-day average is falling about 1 to 1.5 lb a week, steps alone stay; slower than that, cardio is added. Posing: 10 minutes a day from 10 December, mandatory poses added once the division is known.",
       "next_step": "A morning weight on the weigh station every day from tomorrow, and your steps each day.",
       "data_missing": [
-        "morning bodyweights (none logged; 202 on 8 December and 202.2 on 10 December, both at the gym at night)",
+        "morning bodyweights (none logged; 202 on 8 December, 202.2 on 10 and 12 December, all at the gym at night)",
         "division",
         "daily steps (none logged yet)",
         "a weekly morning waist measurement (none yet)"
       ]
     }
   },
-  "answers": [],
+  "answers": [
+    {
+      "key": "2026-12-12:db-lateral-raise",
+      "date": "2026-12-12",
+      "scope": "db-lateral-raise",
+      "note": "You've arbitrarily decided on a fixed number of sets for the delta. Show me the science that this is a smart routine",
+      "status": "answered",
+      "answer": "Fair challenge, so here is what is evidence and what is my call. The evidence: the main review of weekly training volume (Schoenfeld and colleagues, 2017) compared people doing under 5, 5 to 9 and 10 or more hard sets per muscle per week, and the 10-plus group grew the most; later work shows the gains keep rising with more sets but by less each time. That speaks to the week, not to one session. Your side delts get 9 direct sets a week from me, plus a little from every press, which counts about 10.5; that is at the 10 mark, not above it. When weekly sets match, it matters little how many days they are spread over, so spreading them is not a trick: it keeps each day short and fresh for a small muscle, and a lateral raise at 20 lb costs little recovery. What is not science is the exact split of 3, 3, 3. That is my judgement, not a number from a study, and I cannot prove 3 beats 2 per day. Side delts decide the width you show on stage, so I keep the weekly total. You did two of three on 12 December, and the raise sat fourth on Push A, after three chest lifts. So today it moves to second in the night, where it gets done fresh (version 27). If a set is still left out two visits running after that, it comes out."
+    },
+    {
+      "key": "2026-12-12:plate-neck-flexion",
+      "date": "2026-12-12",
+      "scope": "plate-neck-flexion",
+      "note": "What's the science? This many reps for neck seems crazy",
+      "status": "answered",
+      "answer": "You are right to push on it. There is no science behind 15 to 20 reps for the neck; I picked it out of caution, which is not evidence. Muscle grows across a wide range of reps, from heavy sets of about 8 to light sets of 30, as long as the set ends close to failure, so there is no evidence that 20 beats 10 to 12 (this comes from general muscle research, not neck studies). You had already moved there yourself: 12.5 for 10 and 12 on 12 December. As of today, version 27, neck flexion is 2 sets of 10 to 12 starting at 12.5, and the plate goes up when both sets reach 12. This is the third time you have asked about it (27 November, 5 December, 12 December); this time I am changing the range instead of defending it. Neck extension on Pull B stays at 15 to 20 for now because you have been training inside it (12.5 for 14 and 15 on 9 December); say so if you want it moved too."
+    }
+  ],
   "changes_today": [
     {
-      "version": 26,
-      "date": "2026-12-12",
+      "version": 27,
+      "date": "2026-12-13",
       "session": "PushA",
-      "exercise": "cable-overhead-rope-extension",
-      "kind": "seed",
+      "exercise": "plate-neck-flexion",
+      "kind": "reprange",
       "before": {
-        "seed": 30
+        "repMin": 15,
+        "repMax": 20,
+        "seed": 10
       },
       "after": {
-        "seed": 45
+        "repMin": 10,
+        "repMax": 12,
+        "seed": 12.5
       },
-      "why": "The Push A overhead rope triceps extension now starts at 45 instead of 30. The 30 was a guess written on 2 December. At this gym on 31 October you did this overhead extension at 42.5, 47.5 and 47.5 for 12, 12 and 10, so 30 would have wasted both sets. 45 and 47.5 sit just under that, because it comes last after the presses and the dips and has not been done under this name since 31 October.",
+      "why": "Neck flexion on Push A goes from 15 to 20 reps to 10 to 12, still two sets, starting at 12.5. You asked on 12 December what the science is for that many reps on the neck. There is no study behind 15 to 20: I chose it out of caution for the neck, and that is not evidence. Muscle grows across a wide range of reps, from heavy sets of about 8 to light sets of 30, as long as the set finishes close to failure, so 10 to 12 is as good as 20 and is where you already went: 12.5 for 10 and 12 on 12 December, when the card asked 10 for 17 and 17. When both sets reach 12, the plate gets heavier.",
       "evidence": [
-        "2026-10-31:overhead-cable-triceps",
-        "2026-12-05:overhead-cable-triceps"
+        "2026-12-12:plate-neck-flexion",
+        "2026-12-12:note",
+        "2026-12-05:plate-neck-flexion"
       ]
     },
     {
-      "version": 26,
-      "date": "2026-12-12",
-      "kind": "conditioning",
+      "version": 27,
+      "date": "2026-12-13",
+      "session": "PushA",
+      "exercise": "db-lateral-raise",
+      "kind": "reorder",
       "before": {
-        "note": "No cardio yet; it is set from your morning weights once there are two weeks of them, on or soon after 23 December. Until then: the steps, walked anywhere, and keep your food where it is now: do not add food as prep goes on. Posing, from today: 10 minutes every day in front of a mirror, barefoot. Front relaxed, quarter turn right, back relaxed, quarter turn left; hold each 20 seconds, breathing, abs drawn in. When you tell me your division I add its mandatory poses."
+        "order": [
+          "smith-incline-press",
+          "machine-chest-press",
+          "cable-crossover-low-high",
+          "db-lateral-raise",
+          "chest-dip",
+          "cable-overhead-rope-extension",
+          "plate-neck-flexion"
+        ]
       },
       "after": {
-        "note": "No cardio yet. I decide it on 23 December from the weights I have by then: morning weights if you have logged them, and the weights taken at the gym at night if not, so a missing morning weight does not push the decision later. Until then: the steps, walked anywhere, and keep your food where it is now: do not add food as prep goes on. Posing, from today: 10 minutes every day in front of a mirror, barefoot. Front relaxed, quarter turn right, back relaxed, quarter turn left; hold each 20 seconds, breathing, abs drawn in. When you tell me your division I add its mandatory poses."
+        "order": [
+          "smith-incline-press",
+          "db-lateral-raise",
+          "machine-chest-press",
+          "cable-crossover-low-high",
+          "chest-dip",
+          "cable-overhead-rope-extension",
+          "plate-neck-flexion"
+        ]
       },
-      "why": "The cardio decision is now fixed for 23 December. Before, it waited for two weeks of morning weights, and none have been logged, so it would have slipped past that date and cost you a prep week. On 23 December I decide from what exists: morning weights if you have them, and the weights from the gym at night if not (202.0 on 8 December, 202.2 on 10 December). Morning weights still make the decision better.",
+      "why": "On Push A the dumbbell lateral raise moves up to second, right after the Smith incline press and before the chest press. Your side delts are the width the judges see, and on Push A the raise sat fourth, after three chest lifts, where its third set was left out on 12 December. Earlier in the night it gets done fresh, so the week keeps its 9 sets.",
       "evidence": [
-        "2026-12-10:bodyweight",
-        "2026-12-08:bodyweight"
+        "2026-12-12:db-lateral-raise",
+        "2026-12-08:db-lateral-raise"
       ]
     }
   ],
   "deferred": [],
   "overrides": [
     {
-      "exercise": "smith-incline-press",
-      "session": "PushA",
-      "reason": "190 for 6 and 7 on the last two sets on 5 December. Warm up first, then 190 on all four working sets.",
+      "exercise": "deadlift",
+      "session": "PullA",
+      "reason": "260 for 5 on 6 December was the top of a climb (215, 245, 255, 260). Warm up first, then 250 for 5 on every working set; stop at three if the fourth slows badly.",
       "sets": [
         {
-          "weight": 190,
-          "reps": 7
+          "weight": 250,
+          "reps": 5
         },
         {
-          "weight": 190,
-          "reps": 7
+          "weight": 250,
+          "reps": 5
         },
         {
-          "weight": 190,
-          "reps": 6
+          "weight": 250,
+          "reps": 5
         },
         {
-          "weight": 190,
-          "reps": 6
+          "weight": 250,
+          "reps": 5
         }
       ]
     },
     {
-      "exercise": "machine-chest-press",
-      "session": "PushA",
-      "reason": "172.5 for 10, 12, 12 on 5 December. Same weight, 12 on all three. (180 is the Push B weight, the 8 to 10 day.)",
+      "exercise": "lat-pulldown-wide",
+      "session": "PullA",
+      "reason": "135 for 10 on 28 November; 142.5 for 8 on 6 December. 135 for 10 on every set, then 142.5.",
       "sets": [
         {
-          "weight": 172.5,
-          "reps": 12
-        },
-        {
-          "weight": 172.5,
-          "reps": 12
-        },
-        {
-          "weight": 172.5,
-          "reps": 12
-        }
-      ]
-    },
-    {
-      "exercise": "cable-crossover-low-high",
-      "session": "PushA",
-      "reason": "17.5 for 12 and 11 on this crossover on 8 December. 12 on all three tonight.",
-      "sets": [
-        {
-          "weight": 17.5,
-          "reps": 12
-        },
-        {
-          "weight": 17.5,
-          "reps": 12
-        },
-        {
-          "weight": 17.5,
-          "reps": 12
-        }
-      ]
-    },
-    {
-      "exercise": "db-lateral-raise",
-      "session": "PushA",
-      "reason": "20 for 12, 11, 11 on 8 December. Same dumbbell, 12 on every set.",
-      "sets": [
-        {
-          "weight": 20,
-          "reps": 12
-        },
-        {
-          "weight": 20,
-          "reps": 12
-        },
-        {
-          "weight": 20,
-          "reps": 12
-        }
-      ]
-    },
-    {
-      "exercise": "chest-dip",
-      "session": "PushA",
-      "reason": "12, 12, 12 on 5 December, after 11, 12, 12 on 27 November. One more rep on the first two sets.",
-      "sets": [
-        {
-          "weight": 0,
-          "reps": 13
-        },
-        {
-          "weight": 0,
-          "reps": 13
-        },
-        {
-          "weight": 0,
-          "reps": 12
-        }
-      ]
-    },
-    {
-      "exercise": "cable-overhead-rope-extension",
-      "session": "PushA",
-      "reason": "At this gym on 31 October this was 42.5, 47.5, 47.5 for 12, 12, 10. Start at 45, then 47.5, because it comes last tonight.",
-      "sets": [
-        {
-          "weight": 45,
+          "weight": 135,
           "reps": 10
         },
         {
-          "weight": 47.5,
+          "weight": 135,
+          "reps": 10
+        },
+        {
+          "weight": 135,
           "reps": 10
         }
       ]
     },
     {
-      "exercise": "plate-neck-flexion",
-      "session": "PushA",
-      "reason": "10 lb plate for 15, 15 on 5 December. Same plate, 17 each set.",
+      "exercise": "cable-lateral-raise",
+      "session": "PullA",
+      "reason": "12.5 for 10, 10 on 6 December, two sets. 11 each, and the third set back. If the card shows 17.5 from 8 December, that was a cable crossover, not a raise.",
       "sets": [
         {
-          "weight": 10,
-          "reps": 17
+          "weight": 12.5,
+          "reps": 11
         },
         {
-          "weight": 10,
-          "reps": 17
+          "weight": 12.5,
+          "reps": 11
+        },
+        {
+          "weight": 12.5,
+          "reps": 11
+        }
+      ]
+    },
+    {
+      "exercise": "seated-cable-row-wide",
+      "session": "PullA",
+      "reason": "112.5 for 10, then 105 for 10 and 12 on 6 December. 105 for 11 on all four; if the machine is taken, do the smith row and log it as the swap.",
+      "sets": [
+        {
+          "weight": 105,
+          "reps": 11
+        },
+        {
+          "weight": 105,
+          "reps": 11
+        },
+        {
+          "weight": 105,
+          "reps": 11
+        },
+        {
+          "weight": 105,
+          "reps": 11
+        }
+      ]
+    },
+    {
+      "exercise": "db-curl",
+      "session": "PullA",
+      "reason": "35 for 10, 10 on 6 December, two sets. 35 for 10 on all three; stop the set if the wrist hurts.",
+      "sets": [
+        {
+          "weight": 35,
+          "reps": 10
+        },
+        {
+          "weight": 35,
+          "reps": 10
+        },
+        {
+          "weight": 35,
+          "reps": 10
+        }
+      ]
+    },
+    {
+      "exercise": "cable-hammer-curl",
+      "session": "PullA",
+      "reason": "42.5 and 44 for 11 on 6 December. 44 for 11 on all three, until all three reach 12.",
+      "sets": [
+        {
+          "weight": 44,
+          "reps": 11
+        },
+        {
+          "weight": 44,
+          "reps": 11
+        },
+        {
+          "weight": 44,
+          "reps": 11
         }
       ]
     }
@@ -819,62 +853,96 @@
     "reviewer_ran": true,
     "findings": [
       {
-        "finding": "Stale scheduling text: side-delts why and cable-lateral-raise why said the Pull A raise comes on 12 December; tonight is Push A, so Pull A is later.",
-        "disposition": "fixed",
-        "why": "Both sentences now say the next Pull A after Push A tonight.",
+        "finding": "Prep has two flat weeks with no defined deficit; night weights 202.0, 202.2, 202.2 show maintenance, and steps are unlogged, so cardio on 23 December may come late.",
+        "disposition": "open",
+        "why": "I kept the date fixed for 23 December because steps (the first lever) started 9 December and none are logged, so nothing yet shows whether they are a change; food is held on purpose until the weights say how fast he is losing.",
+        "consequence": "If steps are not logged or weight stays at 202 through 23 December, about 15 days of prep pass with no measured fat loss; cardio then starts with 68 days left.",
         "evidence": [
-          "2026-12-06:cable-lateral-raise",
-          "2026-12-08:cable-lateral-raise"
-        ]
-      },
-      {
-        "finding": "The cardio decision around 23 December needed two weeks of morning weights, none are logged, so it could not happen on that date; fat-loss lever waiting on a logging habit, with night weights unused.",
-        "disposition": "fixed",
-        "why": "Cardio decision is fixed for 23 December and uses morning weights if logged, gym night weights if not (program conditioning note, change entry kind conditioning). I am not starting a deficit or cardio before that: the night weights are only two points (202.0, 202.2) and division and body-fat are unknown, so a start now would be a guess; 23 December is 11 days away.",
-        "evidence": [
+          "2026-12-08:bodyweight",
           "2026-12-10:bodyweight",
-          "2026-12-08:bodyweight"
+          "2026-12-12:bodyweight"
         ]
       },
       {
-        "finding": "Overhead-extension seed provenance overstated: 'on this stack at 53.75 to 57.5 July to September' came from differently scaled equipment, and 'not done since 19 September' is false (done 22 Sep to 31 Oct).",
+        "finding": "Pull A card is long (20 sets) and the watch diagnoses slot order; flat 4x250 and 3x135 replace his ramps.",
         "disposition": "fixed",
-        "why": "Confirmed in the log: 19 Sep was gym null at 55, later Warsaw, Singapore and Chennai nights, and NYC 31 Oct at 42.5, 47.5, 47.5 for 12, 12, 10. Seed, change entry, override and review now anchor on 31 October at this gym: tonight 45 then 47.5 for 10.",
+        "why": "Watch flag reworded: the card is two sets shorter than 6 December's 22 and the cause is the night's total; if sets are left out again, sets come off. Flat sets stay: he asked on 5 December not to have a weird step-up, and 250 is below his 260 top.",
         "evidence": [
-          "2026-09-19:overhead-cable-triceps",
-          "2026-10-31:overhead-cable-triceps",
-          "2026-12-05:overhead-cable-triceps"
+          "2026-12-06:deadlift",
+          "2026-12-06:cable-hammer-curl",
+          "2026-11-28:deadlift"
         ]
       },
       {
-        "finding": "Chest-dip trend said twelve on every set on three of the last three nights; 27 Nov was 11, 12, 12.",
-        "disposition": "fixed",
-        "why": "Text now names 15 November and 5 December as the nights with 12 on every set, 27 November as 11, 12, 12. Tonight's 13, 13, 12 still follows from 12, 12, 12 on 5 December.",
+        "finding": "Row at 105 for 11 on four sets ignores 112.5 for 10 on four on 16 November, and the fourth set should go like the chest-supported row's.",
+        "disposition": "refuted",
+        "why": "On 6 December he did 112.5 for 10 then 105 for 10 and 12, so he showed 112.5 does not hold across sets. The fourth set was left out once, on a night the machine was swapped; the two-visits rule has not triggered (it was done in full on 16 November).",
         "evidence": [
-          "2026-11-15:chest-dip",
-          "2026-11-27:chest-dip",
-          "2026-12-05:chest-dip"
-        ]
-      },
-      {
-        "finding": "Block verdict said strength holds or climbs on every lift, but the seated row (6 Dec) and shrug (9 Dec) slipped, and only the leg press fourth set had a 'comes out if left again' rule.",
-        "disposition": "fixed",
-        "why": "Wording corrected to 'most lifts' and names the row and shrug; the set-left-out rule is now stated for every lift in the block verdict. The row and shrug loads stay as written: one night each, and the shrug had a hold added that explains part of the drop.",
-        "evidence": [
-          "2026-11-16:seated-cable-row-wide",
           "2026-12-06:seated-cable-row-wide",
-          "2026-12-02:db-shrug",
-          "2026-12-09:db-shrug",
-          "2026-12-10:leg-press-low"
+          "2026-11-16:seated-cable-row-wide"
         ]
       },
       {
-        "finding": "Forearms note cited reverse curl 37.5 for 12, 12 on 2 December as current; 9 December was 40.5 for 11, 11.",
+        "finding": "Side-delt answer cites 10-plus sets while the plan is 9 direct and the Push A raise sits fourth after three chest lifts.",
         "disposition": "fixed",
-        "why": "Forearms why now quotes both nights.",
+        "why": "Answer now says about 10.5 counting presses, and the Push A raise moves to second in the night (version 27, change entry added); the delete rule applies only if it is still left out after that.",
         "evidence": [
-          "2026-12-02:cable-reverse-curl",
-          "2026-12-09:cable-reverse-curl"
+          "2026-12-12:db-lateral-raise",
+          "2026-12-05:db-lateral-raise"
+        ]
+      },
+      {
+        "finding": "Muscle week credits two 8 December crossover sets to side delts, flattering the 7.6 average.",
+        "disposition": "fixed",
+        "why": "Side-delt why now says so; the app counting error is already filed in app-bugs (substitute-credited-to-slot-muscles).",
+        "evidence": [
+          "2026-12-08:cable-lateral-raise",
+          "2026-12-08:db-lateral-raise"
+        ]
+      },
+      {
+        "finding": "Cable lateral raise card may show 17.5 from 8 December, a crossover, beside a 12.5 prescription.",
+        "disposition": "fixed",
+        "why": "Override reason and brief now say the 17.5 was a crossover.",
+        "evidence": [
+          "2026-12-08:cable-lateral-raise",
+          "2026-12-06:cable-lateral-raise"
+        ]
+      },
+      {
+        "finding": "Neck reasoning applied to flexion only; 'as good as 20' overstated; 'second time' miscounted.",
+        "disposition": "fixed",
+        "why": "Answer now says no evidence that 20 beats 10 to 12 (general research, not neck studies), counts three asks, and says extension stays at 15 to 20 because he is training inside it, with an offer to move it.",
+        "evidence": [
+          "2026-12-12:plate-neck-flexion",
+          "2026-12-09:plate-neck-extension",
+          "2026-11-27:plate-neck-flexion"
+        ]
+      },
+      {
+        "finding": "Block verdict says every lift hit the card but neck flexion missed reps.",
+        "disposition": "fixed",
+        "why": "Block why names the neck exception.",
+        "evidence": [
+          "2026-12-12:plate-neck-flexion"
+        ]
+      },
+      {
+        "finding": "Deadlift justification says 255 to 265 straight sets were 'here'; those nights have no gym recorded and predate the September move.",
+        "disposition": "fixed",
+        "why": "Wording now says gym not recorded; the 250 weight stands on his 260 top on 6 December.",
+        "evidence": [
+          "2026-08-28:deadlift",
+          "2026-12-06:deadlift"
+        ]
+      },
+      {
+        "finding": "Curl wrist: 3 sets at 35 untested; offer 2 sets or neutral grip.",
+        "disposition": "refuted",
+        "why": "35 for 10 on both sets of 6 December with no wrist note, two sets of the lift without pain; the card carries the stop-if-it-hurts line. If it hurts, the next review reduces it.",
+        "evidence": [
+          "2026-12-06:db-curl",
+          "2026-11-28:db-curl"
         ]
       }
     ]
