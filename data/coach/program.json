@@ -1,6 +1,6 @@
 {
-  "version": 27,
-  "date": "2026-12-13",
+  "version": 28,
+  "date": "2026-12-15",
   "written_by": "daily-training-brief",
   "note": "v1 is the snapshot of plan.json with every decision the athlete accepted through 2026-10-13. From here the daily review owns this file.",
   "sessions": {
@@ -3406,6 +3406,33 @@
         "2026-12-12:db-lateral-raise",
         "2026-12-08:db-lateral-raise"
       ]
+    },
+    {
+      "version": 28,
+      "date": "2026-12-15",
+      "kind": "conditioning",
+      "before": {
+        "note": "No cardio yet. I decide it on 23 December from the weights I have by then: morning weights if you have logged them, and the weights taken at the gym at night if not, so a missing morning weight does not push the decision later. Until then: the steps, walked anywhere, and keep your food where it is now: do not add food as prep goes on. Posing, from today: 10 minutes every day in front of a mirror, barefoot. Front relaxed, quarter turn right, back relaxed, quarter turn left; hold each 20 seconds, breathing, abs drawn in. When you tell me your division I add its mandatory poses."
+      },
+      "after": {
+        "cardio": [
+          {
+            "what": "Easy steady cardio: elliptical, bike or a brisk walk, at a pace where you can still talk",
+            "minutes": 30,
+            "per_week": 3,
+            "note": "From 16 December, after an upper-body night or on a rest day, not before leg work. It is on top of the steps. Log each one."
+          }
+        ],
+        "note": "Cardio starts 16 December at three sessions a week. On 23 December I adjust it from your weights, mornings compared only with mornings and gym nights only with gym nights: losing about 1 to 1.5 lb a week, it stays at three; slower, or still unclear, it goes to four. Food: keep the amount where it is now and do not add to it, with about 200 g of protein a day, unless someone else sets your diet. Posing: 10 minutes every day in front of a mirror, barefoot. Front relaxed, quarter turn right, back relaxed, quarter turn left; hold each 20 seconds, breathing, abs drawn in. When you tell me your division I add its mandatory poses."
+      },
+      "why": "Cardio starts now instead of waiting for the 23 December decision: 30 minutes, easy pace, three times a week, from 16 December. I had been reading only your three December weights. The longer log says more: 207 at night on 17 and 23 August, 202 to 202.2 at night on 8 to 12 December. That is about 5 lb in roughly 16 weeks, about a third of a pound a week, and the scales may have differed. For the stage I want about 1 to 1.5 lb a week, and waiting another eight days only makes the later part of prep harder. Your lifts are holding or climbing, so you have room for it. 23 December becomes the day I adjust the amount. The note also gives a protein number, about 200 g a day, which protects muscle while you lose fat.",
+      "evidence": [
+        "2026-08-17:bodyweight",
+        "2026-08-23:bodyweight",
+        "2026-12-08:bodyweight",
+        "2026-12-10:bodyweight",
+        "2026-12-12:bodyweight"
+      ]
     }
   ],
   "phases": [
@@ -3506,6 +3533,14 @@
   "conditioning": {
     "steps_per_day": 10000,
     "weigh_in": "Every morning: after the bathroom, before you eat or drink, same scale, light clothes or none. Enter it on the weigh station here. One number a day; I read the 7-day average, not any single morning.",
-    "note": "No cardio yet. I decide it on 23 December from the weights I have by then: morning weights if you have logged them, and the weights taken at the gym at night if not, so a missing morning weight does not push the decision later. Until then: the steps, walked anywhere, and keep your food where it is now: do not add food as prep goes on. Posing, from today: 10 minutes every day in front of a mirror, barefoot. Front relaxed, quarter turn right, back relaxed, quarter turn left; hold each 20 seconds, breathing, abs drawn in. When you tell me your division I add its mandatory poses."
+    "note": "Cardio starts 16 December at three sessions a week. On 23 December I adjust it from your weights, mornings compared only with mornings and gym nights only with gym nights: losing about 1 to 1.5 lb a week, it stays at three; slower, or still unclear, it goes to four. Food: keep the amount where it is now and do not add to it, with about 200 g of protein a day, unless someone else sets your diet. Posing: 10 minutes every day in front of a mirror, barefoot. Front relaxed, quarter turn right, back relaxed, quarter turn left; hold each 20 seconds, breathing, abs drawn in. When you tell me your division I add its mandatory poses.",
+    "cardio": [
+      {
+        "what": "Easy steady cardio: elliptical, bike or a brisk walk, at a pace where you can still talk",
+        "minutes": 30,
+        "per_week": 3,
+        "note": "From 16 December, after an upper-body night or on a rest day, not before leg work. It is on top of the steps. Log each one."
+      }
+    ]
   }
 }
