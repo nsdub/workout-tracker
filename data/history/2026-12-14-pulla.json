@@ -1,0 +1,163 @@
+{
+  "date": "2026-12-14",
+  "session_type": "PullA",
+  "phase": "meso3",
+  "week": 12,
+  "exercises": [
+    {
+      "id": "deadlift",
+      "name": "Deadlift",
+      "sets": [
+        {
+          "weight": 250,
+          "reps": 5,
+          "at": 1797300375401
+        },
+        {
+          "weight": 250,
+          "reps": 5,
+          "at": 1797300535308
+        },
+        {
+          "weight": 250,
+          "reps": 5,
+          "at": 1797300751514
+        },
+        {
+          "weight": 250,
+          "reps": 5,
+          "at": 1797300951243
+        }
+      ]
+    },
+    {
+      "id": "lat-pulldown-wide",
+      "name": "Lat Pulldown (wide)",
+      "sets": [
+        {
+          "weight": 135,
+          "reps": 10,
+          "at": 1797301187307
+        },
+        {
+          "weight": 135,
+          "reps": 10,
+          "at": 1797301392687,
+          "restEndedAt": 1797301307348
+        },
+        {
+          "weight": 135,
+          "reps": 10,
+          "at": 1797301655563,
+          "restEndedAt": 1797301512710
+        }
+      ]
+    },
+    {
+      "id": "cable-lateral-raise",
+      "name": "Cable Lateral Raise",
+      "sets": [
+        {
+          "weight": 12.5,
+          "reps": 11,
+          "at": 1797301839114,
+          "restEndedAt": 1797301775623
+        },
+        {
+          "weight": 12.5,
+          "reps": 11,
+          "at": 1797302018656,
+          "restEndedAt": 1797301899124
+        },
+        {
+          "weight": 12.5,
+          "reps": 11,
+          "at": 1797302343810,
+          "restEndedAt": 1797302078729
+        }
+      ]
+    },
+    {
+      "id": "seated-cable-row-wide",
+      "name": "Seated Cable Row (wide)",
+      "sets": [
+        {
+          "weight": 112.5,
+          "reps": 10,
+          "at": 1797302533457,
+          "restEndedAt": 1797302403870
+        },
+        {
+          "weight": 112.5,
+          "reps": 10,
+          "at": 1797302687115,
+          "restEndedAt": 1797302653472
+        },
+        {
+          "weight": 112.5,
+          "reps": 10,
+          "at": 1797302846291,
+          "restEndedAt": 1797302807128
+        },
+        {
+          "weight": 112.5,
+          "reps": 10,
+          "at": 1797303026843,
+          "restEndedAt": 1797302966305
+        }
+      ]
+    },
+    {
+      "id": "db-curl",
+      "name": "DB Curl",
+      "sets": [
+        {
+          "weight": 35,
+          "reps": 10,
+          "at": 1797303206684,
+          "restEndedAt": 1797303146855
+        },
+        {
+          "weight": 35,
+          "reps": 10,
+          "at": 1797303351351,
+          "restEndedAt": 1797303281694
+        },
+        {
+          "weight": 35,
+          "reps": 10,
+          "at": 1797303533769,
+          "restEndedAt": 1797303426359
+        }
+      ]
+    },
+    {
+      "id": "cable-hammer-curl",
+      "name": "Cable Hammer Curl",
+      "sets": [
+        {
+          "weight": 44,
+          "reps": 11,
+          "at": 1797303735027,
+          "restEndedAt": 1797303608798
+        },
+        {
+          "weight": 44,
+          "reps": 11,
+          "at": 1797303858740,
+          "restEndedAt": 1797303810041
+        },
+        {
+          "weight": 44,
+          "reps": 11,
+          "at": 1797304008121,
+          "restEndedAt": 1797303933770
+        }
+      ]
+    }
+  ],
+  "world": "void",
+  "gym": "NYC",
+  "mins": 61,
+  "startedAt": 1797292682392
+}
