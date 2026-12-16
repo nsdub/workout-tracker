@@ -1,20 +1,24 @@
 {
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "reviewed_through": "2026-12-14",
-  "generated_at": "2026-12-15T11:14:25.122Z",
+  "generated_at": "2026-12-16T11:12:01.802Z",
   "produced_by": "scheduled-task",
   "reviewer": "daily-training-brief (autonomous 6 AM run)",
   "session_expected": "LegsA",
-  "program_version": 28,
-  "brief": "Today is 15 December, the first week of prep, 76 days from the show on 1 March. Tonight is Legs A. Last night's Pull A was complete: all 20 sets, every one at the weight and reps on the card, including the third lateral raise set and the last curls that were left out on 6 December. So Pull A stays as it is, and no lift or set changes today. One thing does change, outside the gym: cardio starts tomorrow, 16 December (version 28). Tonight, warm up first and do not log warm-ups. Leg press 240 for 8 on all four sets: you did 220 for 10 on all four on 7 December, and 240 is the machine's next step. If any set falls short of 8, do the rest at 220 for 10. Calf press 320 for 12 on four sets, one set more than last time. Split squat 30 for 9 each leg, two sets. Leg curl 172.5 for 11, three sets. Leg extension 165 for 13, three sets. Hip adductor 105 for 13 and hip abductor 135 for 13, back to back, two rounds. Ab crunch machine 75 for 12, three sets. The cardio: 30 minutes at an easy pace, three times a week, after an upper-body night or on a rest day, on top of 10,000 steps a day. Elliptical, bike or a brisk walk all count. I had planned to wait until 23 December, but your night weight went from 207 on 23 August to 202.2 on 12 December, about a third of a pound a week, and for the stage I want about 1 to 1.5. On 23 December I adjust the amount. Food stays where it is, with about 200 g of protein a day unless someone else sets your diet. What I need from you: weigh yourself tomorrow morning before food or drink and enter it on the weigh station, because no morning weights or steps are logged yet. Posing stays at 10 minutes a day. Still open: which division you compete in.",
+  "program_version": 29,
+  "brief": "Today is 16 December, 75 days from the show on 1 March. Nothing is logged for 15 December, so the next session is still Legs A, with the same numbers as yesterday. No lift, set or weight has changed. What changes is food (version 29): from today, eat about 300 calories a day less than you normally do, taken from carbs and fats, with protein at about 200 g a day. If someone else sets your diet, follow them and tell me in a workout note. Yesterday I said to leave food alone, and that was wrong: cardio alone gives only about 0.2 lb a week by my estimate, and I want 1 to 1.5. Warm up first and do not log warm-ups. Leg press 240 for 8 on all four sets: you did 220 for 10 on all four on 7 December, and 240 is the machine's next step. If any set falls short of 8, do the rest at 220 for 10. Calf press 320 for 12 on four sets, one set more than last time. Split squat 30 for 9 each leg, two sets. Leg curl 172.5 for 11, three sets. Leg extension 165 for 13, three sets. Hip adductor 105 for 13 and hip abductor 135 for 13, back to back, two rounds. Ab crunch machine 75 for 12, three sets. Cardio is now part of the week: 30 easy minutes, three times a week, on top of 10,000 steps a day. Not tonight if you train legs. The first one goes on your next rest day or after Push B, whichever comes first. If you rest today instead, do it today. Elliptical, bike or a brisk walk all count, and log each one. What I need most is a morning weight, before food or drink, entered on the weigh station every day. None is logged yet. On 30 December, not the 23rd, I compare the weeks: losing about 1 to 1.5 lb a week, nothing changes; slower or unclear, cardio goes to four. Posing stays at 10 minutes a day. Still open: what you eat on a normal day, and which division you compete in. A workout note is enough for both.",
   "flags": [
     {
-      "kind": "progress",
-      "note": "Pull A on 14 December was complete, 20 of 20 sets, after 18 sets on 6 December. Two fewer sets on the card and the raise moved earlier did what they were meant to do."
+      "kind": "repeat",
+      "note": "Nothing new is logged since Pull A on 14 December, so Legs A and its numbers stand as written yesterday."
     },
     {
       "kind": "program",
-      "note": "Program version 28: cardio starts 16 December, 30 easy minutes three times a week. No lift or set changed."
+      "note": "Program version 29: about 300 calories a day less food from today, protein held. No lift or set changed."
+    },
+    {
+      "kind": "cardio",
+      "note": "Cardio starts this week: 30 easy minutes, three times, on a rest day or after an upper-body night, not before legs."
     },
     {
       "kind": "watch",
@@ -22,18 +26,18 @@
     },
     {
       "kind": "open",
-      "note": "No morning weight and no steps logged yet. On 23 December I adjust cardio, and without them I have only gym night weights to go on."
+      "note": "No morning weight and no steps logged yet. On 30 December I check the weekly rate, and without them I have only gym night weights to go on."
     },
     {
       "kind": "open",
-      "note": "Still unknown: your division."
+      "note": "Still unknown: your division, and what you eat on a normal day."
     }
   ],
   "review": {
     "block": {
       "phase": "prep",
-      "verdict": "prep week 1 of 5: strength is holding or climbing, fat loss is too slow, so cardio starts 16 December; no lift or set changes today",
-      "why": "Prep runs 9 December to 10 January, then a lighter week 11 to 17 January, prep again 18 January to 21 February, and the final week 22 February to 1 March. The training side is working: since 5 December you have trained all six days, eight nights and 160 sets, and last night all 20 sets of Pull A matched the card. Holding these weights while you get leaner is the aim of this block, and nothing in the log argues for changing a lift or a set today. The lighter week planned for 25 November to 1 December did not happen: you trained at full weights on 25, 27, 28 and 30 November. Your last break was 18 to 22 November, so by 11 January you will have trained about seven weeks without one. There is no sign of fatigue in the log yet. If the main lifts lose reps at the same weight on two nights running, I bring the lighter week forward. Fat loss is the weak side. The three December weights, 202.0 to 202.2 at night, are too close together to show a direction, but against 207 at night on 17 and 23 August they come to about a third of a pound a week, a rough figure because the scales may have differed. That is well short of the 1 to 1.5 lb a week I want, so cardio starts now and 23 December is when I adjust it.",
+      "verdict": "prep week 2 of 5: strength is holding or climbing, fat loss is too slow, so food comes down a little from today and cardio starts; nothing new is logged, so no lift, set or weight changes",
+      "why": "No workout is logged for 15 December, so this review rests on the same nights as yesterday's and the numbers for Legs A are the same ones. Prep runs 9 December to 10 January, then a lighter week 11 to 17 January, prep again 18 January to 21 February, and the final week 22 February to 1 March. The training side is working: from 5 to 14 December you trained all six days, eight nights and 160 sets, and all 20 sets of Pull A on 14 December matched the card. A day off before heavy legs costs nothing. The lighter week planned for 25 November to 1 December did not happen: you trained at full weights on 25, 27, 28 and 30 November. Your last break was 18 to 22 November, so by 11 January you will have trained about seven weeks without one. There is no sign of fatigue in the log yet. If the main lifts lose reps at the same weight on two nights running, I bring the lighter week forward. Fat loss is the weak side: 207 at night on 17 and 23 August against 202 to 202.2 at night on 8 to 12 December is about a third of a pound a week, a rough figure because the scales may have differed. I want 1 to 1.5 lb a week. Three easy cardio sessions give only about 0.2 lb a week by my estimate, so from today food also comes down by about 300 calories a day. Together that is an estimated 0.8 lb a week on top of whatever you are losing now. The first honest check is 30 December, when there can be two weeks of morning weights to compare.",
       "evidence": [
         "2026-12-14:deadlift",
         "2026-12-14:lat-pulldown-wide",
@@ -80,7 +84,7 @@
         "direct_weekly_sets": 9,
         "done_4wk_avg": 6.5,
         "verdict": "hold the 9 direct sets on three days",
-        "why": "9 direct sets a week, 10.5 counting presses at half. Last night was the first Pull A with the cable raise moved up to third, and all three sets got done at 12.5 for 11; on 6 December only two were. The earlier slot worked. The dumbbell raise on Push A moved up to second for the same reason and has its first test on the next Push A. The last three weeks done were 8, 9.5 and 8.5 counted; the 8.5 includes two cable crossover sets from 8 December that the app counts as side-delt work (an app bug already filed).",
+        "why": "9 direct sets a week, 10.5 counting presses at half. 14 December was the first Pull A with the cable raise moved up to third, and all three sets got done at 12.5 for 11; on 6 December only two were. The earlier slot worked. The dumbbell raise on Push A moved up to second for the same reason and has its first test on the next Push A. The last three weeks done were 8, 9.5 and 8.5 counted; the 8.5 includes two cable crossover sets from 8 December that the app counts as side-delt work (an app bug already filed).",
         "evidence": [
           "2026-12-14:cable-lateral-raise",
           "2026-12-06:cable-lateral-raise",
@@ -107,7 +111,7 @@
         "direct_weekly_sets": 16,
         "done_4wk_avg": 12.8,
         "verdict": "hold",
-        "why": "16 direct sets a week. Last night the wide pulldown went 135 for 10 on all three, the first time at New York that all three sets reached 10 at that weight, and the cable row 112.5 for 10 on all four. On 9 December the close pulldown gained a rep a set at 142.5.",
+        "why": "16 direct sets a week. On 14 December the wide pulldown went 135 for 10 on all three, the first time at New York that all three sets reached 10 at that weight, and the cable row 112.5 for 10 on all four. On 9 December the close pulldown gained a rep a set at 142.5.",
         "evidence": [
           "2026-12-14:lat-pulldown-wide",
           "2026-12-14:seated-cable-row-wide",
@@ -120,7 +124,7 @@
         "direct_weekly_sets": 7,
         "done_4wk_avg": 12.6,
         "verdict": "hold",
-        "why": "7 direct sets, 16 counted. The cable row was done in full last night, all four sets. The chest-supported row went from four sets to three on 10 December and the next Pull B is its first night at three sets of 70.",
+        "why": "7 direct sets, 16 counted. The cable row was done in full on 14 December, all four sets. The chest-supported row went from four sets to three on 10 December and the next Pull B is its first night at three sets of 70.",
         "evidence": [
           "2026-12-14:seated-cable-row-wide",
           "2026-12-09:chest-supported-db-row"
@@ -156,7 +160,7 @@
         "direct_weekly_sets": 0,
         "done_4wk_avg": 2.6,
         "verdict": "hold",
-        "why": "No direct sets; 3.5 counted from the deadlift and the Romanian deadlift. Last night was four straight sets of 250 for 5, and on 10 December the Romanian deadlift was 195 for 9 on all three. That is enough.",
+        "why": "No direct sets; 3.5 counted from the deadlift and the Romanian deadlift. The deadlift on 14 December was four straight sets of 250 for 5, and on 10 December the Romanian deadlift was 195 for 9 on all three. That is enough.",
         "evidence": [
           "2026-12-14:deadlift",
           "2026-12-10:barbell-rdl"
@@ -168,7 +172,7 @@
         "direct_weekly_sets": 10,
         "done_4wk_avg": 11.9,
         "verdict": "hold",
-        "why": "10 direct sets, 16.5 counted. Last night dumbbell curls 35 for 10 and hammer curls 44 for 11, three sets each, nothing left out and no wrist note. Incline curl 35 for 8, 8 on 2 and 9 December.",
+        "why": "10 direct sets, 16.5 counted. On 14 December dumbbell curls 35 for 10 and hammer curls 44 for 11, three sets each, nothing left out and no wrist note. Incline curl 35 for 8, 8 on 2 and 9 December.",
         "evidence": [
           "2026-12-14:db-curl",
           "2026-12-14:cable-hammer-curl",
@@ -193,7 +197,7 @@
         "direct_weekly_sets": 5,
         "done_4wk_avg": 6.8,
         "verdict": "hold",
-        "why": "5 direct sets, 9.5 counted. Hammer curl 44 for 11 on all three last night; reverse curl 40.5 for 11, 11 on 9 December.",
+        "why": "5 direct sets, 9.5 counted. Hammer curl 44 for 11 on all three on 14 December; reverse curl 40.5 for 11, 11 on 9 December.",
         "evidence": [
           "2026-12-14:cable-hammer-curl",
           "2026-12-09:cable-reverse-curl"
@@ -230,7 +234,7 @@
         "direct_weekly_sets": 9,
         "done_4wk_avg": 9.9,
         "verdict": "hold",
-        "why": "9 direct sets, 14 counted. Split squat went up to 30 for 8, 8 on 7 December and tonight asks 9, 9. Of the direct sets, four come from the deadlift, done in full last night, three from the Romanian deadlift and two from the split squat; the leg press and hip abductor add the half credits.",
+        "why": "9 direct sets, 14 counted. Split squat went up to 30 for 8, 8 on 7 December and tonight asks 9, 9. Of the direct sets, four come from the deadlift, done in full on 14 December, three from the Romanian deadlift and two from the split squat; the leg press and hip abductor add the half credits.",
         "evidence": [
           "2026-12-14:deadlift",
           "2026-12-07:db-bulgarian-split-squat",
@@ -360,7 +364,7 @@
         ]
       },
       "deadlift": {
-        "trend": "climbed to 260 for 5 on 6 December; 250 for 5 on all four last night",
+        "trend": "climbed to 260 for 5 on 6 December; 250 for 5 on all four on 14 December",
         "verdict": "hold; next Pull A asks 250 for 6 on the first sets",
         "acts": false,
         "why": "Four straight sets at 250 is the most work at that weight since you came back to New York: on 6 December only two sets were above 250. No set was missed and no note was written. The range is 5 to 6, so a rep comes before more weight.",
@@ -371,7 +375,7 @@
         ]
       },
       "lat-pulldown-wide": {
-        "trend": "climbed to 142.5 for 8 on 6 December; 135 for 10 on all three last night",
+        "trend": "climbed to 142.5 for 8 on 6 December; 135 for 10 on all three on 14 December",
         "verdict": "142.5 for 8 on all three next Pull A",
         "acts": false,
         "why": "10 on every set is the top of the 8 to 10 range.",
@@ -381,10 +385,10 @@
         ]
       },
       "seated-cable-row-wide": {
-        "trend": "112.5 for 10 on all four on 16 November and again last night; 28 November was a Smith row and 6 December was interrupted because the machine was in use",
+        "trend": "112.5 for 10 on all four on 16 November; a Smith row on 28 November because the cable row was taken; 112.5 for 10, then 105 for 10 and 12 on 6 December; 112.5 for 10 on all four on 14 December",
         "verdict": "hold 112.5; next Pull A asks 11",
         "acts": false,
-        "why": "Back on the cable row at the same numbers as 16 November, the last night without an interruption. 12 on every set comes before more weight.",
+        "why": "All four sets are back at the 16 November numbers after a lighter three sets on 6 December. 12 on every set comes before more weight.",
         "evidence": [
           "2026-12-14:seated-cable-row-wide",
           "2026-12-06:seated-cable-row-wide",
@@ -392,7 +396,7 @@
         ]
       },
       "cable-lateral-raise": {
-        "trend": "12.5 for 10, 10 on 6 December; 12.5 for 11 on all three last night",
+        "trend": "12.5 for 10, 10 on 6 December; 12.5 for 11 on all three on 14 December",
         "verdict": "hold 12.5; next Pull A asks 12",
         "acts": false,
         "why": "A rep a set up and the third set back, now that it comes third in the night.",
@@ -402,7 +406,7 @@
         ]
       },
       "db-curl": {
-        "trend": "35 for 8 on all three on 16 November; 35 for 10, 10 on 6 December; 35 for 10 on all three last night",
+        "trend": "35 for 8 on all three on 16 November; 35 for 10, 10 on 6 December; 35 for 10 on all three on 14 December",
         "verdict": "40 for 8 next Pull A if the wrist stays quiet",
         "acts": false,
         "why": "10 on all three is the top of the 8 to 10 range. The wrist hurt on 28 November and no wrist note has been written since.",
@@ -414,7 +418,7 @@
         ]
       },
       "cable-hammer-curl": {
-        "trend": "42.5 and 44 for 11 on 6 December; 44 for 11 on all three last night",
+        "trend": "42.5 and 44 for 11 on 6 December; 44 for 11 on all three on 14 December",
         "verdict": "hold 44; next Pull A asks 12",
         "acts": false,
         "why": "One rep short of the top of 10 to 12 on every set.",
@@ -460,7 +464,7 @@
         "trend": "165 for 12 on all three on 7 December; 172.5 for 10 on all three on 10 December",
         "verdict": "172.5 for 11 tonight",
         "acts": false,
-        "why": "The new weight held for 10 on every set five days ago; one rep up.",
+        "why": "The new weight held for 10 on every set on 10 December; one rep up.",
         "evidence": [
           "2026-12-10:leg-curl",
           "2026-12-07:leg-curl"
@@ -663,12 +667,13 @@
     "prep": {
       "weeks_out": 10,
       "bodyweight_last": "2026-12-12",
-      "plan": "Training: the same six days, 17 to 23 sets a night. While you get leaner, holding a weight at the same reps is a win, and weight goes up only when every set reaches the top of its range. Calendar: prep to 10 January; a lighter week 11 to 17 January; prep 18 January to 21 February; the final week 22 February to 1 March, with its own lighter sessions written before it starts; recovery from 2 March. Fat loss: 10,000 steps a day, and from 16 December 30 minutes of easy cardio three times a week. Food stays where it is, with about 200 g of protein a day unless someone else sets your diet. A weigh-in every morning. On 23 December I adjust the cardio, comparing mornings only with mornings and gym nights only with gym nights: losing about 1 to 1.5 lb a week, it stays at three; slower, or still unclear, it goes to four. If that is not enough, food comes down next. Posing: 10 minutes a day, with the mandatory poses added once I know your division.",
-      "next_step": "Weigh yourself tomorrow morning before food or drink, and enter it with your steps on the weigh station.",
+      "plan": "Training: the same six days, 17 to 23 sets a night. While you get leaner, holding a weight at the same reps is a win, and weight goes up only when every set reaches the top of its range. Calendar: prep to 10 January; a lighter week 11 to 17 January; prep 18 January to 21 February; the final week 22 February to 1 March, with its own lighter sessions written before it starts; recovery from 2 March. Fat loss, from today: about 300 calories a day less than you normally eat, from carbs and fats, with about 200 g of protein, unless someone else sets your diet; 10,000 steps a day; and 30 minutes of easy cardio three times a week, after an upper-body night or on a rest day. A weigh-in every morning. On 30 December I compare your weights, mornings only with mornings and gym nights only with gym nights. Losing about 1 to 1.5 lb a week: nothing changes. Slower, or no clear answer: cardio goes to four sessions. Faster than 2 lb a week, or your main lifts drop: food goes back up. Posing: 10 minutes a day, with the mandatory poses added once I know your division.",
+      "next_step": "Enter a morning weight on the weigh station: today if you have not eaten or had anything to drink yet, otherwise tomorrow. Then your steps each day.",
       "data_missing": [
         "morning bodyweights (none logged; 202 on 8 December and 202.2 on 10 and 12 December were all taken at the gym at night)",
         "daily steps (none logged)",
         "your division",
+        "what you eat on a normal day (never logged, so the 300 calories is a cut from an amount I do not know)",
         "whether someone else sets your diet",
         "a weekly morning waist measurement (none yet)"
       ]
@@ -677,24 +682,16 @@
   "answers": [],
   "changes_today": [
     {
-      "version": 28,
-      "date": "2026-12-15",
+      "version": 29,
+      "date": "2026-12-16",
       "kind": "conditioning",
       "before": {
-        "note": "No cardio yet. I decide it on 23 December from the weights I have by then: morning weights if you have logged them, and the weights taken at the gym at night if not, so a missing morning weight does not push the decision later. Until then: the steps, walked anywhere, and keep your food where it is now: do not add food as prep goes on. Posing, from today: 10 minutes every day in front of a mirror, barefoot. Front relaxed, quarter turn right, back relaxed, quarter turn left; hold each 20 seconds, breathing, abs drawn in. When you tell me your division I add its mandatory poses."
-      },
-      "after": {
-        "cardio": [
-          {
-            "what": "Easy steady cardio: elliptical, bike or a brisk walk, at a pace where you can still talk",
-            "minutes": 30,
-            "per_week": 3,
-            "note": "From 16 December, after an upper-body night or on a rest day, not before leg work. It is on top of the steps. Log each one."
-          }
-        ],
         "note": "Cardio starts 16 December at three sessions a week. On 23 December I adjust it from your weights, mornings compared only with mornings and gym nights only with gym nights: losing about 1 to 1.5 lb a week, it stays at three; slower, or still unclear, it goes to four. Food: keep the amount where it is now and do not add to it, with about 200 g of protein a day, unless someone else sets your diet. Posing: 10 minutes every day in front of a mirror, barefoot. Front relaxed, quarter turn right, back relaxed, quarter turn left; hold each 20 seconds, breathing, abs drawn in. When you tell me your division I add its mandatory poses."
       },
-      "why": "Cardio starts now instead of waiting for the 23 December decision: 30 minutes, easy pace, three times a week, from 16 December. I had been reading only your three December weights. The longer log says more: 207 at night on 17 and 23 August, 202 to 202.2 at night on 8 to 12 December. That is about 5 lb in roughly 16 weeks, about a third of a pound a week, and the scales may have differed. For the stage I want about 1 to 1.5 lb a week, and waiting another eight days only makes the later part of prep harder. Your lifts are holding or climbing, so you have room for it. 23 December becomes the day I adjust the amount. The note also gives a protein number, about 200 g a day, which protects muscle while you lose fat.",
+      "after": {
+        "note": "Food, from 16 December: take about 300 calories a day off what you normally eat, from carbs and fats, and keep protein at about 200 g a day. If someone else sets your diet, follow them and tell me in a workout note. Cardio: three sessions a week. On 30 December I compare your weights, mornings only with mornings and gym nights only with gym nights. Losing about 1 to 1.5 lb a week: nothing changes. Slower, or no clear answer: cardio goes to four sessions. Faster than 2 lb a week, or your main lifts drop: food goes back up. Posing: 10 minutes every day in front of a mirror, barefoot. Front relaxed, quarter turn right, back relaxed, quarter turn left; hold each 20 seconds, breathing, abs drawn in. When you tell me your division I add its mandatory poses."
+      },
+      "why": "Food comes down a little from today: about 300 calories a day less than you normally eat, from carbs and fats, with protein held at about 200 g. Yesterday I added cardio and told you to leave food alone. That does not add up: by my estimate three easy 30-minute sessions burn enough for about 0.2 lb a week, and I want 1 to 1.5. From 207 in August to 202.2 on 12 December you lost roughly a third of a pound a week, so cardio alone would leave you well short. The check also moves from 23 to 30 December, because by the 23rd there is only one week of morning weights and nothing to compare it with. If someone else sets your diet, follow them instead.",
       "evidence": [
         "2026-08-17:bodyweight",
         "2026-08-23:bodyweight",
@@ -859,37 +856,21 @@
     "reviewer_ran": true,
     "findings": [
       {
-        "finding": "The plan said \"while you eat less\" and also \"food held where it is\", with no instruction to eat less.",
+        "finding": "Food held flat with three easy cardio sessions cannot reach 1 to 1.5 lb a week; cardio gives only about 0.15 to 0.2 lb.",
         "disposition": "fixed",
-        "why": "Now one message: food stays where it is, cardio and steps create the loss, and food comes down only if that is not enough.",
-        "evidence": [
-          "2026-12-12:bodyweight"
-        ]
-      },
-      {
-        "finding": "The fat-loss read used only the three December night weights and left out 207 on 17 and 23 August, which makes the loss about 0.3 lb a week against a goal of 1 to 1.5.",
-        "disposition": "fixed",
-        "why": "The August weights and the rough rate are now in the block review, the brief and the program change, with the caveat that the scales may differ.",
+        "why": "Agreed, and it reverses what I wrote yesterday. From today food comes down by about 300 calories a day with protein held (version 29), deferring to anyone who sets his diet. His normal intake is now listed as missing and asked for in the brief.",
         "evidence": [
           "2026-08-17:bodyweight",
           "2026-08-23:bodyweight",
-          "2026-12-12:bodyweight"
-        ]
-      },
-      {
-        "finding": "Waiting until 23 December for any fat-loss lever beyond steps probably leaves him softer on stage than starting now.",
-        "disposition": "fixed",
-        "why": "Agreed. Cardio starts 16 December at 30 easy minutes, three times a week (version 28); 23 December becomes the adjustment. This changes the date I set on 12 December. The evidence that changed it is the August weights, which were in the log and which I had not weighed.",
-        "evidence": [
-          "2026-08-23:bodyweight",
           "2026-12-08:bodyweight",
+          "2026-12-10:bodyweight",
           "2026-12-12:bodyweight"
         ]
       },
       {
-        "finding": "The 23 December rule could compare a morning weight with a night weight and read a false drop; it had no default if the trend is unclear.",
+        "finding": "By 23 December there is at most one week of morning weights and nothing to compare it with, so that check could not measure a rate, and the brief did not say that unclear means four sessions.",
         "disposition": "fixed",
-        "why": "The rule now compares mornings only with mornings and nights only with nights, and an unclear trend takes cardio to four sessions.",
+        "why": "The check moves to 30 December, when two weeks can be compared, and the brief now says that slower or unclear takes cardio to four.",
         "evidence": [
           "2026-12-08:bodyweight",
           "2026-12-10:bodyweight",
@@ -897,51 +878,14 @@
         ]
       },
       {
-        "finding": "The protein number from the 7 December review dropped out of the plan without a reason.",
+        "finding": "The cable row trend said 6 December was interrupted because the machine was in use. His 6 December note is about the 28 November swap.",
         "disposition": "fixed",
-        "why": "About 200 g a day is back, in the brief, the prep plan and on Mission Control, deferring to anyone who sets his diet.",
+        "why": "The log shows the cable row itself on 6 December, with two sets at 105. The trend now says so. The same error was in the 15 December review.",
         "evidence": [
-          "2026-12-12:bodyweight"
-        ]
-      },
-      {
-        "finding": "The review did not say that the lighter week of 25 November to 1 December never happened, so 11 January comes after about seven straight weeks.",
-        "disposition": "fixed",
-        "why": "Stated in the block review, with the sign that would bring the lighter week forward: main lifts losing reps at the same weight on two nights running.",
-        "evidence": [
-          "2026-11-25:barbell-rdl",
-          "2026-11-27:smith-incline-press",
-          "2026-11-28:deadlift",
-          "2026-11-30:leg-press-low"
-        ]
-      },
-      {
-        "finding": "The shoulder press trend left out 23 November and hid three visits at 50 for 10.",
-        "disposition": "fixed",
-        "why": "23 November added, the lift is called flat, and the next Push B is the test.",
-        "evidence": [
-          "2026-11-23:db-shoulder-press",
-          "2026-12-01:db-shoulder-press",
-          "2026-12-08:db-shoulder-press"
-        ]
-      },
-      {
-        "finding": "The leg press fallback covered only a miss on the first set.",
-        "disposition": "fixed",
-        "why": "The card, the brief and the review now say: if any set falls short of 8, do the rest at 220 for 10.",
-        "evidence": [
-          "2026-12-07:leg-press-low",
-          "2026-11-17:leg-press-low"
-        ]
-      },
-      {
-        "finding": "The glutes explanation left out the deadlift, the largest source of direct sets.",
-        "disposition": "fixed",
-        "why": "It now names all three sources: deadlift four, Romanian deadlift three, split squat two.",
-        "evidence": [
-          "2026-12-14:deadlift",
-          "2026-12-10:barbell-rdl",
-          "2026-12-07:db-bulgarian-split-squat"
+          "2026-12-06:seated-cable-row-wide",
+          "2026-12-06:note",
+          "2026-11-28:note",
+          "2026-12-14:seated-cable-row-wide"
         ]
       }
     ]
