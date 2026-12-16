@@ -1,0 +1,191 @@
+{
+  "date": "2026-12-16",
+  "session_type": "LegsA",
+  "phase": "meso3",
+  "week": 12,
+  "exercises": [
+    {
+      "id": "leg-press-low",
+      "name": "Leg Press (feet low)",
+      "sets": [
+        {
+          "weight": 240,
+          "reps": 8,
+          "at": 1797456246864
+        },
+        {
+          "weight": 240,
+          "reps": 8,
+          "at": 1797456393416
+        },
+        {
+          "weight": 240,
+          "reps": 8,
+          "at": 1797456519340
+        },
+        {
+          "weight": 240,
+          "reps": 8,
+          "at": 1797456689733
+        }
+      ]
+    },
+    {
+      "id": "standing-calf-raise",
+      "name": "Calf Press (leg press)",
+      "sets": [
+        {
+          "weight": 320,
+          "reps": 12,
+          "at": 1797456858890
+        },
+        {
+          "weight": 320,
+          "reps": 12,
+          "at": 1797456974965,
+          "restEndedAt": 1797456933902
+        },
+        {
+          "weight": 320,
+          "reps": 12,
+          "at": 1797457057159,
+          "restEndedAt": 1797457049977
+        },
+        {
+          "weight": 320,
+          "reps": 12,
+          "at": 1797457170465,
+          "restEndedAt": 1797457132179
+        }
+      ]
+    },
+    {
+      "id": "db-bulgarian-split-squat",
+      "name": "DB Bulgarian Split Squat",
+      "sets": [
+        {
+          "weight": 30,
+          "reps": 9,
+          "at": 1797457328327,
+          "restEndedAt": 1797457245479
+        },
+        {
+          "weight": 30,
+          "reps": 9,
+          "at": 1797457590408,
+          "restEndedAt": 1797457448353
+        }
+      ]
+    },
+    {
+      "id": "leg-curl",
+      "name": "Leg Curl",
+      "sets": [
+        {
+          "weight": 172.5,
+          "reps": 11,
+          "at": 1797457753872,
+          "restEndedAt": 1797457710420
+        },
+        {
+          "weight": 172.5,
+          "reps": 11,
+          "at": 1797457887665,
+          "restEndedAt": 1797457843882
+        },
+        {
+          "weight": 172.5,
+          "reps": 11,
+          "at": 1797457990180,
+          "restEndedAt": 1797457977679
+        }
+      ]
+    },
+    {
+      "id": "leg-extension",
+      "name": "Leg Extension",
+      "sets": [
+        {
+          "weight": 165,
+          "reps": 13,
+          "at": 1797458124980,
+          "restEndedAt": 1797458080190
+        },
+        {
+          "weight": 165,
+          "reps": 12,
+          "at": 1797458236854,
+          "restEndedAt": 1797458214992
+        },
+        {
+          "weight": 165,
+          "reps": 10,
+          "at": 1797458390130,
+          "restEndedAt": 1797458326870
+        }
+      ]
+    },
+    {
+      "id": "hip-adductor",
+      "name": "Hip Adductor",
+      "sets": [
+        {
+          "weight": 105,
+          "reps": 13,
+          "at": 1797458493027,
+          "restEndedAt": 1797458480144
+        },
+        {
+          "weight": 105,
+          "reps": 13,
+          "at": 1797458687886,
+          "restEndedAt": 1797458606275
+        }
+      ]
+    },
+    {
+      "id": "hip-abductor",
+      "name": "Hip Abductor",
+      "sets": [
+        {
+          "weight": 135,
+          "reps": 13,
+          "at": 1797458531259
+        },
+        {
+          "weight": 135,
+          "reps": 13,
+          "at": 1797458689649
+        }
+      ]
+    },
+    {
+      "id": "ab-crunch-machine",
+      "name": "Ab Crunch Machine",
+      "sets": [
+        {
+          "weight": 80,
+          "reps": 10,
+          "at": 1797458836796,
+          "restEndedAt": 1797458764658
+        },
+        {
+          "weight": 80,
+          "reps": 10,
+          "at": 1797458900429,
+          "restEndedAt": 1797458896816
+        },
+        {
+          "weight": 80,
+          "reps": 10,
+          "at": 1797459033589,
+          "restEndedAt": 1797458960438
+        }
+      ]
+    }
+  ],
+  "world": "mothman",
+  "gym": "NYC",
+  "mins": 46,
+  "startedAt": 1797455947884
+}
