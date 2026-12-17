@@ -91,5 +91,13 @@
     "where": "js/engine.js doneByMuscle (comment: substitutes are credited to the slot’s own muscles); feeds the dossier muscle_week.weeks and avg_4wk_done",
     "consequence": "When he swaps a lift for one that trains a different muscle, the weekly table the trainer reads (and must copy into review.muscles) overstates the slot muscle and understates the one he actually trained; this week side delts read 2 sets high and chest 2 low, which could argue for cutting side-delt work he did not do.",
     "status": "open"
+  },
+  {
+    "id": "gym-weight-always-labelled-night",
+    "found": "2026-12-17",
+    "what": "Every bodyweight entered with a workout is labelled 'night', whatever time the session was. By its set times the 12 December session (202.2) ran from 1:12 PM to 2:04 PM, and 23 August (207) from 3:22 PM to 4:29 PM.",
+    "where": "when: 'night' is a fixed value in scripts/coach-dossier.mjs (bodyweight_trend), js/body.js and scripts/coach-ledger.mjs",
+    "consequence": "The trainer reads afternoon and evening weights as the same kind of weight. Food and water can move a weight by more in a day than the 1 to 1.5 lb a week being measured, so a fat-loss check could come out wrong.",
+    "status": "open"
   }
 ]
