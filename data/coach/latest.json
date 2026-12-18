@@ -1,24 +1,28 @@
 {
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "reviewed_through": "2026-12-16",
-  "generated_at": "2026-12-17T11:13:06.073Z",
+  "generated_at": "2026-12-18T14:34:58.828Z",
   "produced_by": "scheduled-task",
   "reviewer": "daily-training-brief (autonomous 6 AM run)",
   "session_expected": "PushB",
-  "program_version": 30,
-  "brief": "Today is 17 December, 74 days from the show on 1 March. Tonight is Push B, six lifts and 17 sets. Legs A last night was all 23 sets: leg press 240 for 8 on all four at the new weight, calf press 320 for 12 on all four, and 80 for 10 on the crunch machine, heavier than the 75 I asked for. The one lift that fell short was leg extension, 165 for 13, 12 and 10 against 13 on all three, so that weight stays. No lift, set or weight in the program changes today. Warm up first and do not log warm-ups. Dumbbell shoulder press 50 for 11, three sets: you have been at 10 for three Push B nights, so the extra rep is the target of the night. Chest press 180 for 9, three sets. Dumbbell lateral raise 20 for 12, three sets. Reverse pec deck 112.5 for 12, three sets. Rope pushdown 57.5 for 10, three sets, starting at 57.5 this time. Overhead dumbbell triceps extension 60 for 12, two sets. After lifting, or on your next rest day, do your first 30 minutes of easy cardio and log it; none is logged yet. One thing to watch is how often you train. You did nine nights in the first ten days of December and then one every second day: 10, 12, 14 and 16 December. The plan is built for six nights a week, and every second day gives your muscles a bit under 60 percent of the planned sets. So train tonight if you can. If you log fewer than five nights from 17 to 23 December, I will rewrite the program for four nights a week, so every muscle still gets trained often enough. If you already know four nights is what fits, tell me in a workout note and I will do it sooner. Food is as I wrote yesterday: about 300 calories a day less than you normally eat, from carbs and fats, with about 200 g of protein, unless someone else sets your diet. Still missing: a morning weight each day, your daily steps, your division, and what you eat on a normal day. Without the weights I cannot tell on 30 December whether the food and cardio are enough. One change for that day (version 30): if you are losing too slowly, about 250 more calories a day come off and cardio goes to four, because a fourth cardio session alone would do very little. Nothing about food or cardio changes before then.",
+  "program_version": 31,
+  "brief": "Today is 18 December, 73 days from the show on 1 March. Nothing new has reached the app since Legs A on 16 December, so tonight is still Push B, six lifts and 17 sets, with the same numbers I set yesterday. If you trained Push B last night and the log has not synced yet, open the app so it uploads; tomorrow I will read it and move you on. One question first, because it decides the plan: which division are you entering? Write it in a workout note tonight. If it is Men's Physique, the legs are under board shorts, so I cut the two leg nights back and move that work to shoulders, back width and waist. If it is Classic Physique or Bodybuilding, the legs stay as they are and I add that division's mandatory poses to your daily posing. No lift, set or weight changes today. The one program change (version 31): from Monday 21 December, once a week at your morning weigh-in, measure your waist at the navel and put the number in a workout note, and take four photos (front relaxed, side, back relaxed, front with abs tight) in the same spot and light. The scale cannot tell me how much fat has to come off by 1 March; those can. Warm up first and do not log warm-ups. Dumbbell shoulder press 50 for 11, three sets: you have been at 10 for three Push B nights, so the extra rep is the target of the night. Chest press 180 for 9, three sets. Dumbbell lateral raise 20 for 12, three sets. Reverse pec deck 112.5 for 12, three sets. Rope pushdown 57.5 for 10, three sets, starting at 57.5 this time. Overhead dumbbell triceps extension 60 for 12, two sets. After lifting, or on your next rest day, do 30 minutes of easy cardio and log it; none is logged yet. How often you train is still what I am watching: since 10 December you have trained every second day, and nothing is logged for 17 December. So plainly: unless you log five of the next six nights, 18 to 23 December, I will rewrite the program for four nights a week on 23 December, so every muscle still gets trained often enough. That rewrite will put side raises on more of your nights, because side shoulders have been getting about 6 or 7 sets a week against the 9 planned. If you already know four nights is what fits, tell me in a workout note and I will do it sooner. Food is unchanged: about 300 calories a day less than you normally eat, from carbs and fats, with about 200 g of protein, unless someone else sets your diet. Still missing: a morning weight each day, your daily steps, your division, and what you eat on a normal day. On 30 December I check whether the food and cardio are working, and without morning weights that check will be rough.",
   "flags": [
     {
-      "kind": "result",
-      "note": "Legs A on 16 December: all 23 sets done, leg press 240 for 8 on all four. Only leg extension fell short, 13, 12 and 10 at 165."
+      "kind": "no-new-data",
+      "note": "Nothing has been logged since Legs A on 16 December, so tonight is Push B again with the same numbers as yesterday."
+    },
+    {
+      "kind": "question",
+      "note": "Which division are you entering? Tell me in a workout note: it decides how much leg work stays and which poses you practise."
     },
     {
       "kind": "program",
-      "note": "Program version 30: if fat loss is too slow on 30 December, food comes down further as well as a fourth cardio session. No lift or set changed."
+      "note": "Program version 31: from Monday 21 December, a weekly waist measurement and four photos at your morning weigh-in. No lift, set or weight changed."
     },
     {
       "kind": "watch",
-      "note": "You have trained every second day since 10 December. Fewer than five nights from 17 to 23 December and I rewrite the program for four nights a week."
+      "note": "Nothing is logged for 17 December. Unless you log five of the next six nights, 18 to 23 December, the program is rewritten for four nights a week on 23 December."
     },
     {
       "kind": "cardio",
@@ -39,8 +43,8 @@
   ],
   "review": {
     "block": {
-      "verdict": "prep week 2 of 5: strength is holding or climbing, so the lifts and sets stay; how often you train has slipped to every second day, and that is what I am watching this week",
-      "why": "Prep runs 9 December to 10 January, then a lighter week 11 to 17 January, prep again 18 January to 21 February, and the final week 22 February to 1 March. The lifting is working: on 16 December every Legs A set was done, with leg press up from 220 to 240 for 8 on all four and only leg extension short of the card. What has slipped is how often. You trained nine nights from 1 to 10 December, then 12, 14 and 16 December. The program has six days and assumes six nights a week; at one night every second day you would do about three and a half, a bit under 60 percent of the planned sets, and each muscle would wait about twelve days to see the same session again. One week of that costs little. A whole prep of it, on less food, risks muscle. So I give it one week: fewer than five nights logged from 17 to 23 December and I rewrite the program for four nights a week. I am not doing it today because the nights you do train are complete and three gaps of one day are not yet a pattern. Your last break was 18 to 22 November. If the main lifts lose reps at the same weight on two nights running, the January lighter week comes forward. Fat loss is still the weak side: 207 on the evening of 17 August against 202.2 on the evening of 10 December is about 0.3 lb a week, a rough figure because the scales may have differed, and I want 1 to 1.5. The food cut and the cardio started on 16 December and nothing is logged yet that could show whether they work. The first honest check is 30 December, when there can be two weeks of morning weights to compare. If loss is too slow then, food comes down by about 250 more calories a day and cardio goes to four.",
+      "verdict": "prep week 2 of 5, nothing new logged since 16 December: lifts, sets and tonight's numbers repeat; how often you train is still what I am watching this week",
+      "why": "Reviewed again this morning; no session, weigh-in, steps or cardio has been logged since Legs A on 16 December, so the evidence is the same as yesterday and so are the lift decisions. The one change is a weekly waist measurement and photos, because the scale alone cannot show how much has to come off by 1 March, and the division question moves to the front because it decides how the leg nights are spent. Prep runs 9 December to 10 January, then a lighter week 11 to 17 January, prep again 18 January to 21 February, and the final week 22 February to 1 March. The lifting is working: on 16 December every Legs A set was done, with leg press up from 220 to 240 for 8 on all four and only leg extension short of the card. What has slipped is how often. You trained nine nights from 1 to 10 December, then 12, 14 and 16 December. The program has six days and assumes six nights a week; at one night every second day you would do about three and a half, a bit under 60 percent of the planned sets, and each muscle would wait about twelve days to see the same session again. One week of that costs little. A whole prep of it, on less food, risks muscle. So I give it one week: fewer than five nights logged from 17 to 23 December and I rewrite the program for four nights a week. I am not doing it today because the nights you do train are complete and three gaps of one day are not yet a pattern. Your last break was 18 to 22 November. If the main lifts lose reps at the same weight on two nights running, the January lighter week comes forward. Fat loss is still the weak side: 207 on the evening of 17 August against 202.2 on the evening of 10 December is about 0.3 lb a week, a rough figure because the scales may have differed, and I want 1 to 1.5. The food cut and the cardio started on 16 December and nothing is logged yet that could show whether they work. The first honest check is 30 December, when there can be two weeks of morning weights to compare. If loss is too slow then, food comes down by about 250 more calories a day and cardio goes to four.",
       "evidence": [
         "2026-12-16:leg-press-low",
         "2026-12-16:leg-extension",
@@ -85,14 +89,14 @@
         "planned_weekly_sets": 10.5,
         "direct_weekly_sets": 9,
         "done_4wk_avg": 6.5,
-        "verdict": "hold the 9 direct sets on three days",
-        "why": "9 direct sets a week, 10.5 counting presses at half. The cable raise on 14 December was done in full, 12.5 for 11 on all three, after it moved up to third on Pull A. Tonight the dumbbell raise is 20 for 12 on three sets. The last three full weeks done were 8, 9.5 and 8.5 counted; the 8.5 includes two cable crossover sets from 8 December that the app counts as side-delt work (an app bug already filed).",
+        "verdict": "side shoulders are getting less than planned; on 23 December, whichever way the frequency call goes, side raises go onto more of the nights he actually trains",
+        "why": "9 direct sets a week are planned, 10.5 counting presses at half, but the 4-week average done is 6.5, and the last three full weeks were 8, 9.5 and 8.5 counted, the 8.5 including two cable crossover sets from 8 December the app counts as side-delt work (an app bug already filed). The shortfall is how often he trains: at one night every second day, three planned side-delt days come round about twice a week. Tonight the dumbbell raise is 20 for 12 on three sets. Side shoulders give width from the front on stage, so on 23 December, when I decide on four nights or six, I put side raises on more of the nights he trains rather than add sets to days he is not reaching.",
         "evidence": [
           "2026-12-14:cable-lateral-raise",
           "2026-12-12:db-lateral-raise",
           "2026-12-08:db-lateral-raise"
         ],
-        "acts": false
+        "acts": true
       },
       "rear-delts": {
         "planned_weekly_sets": 10,
@@ -680,37 +684,43 @@
       "weeks_out": 10,
       "bodyweight_last": "2026-12-12",
       "plan": "Training: the same six days, 17 to 23 sets a night; if you log fewer than five nights from 17 to 23 December, the program is rewritten for four nights a week. While you get leaner, holding a weight at the same reps is a win, and weight goes up only when every set reaches the top of its range. Calendar: prep to 10 January; a lighter week 11 to 17 January; prep 18 January to 21 February; the final week 22 February to 1 March, with its own lighter sessions written before it starts; recovery from 2 March. Fat loss, since 16 December: about 300 calories a day less than you normally eat, from carbs and fats, with about 200 g of protein, unless someone else sets your diet; 10,000 steps a day; and 30 minutes of easy cardio three times a week, after an upper-body night or on a rest day. A weigh-in every morning. On 30 December I compare your weights, mornings only with mornings, and gym weights only with gym weights from a similar time of day. Losing about 1 to 1.5 lb a week: nothing changes. Slower: about 250 more calories a day come off, again from carbs and fats, and cardio goes to four sessions. Too few weights to tell: cardio goes to four, and food stays as it is until I have a week of morning weights. Faster than 2 lb a week, or your main lifts drop: food goes back up. Posing: 10 minutes a day, with the mandatory poses added once I know your division.",
-      "next_step": "Enter a morning weight on the weigh station: today if you have not eaten or had anything to drink yet, otherwise tomorrow. Then your steps each day.",
+      "next_step": "Tell me your division in a workout note tonight. Then enter a morning weight on the weigh station each morning, and from Monday 21 December the weekly waist number and photos.",
       "data_missing": [
         "morning bodyweights (none logged; 202 on 8 December and 202.2 on 10 and 12 December were taken at the gym at different times of day)",
         "daily steps (none logged)",
         "your division",
         "what you eat on a normal day (never logged, so the 300 calories is a cut from an amount I do not know)",
         "whether someone else sets your diet",
-        "a weekly morning waist measurement (none yet)"
+        "a weekly waist measurement and photos (asked for from 21 December; none yet)"
       ]
     }
   },
   "answers": [],
   "changes_today": [
     {
-      "version": 30,
-      "date": "2026-12-17",
+      "version": 31,
+      "date": "2026-12-18",
       "kind": "conditioning",
       "before": {
-        "note": "Food, from 16 December: take about 300 calories a day off what you normally eat, from carbs and fats, and keep protein at about 200 g a day. If someone else sets your diet, follow them and tell me in a workout note. Cardio: three sessions a week. On 30 December I compare your weights, mornings only with mornings and gym nights only with gym nights. Losing about 1 to 1.5 lb a week: nothing changes. Slower, or no clear answer: cardio goes to four sessions. Faster than 2 lb a week, or your main lifts drop: food goes back up. Posing: 10 minutes every day in front of a mirror, barefoot. Front relaxed, quarter turn right, back relaxed, quarter turn left; hold each 20 seconds, breathing, abs drawn in. When you tell me your division I add its mandatory poses."
+        "weigh_in": "Every morning: after the bathroom, before you eat or drink, same scale, light clothes or none. Enter it on the weigh station here. One number a day; I read the 7-day average, not any single morning."
       },
       "after": {
-        "note": "Food, from 16 December: take about 300 calories a day off what you normally eat, from carbs and fats, and keep protein at about 200 g a day. If someone else sets your diet, follow them and tell me in a workout note. Cardio: three sessions a week. On 30 December I compare your weights, mornings only with mornings, and gym weights only with gym weights from a similar time of day. Losing about 1 to 1.5 lb a week: nothing changes. Slower: about 250 more calories a day come off, again from carbs and fats, and cardio goes to four sessions. Too few weights to tell: cardio goes to four, and food stays as it is until I have a week of morning weights. Faster than 2 lb a week, or your main lifts drop: food goes back up. Posing: 10 minutes every day in front of a mirror, barefoot. Front relaxed, quarter turn right, back relaxed, quarter turn left; hold each 20 seconds, breathing, abs drawn in. When you tell me your division I add its mandatory poses."
+        "weigh_in": "Every morning: after the bathroom, before you eat or drink, same scale, light clothes or none. Enter it on the weigh station here. One number a day; I read the 7-day average, not any single morning. Once a week, on Monday morning at the same weigh-in: measure your waist with a tape at the navel, relaxed, and put it in a workout note; and take four photos in the same spot and light, front relaxed, side, back relaxed, front with abs tight. Keep the photos yourself; the number goes in the note."
       },
-      "why": "What happens on 30 December if you are losing too slowly is now food first. Before, the only step was a fourth cardio session, and by my estimate that is worth under 0.1 lb a week, while the gap could be 0.7 lb or more. So if loss is slower than about 1 lb a week, about 250 more calories a day come off and cardio goes to four. If there are too few weights to tell, food stays where it is, because I will not cut further without knowing. Nothing changes in what you eat or do today.",
+      "why": "The scale alone cannot tell me how lean you are or how much has to come off by 1 March. A weekly waist number and four photos can, so from Monday 21 December I ask for both once a week. Nothing else about food, cardio or the lifts changes today.",
       "evidence": [
-        "2026-08-17:bodyweight",
-        "2026-12-10:bodyweight"
+        "2026-12-12:bodyweight"
       ]
     }
   ],
-  "deferred": [],
+  "deferred": [
+    {
+      "muscle": "side-delts",
+      "verdict": "side raises onto more of the nights he actually trains",
+      "until": "2026-12-23",
+      "why": "Decided together with the four-or-six-nights call on 23 December, so the sets land on nights he trains, not on days of a rotation he is not running."
+    }
+  ],
   "overrides": [
     {
       "exercise": "db-shoulder-press",
@@ -827,24 +837,52 @@
     "reviewer_ran": true,
     "findings": [
       {
-        "finding": "The review called every gym weight a night weight. The 12 December session ran from about 1 PM to 2 PM, 8 December started before 5 PM and 23 August ran mid-afternoon, so comparing 'gym nights with gym nights' on 30 December could mix a 1 PM weight with an 8 PM one.",
-        "disposition": "fixed",
-        "why": "Checked against the set times and it is right. The block now compares the two evening weights, 207 on 17 August and 202.2 on 10 December; the weights are described as taken at different times of day; the 30 December check compares gym weights only from a similar time of day; and the app's fixed night label is filed as a bug.",
+        "finding": "On 30 December, the too-few-weights branch only adds a fourth cardio session and holds food, so the deficit may not tighten until about 6 January.",
+        "disposition": "refuted",
+        "why": "I set that branch yesterday on purpose: no food cut on top of an unknown intake until there is a week of morning weights. Nothing new has been logged since, so there is no new fact to reverse it on. The gym weights of 8, 10 and 12 December (202 to 202.2) were all taken before the cut started on 16 December, so they cannot say whether the cut is working. If morning weights arrive, the slow branch already cuts food.",
         "evidence": [
-          "2026-12-12:bodyweight",
-          "2026-12-10:bodyweight",
-          "2026-12-08:bodyweight",
           "2026-08-17:bodyweight",
-          "2026-08-23:bodyweight"
+          "2026-12-08:bodyweight",
+          "2026-12-10:bodyweight",
+          "2026-12-12:bodyweight"
         ]
       },
       {
-        "finding": "If he is losing too slowly on 30 December, a fourth cardio session adds only about 0.07 lb a week by the trainer's own estimate, against a likely shortfall of 0.7 lb or more.",
+        "finding": "Nothing in the plan asks for progress photos or a waist measurement, so there is no way to judge how much fat has to come off by 1 March.",
         "disposition": "fixed",
-        "why": "Agreed. Version 30 makes food the main step if loss is slow: about 250 more calories a day off, with the fourth cardio session on top. If there are too few weights to tell, food stays where it is until there is a week of morning weights, and cardio goes to four meanwhile.",
+        "why": "Program v31 adds a weekly waist measurement and four photos at the Monday morning weigh-in, starting 21 December.",
         "evidence": [
-          "2026-08-17:bodyweight",
-          "2026-12-10:bodyweight"
+          "2026-12-12:bodyweight"
+        ]
+      },
+      {
+        "finding": "The brief kept the test as fewer than five nights from 17 to 23 December without saying 17 December passed unlogged, so the bar is now five of the next six nights.",
+        "disposition": "fixed",
+        "why": "The brief and the flag now say plainly that nothing is logged for 17 December and that he needs five of the next six nights, 18 to 23 December, or the four-night program comes on 23 December. I am not writing it today: yesterday I gave him a week, and logs sometimes reach the repo a day late, so one empty day is not yet a new fact.",
+        "evidence": [
+          "2026-12-10:leg-press-low",
+          "2026-12-12:smith-incline-press",
+          "2026-12-14:deadlift",
+          "2026-12-16:leg-press-low"
+        ]
+      },
+      {
+        "finding": "Side delts were held at 9 direct sets while the 4-week average done is 6.5, short on the muscle that gives width on stage.",
+        "disposition": "fixed",
+        "why": "The side-delt verdict now acts: side raises go onto more of the nights he actually trains, decided on 23 December with the frequency call, and that is in deferred[] with the date.",
+        "evidence": [
+          "2026-12-08:db-lateral-raise",
+          "2026-12-12:db-lateral-raise",
+          "2026-12-14:cable-lateral-raise"
+        ]
+      },
+      {
+        "finding": "His division is still unknown and treated as a background gap, though it decides whether two leg nights of 23 sets are worth their recovery cost.",
+        "disposition": "fixed",
+        "why": "The division is now the first question in the brief and a flag, with what changes for each answer. I do not cut the leg nights before he answers: he has never said Men's Physique, and cutting legs on a guess would cost him if he is in Classic or Bodybuilding.",
+        "evidence": [
+          "2026-12-16:leg-press-low",
+          "2026-12-10:leg-press-low"
         ]
       }
     ]
