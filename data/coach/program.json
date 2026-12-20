@@ -1,11 +1,11 @@
 {
-  "version": 31,
-  "date": "2026-12-18",
+  "version": 32,
+  "date": "2026-12-20",
   "written_by": "daily-training-brief",
   "note": "v1 is the snapshot of plan.json with every decision the athlete accepted through 2026-10-13. From here the daily review owns this file.",
   "sessions": {
-    "PushA": {
-      "name": "Push A",
+    "UpperA": {
+      "name": "Upper A",
       "exercises": [
         {
           "id": "smith-incline-press",
@@ -13,70 +13,10 @@
           "repMin": 6,
           "repMax": 8,
           "rest": 180,
-          "seed": 170
-        },
-        {
-          "id": "db-lateral-raise",
-          "sets": 3,
-          "repMin": 12,
-          "repMax": 15,
-          "rest": 75,
-          "seed": 12.5
-        },
-        {
-          "id": "machine-chest-press",
-          "sets": 3,
-          "repMin": 10,
-          "repMax": 12,
-          "rest": 120,
-          "seed": 150
-        },
-        {
-          "id": "cable-crossover-low-high",
-          "sets": 3,
-          "repMin": 12,
-          "repMax": 15,
-          "rest": 75,
-          "seed": 15.5
-        },
-        {
-          "id": "chest-dip",
-          "sets": 3,
-          "repMin": 12,
-          "repMax": 15,
-          "rest": 90,
-          "seed": 0
-        },
-        {
-          "id": "cable-overhead-rope-extension",
-          "sets": 2,
-          "repMin": 10,
-          "repMax": 12,
-          "rest": 75,
-          "seed": 45,
-          "seedNote": "Rope on a cable, back to the stack, rope behind your head. 45 starts just under the 47.5 you did for 10 on this overhead extension at this gym on 31 October, because it comes after the presses and dips: pick the weight where 10 is hard."
-        },
-        {
-          "id": "plate-neck-flexion",
-          "sets": 2,
-          "repMin": 10,
-          "repMax": 12,
-          "rest": 60,
-          "seed": 12.5
-        }
-      ]
-    },
-    "PullA": {
-      "name": "Pull A",
-      "exercises": [
-        {
-          "id": "deadlift",
-          "sets": 4,
-          "repMin": 5,
-          "repMax": 6,
-          "rest": 240,
-          "seed": 255,
-          "seedNote": "Seed = top set"
+          "seed": 170,
+          "alternates": [
+            "incline-db-press"
+          ]
         },
         {
           "id": "lat-pulldown-wide",
@@ -87,20 +27,39 @@
           "seedNote": "Verify in week 1 — logs conflict: 150 vs 90"
         },
         {
-          "id": "cable-lateral-raise",
+          "id": "db-lateral-raise",
           "sets": 3,
           "repMin": 12,
           "repMax": 15,
-          "rest": 60,
-          "seed": 10
+          "rest": 75,
+          "seed": 12.5
         },
         {
           "id": "seated-cable-row-wide",
-          "sets": 4,
+          "sets": 3,
           "repMin": 10,
           "repMax": 12,
           "rest": 120,
-          "seed": 97.5
+          "seed": 97.5,
+          "alternates": [
+            "smith-bent-over-row"
+          ]
+        },
+        {
+          "id": "cable-crossover-low-high",
+          "sets": 3,
+          "repMin": 12,
+          "repMax": 15,
+          "rest": 75,
+          "seed": 15.5
+        },
+        {
+          "id": "reverse-pec-deck",
+          "sets": 2,
+          "repMin": 12,
+          "repMax": 15,
+          "rest": 75,
+          "seed": 82.5
         },
         {
           "id": "db-curl",
@@ -108,11 +67,144 @@
           "repMin": 8,
           "repMax": 10,
           "rest": 75,
-          "seed": 30
+          "seed": 30,
+          "superset": "arms",
+          "note": "Pair with the overhead triceps extension: one set of curls, one set of extensions, then rest."
+        },
+        {
+          "id": "db-overhead-triceps-extension",
+          "sets": 3,
+          "repMin": 10,
+          "repMax": 12,
+          "rest": 75,
+          "seed": 50,
+          "seedNote": "One dumbbell held in both hands, lowered behind your head. Start at 50.",
+          "superset": "arms"
+        }
+      ]
+    },
+    "LegsB": {
+      "name": "Legs B",
+      "exercises": [
+        {
+          "id": "barbell-rdl",
+          "sets": 3,
+          "repMin": 8,
+          "repMax": 10,
+          "rest": 180,
+          "seed": 180
+        },
+        {
+          "id": "leg-press-low",
+          "sets": 3,
+          "repMin": 10,
+          "repMax": 12,
+          "rest": 180,
+          "seed": 190
+        },
+        {
+          "id": "leg-curl",
+          "sets": 3,
+          "repMin": 10,
+          "repMax": 12,
+          "rest": 90,
+          "seed": 135
+        },
+        {
+          "id": "standing-calf-raise",
+          "sets": 4,
+          "repMin": 12,
+          "repMax": 15,
+          "rest": 75,
+          "seed": 280
+        },
+        {
+          "id": "ab-wheel-rollout",
+          "sets": 3,
+          "repMin": 8,
+          "repMax": 12,
+          "rest": 60
+        },
+        {
+          "id": "db-shrug",
+          "sets": 3,
+          "repMin": 12,
+          "repMax": 20,
+          "rest": 75,
+          "seed": 60
+        },
+        {
+          "id": "plate-neck-extension",
+          "sets": 2,
+          "repMin": 15,
+          "repMax": 20,
+          "rest": 60,
+          "seed": 10
+        }
+      ]
+    },
+    "UpperB": {
+      "name": "Upper B",
+      "exercises": [
+        {
+          "id": "db-shoulder-press",
+          "sets": 3,
+          "repMin": 8,
+          "repMax": 12,
+          "rest": 180,
+          "seedNote": "Swapped in for Smith Overhead Press — set your working weight"
+        },
+        {
+          "id": "machine-chest-press",
+          "sets": 4,
+          "repMin": 8,
+          "repMax": 10,
+          "rest": 120,
+          "seed": 142.5
+        },
+        {
+          "id": "chest-supported-db-row",
+          "sets": 3,
+          "repMin": 8,
+          "repMax": 12,
+          "rest": 150,
+          "seed": 50
+        },
+        {
+          "id": "lat-pulldown-close",
+          "sets": 3,
+          "repMin": 8,
+          "repMax": 10,
+          "rest": 120,
+          "seed": 120
+        },
+        {
+          "id": "db-lateral-raise",
+          "sets": 3,
+          "repMin": 12,
+          "repMax": 15,
+          "rest": 75,
+          "seed": 15
+        },
+        {
+          "id": "reverse-pec-deck",
+          "sets": 3,
+          "repMin": 12,
+          "repMax": 15,
+          "rest": 75,
+          "seed": 82.5
+        },
+        {
+          "id": "rope-pushdown",
+          "sets": 3,
+          "repMin": 10,
+          "repMax": 12,
+          "rest": 75,
+          "seed": 47.5
         },
         {
           "id": "cable-hammer-curl",
-          "sets": 3,
+          "sets": 2,
           "repMin": 10,
           "repMax": 12,
           "rest": 75,
@@ -148,200 +240,14 @@
           "seed": 30
         },
         {
-          "id": "leg-curl",
-          "sets": 3,
-          "repMin": 10,
-          "repMax": 12,
-          "rest": 90,
-          "seed": 135
-        },
-        {
-          "id": "leg-extension",
+          "id": "cable-lateral-raise",
           "sets": 3,
           "repMin": 12,
           "repMax": 15,
-          "rest": 90,
-          "seed": 142.5
-        },
-        {
-          "id": "hip-adductor",
-          "sets": 2,
-          "repMin": 12,
-          "repMax": 15,
-          "rest": 75,
-          "superset": "hips",
-          "seed": 82.5
-        },
-        {
-          "id": "hip-abductor",
-          "sets": 2,
-          "repMin": 12,
-          "repMax": 15,
-          "rest": 75,
-          "superset": "hips",
-          "seed": 127.5
-        },
-        {
-          "id": "ab-crunch-machine",
-          "sets": 3,
-          "repMin": 10,
-          "repMax": 12,
-          "rest": 60,
-          "seed": 65
-        }
-      ]
-    },
-    "PushB": {
-      "name": "Push B",
-      "exercises": [
-        {
-          "id": "db-shoulder-press",
-          "sets": 3,
-          "repMin": 8,
-          "repMax": 12,
-          "rest": 180,
-          "seedNote": "Swapped in for Smith Overhead Press — set your working weight"
-        },
-        {
-          "id": "machine-chest-press",
-          "sets": 3,
-          "repMin": 8,
-          "repMax": 10,
-          "rest": 120,
-          "seed": 142.5
-        },
-        {
-          "id": "db-lateral-raise",
-          "sets": 3,
-          "repMin": 12,
-          "repMax": 15,
-          "rest": 75,
-          "seed": 15
-        },
-        {
-          "id": "reverse-pec-deck",
-          "sets": 3,
-          "repMin": 12,
-          "repMax": 15,
-          "rest": 75,
-          "seed": 82.5
-        },
-        {
-          "id": "rope-pushdown",
-          "sets": 3,
-          "repMin": 10,
-          "repMax": 12,
-          "rest": 75,
-          "seed": 47.5
-        },
-        {
-          "id": "db-overhead-triceps-extension",
-          "sets": 2,
-          "repMin": 10,
-          "repMax": 12,
-          "rest": 75,
-          "seed": 50,
-          "seedNote": "One dumbbell held in both hands, lowered behind your head. Start at 50."
-        }
-      ]
-    },
-    "PullB": {
-      "name": "Pull B",
-      "exercises": [
-        {
-          "id": "chest-supported-db-row",
-          "sets": 3,
-          "repMin": 8,
-          "repMax": 12,
-          "rest": 150,
-          "seed": 50
-        },
-        {
-          "id": "lat-pulldown-close",
-          "sets": 3,
-          "repMin": 8,
-          "repMax": 10,
-          "rest": 120,
-          "seed": 120
-        },
-        {
-          "id": "straight-arm-pulldown",
-          "sets": 3,
-          "repMin": 10,
-          "repMax": 12,
-          "rest": 75,
-          "seed": 37.5
-        },
-        {
-          "id": "db-shrug",
-          "sets": 3,
-          "repMin": 12,
-          "repMax": 20,
-          "rest": 75,
-          "seed": 60
-        },
-        {
-          "id": "plate-neck-extension",
-          "sets": 2,
-          "repMin": 15,
-          "repMax": 20,
           "rest": 60,
           "seed": 10
         },
         {
-          "id": "incline-db-curl",
-          "sets": 2,
-          "repMin": 8,
-          "repMax": 10,
-          "rest": 75,
-          "seed": 20
-        },
-        {
-          "id": "cable-reverse-curl",
-          "sets": 2,
-          "repMin": 10,
-          "repMax": 12,
-          "rest": 75,
-          "seed": 32.5
-        },
-        {
-          "id": "face-pulls",
-          "sets": 2,
-          "repMin": 12,
-          "repMax": 15,
-          "rest": 60,
-          "seed": 27.5
-        }
-      ]
-    },
-    "LegsB": {
-      "name": "Legs B",
-      "exercises": [
-        {
-          "id": "barbell-rdl",
-          "sets": 3,
-          "repMin": 8,
-          "repMax": 10,
-          "rest": 180,
-          "seed": 180
-        },
-        {
-          "id": "leg-extension",
-          "sets": 4,
-          "repMin": 10,
-          "repMax": 12,
-          "rest": 90,
-          "seed": 150
-        },
-        {
-          "id": "leg-press-low",
-          "sets": 4,
-          "repMin": 10,
-          "repMax": 12,
-          "rest": 180,
-          "seed": 190
-        },
-        {
           "id": "leg-curl",
           "sets": 3,
           "repMin": 10,
@@ -350,35 +256,28 @@
           "seed": 135
         },
         {
-          "id": "standing-calf-raise",
+          "id": "leg-extension",
           "sets": 3,
           "repMin": 12,
           "repMax": 15,
-          "rest": 75,
-          "seed": 280
-        },
-        {
-          "id": "single-leg-calf-raise",
-          "sets": 2,
-          "repMin": 12,
-          "repMax": 15,
-          "rest": 60,
-          "seed": 30
-        },
-        {
-          "id": "ab-wheel-rollout",
-          "sets": 2,
-          "repMin": 8,
-          "repMax": 12,
-          "rest": 60
+          "rest": 90,
+          "seed": 142.5
         },
         {
           "id": "ab-crunch-machine",
-          "sets": 2,
+          "sets": 3,
           "repMin": 10,
           "repMax": 12,
           "rest": 60,
           "seed": 65
+        },
+        {
+          "id": "plate-neck-flexion",
+          "sets": 2,
+          "repMin": 10,
+          "repMax": 12,
+          "rest": 60,
+          "seed": 12.5
         }
       ]
     }
@@ -479,59 +378,59 @@
   },
   "targets": {
     "chest": {
-      "min": 12,
-      "max": 20
+      "min": 10,
+      "max": 16
     },
     "front-delts": {
       "min": 6,
-      "max": 16
+      "max": 14
     },
     "side-delts": {
-      "min": 10,
-      "max": 20
+      "min": 9,
+      "max": 16
     },
     "rear-delts": {
       "min": 6,
       "max": 14
     },
     "lats": {
-      "min": 12,
-      "max": 20
+      "min": 10,
+      "max": 18
     },
     "upper-back": {
-      "min": 10,
-      "max": 20
-    },
-    "traps": {
-      "min": 4,
-      "max": 10
-    },
-    "lower-back": {
-      "min": 2,
-      "max": 8
-    },
-    "biceps": {
-      "min": 10,
-      "max": 20
-    },
-    "triceps": {
-      "min": 10,
-      "max": 20
-    },
-    "forearms": {
-      "min": 4,
-      "max": 10
-    },
-    "quads": {
-      "min": 12,
-      "max": 20
-    },
-    "hamstrings": {
       "min": 8,
       "max": 16
     },
+    "traps": {
+      "min": 2,
+      "max": 8
+    },
+    "lower-back": {
+      "min": 1,
+      "max": 6
+    },
+    "biceps": {
+      "min": 8,
+      "max": 16
+    },
+    "triceps": {
+      "min": 8,
+      "max": 16
+    },
+    "forearms": {
+      "min": 3,
+      "max": 10
+    },
+    "quads": {
+      "min": 10,
+      "max": 18
+    },
+    "hamstrings": {
+      "min": 8,
+      "max": 14
+    },
     "glutes": {
-      "min": 6,
+      "min": 5,
       "max": 14
     },
     "adductors": {
@@ -539,12 +438,12 @@
       "max": 8
     },
     "abductors": {
-      "min": 2,
-      "max": 6
+      "min": 0,
+      "max": 4
     },
     "calves": {
       "min": 8,
-      "max": 16
+      "max": 14
     },
     "abs": {
       "min": 4,
@@ -552,7 +451,7 @@
     },
     "neck": {
       "min": 4,
-      "max": 12
+      "max": 8
     }
   },
   "changes": [
@@ -3483,6 +3382,689 @@
       "evidence": [
         "2026-12-12:bodyweight"
       ]
+    },
+    {
+      "version": 32,
+      "date": "2026-12-20",
+      "kind": "rotation",
+      "before": {
+        "rotation": [
+          "PushA",
+          "PullA",
+          "LegsA",
+          "PushB",
+          "PullB",
+          "LegsB"
+        ],
+        "sessions_per_week": 6
+      },
+      "after": {
+        "rotation": [
+          "UpperA",
+          "LegsB",
+          "UpperB",
+          "LegsA"
+        ],
+        "sessions_per_week": 4
+      },
+      "why": "The program is now four nights: Upper A, Legs B, Upper B, Legs A, in that order, on whichever days you get to the gym. I said I would do this if you logged fewer than five nights from 17 to 23 December. None is logged for 17, 18 or 19 December, which leaves only four nights before the 23rd ends, so there is no reason to wait for it. You were doing five or six nights a week from 23 November to 12 December, then every second day, then three days with nothing. Over the whole stretch from 13 July to 19 December, travel included, it comes to 4.0 nights a week. A six-day plan only works when you get five or six nights; when you do not, each muscle waits too long for its next turn. On four, chest, back, shoulders, arms and legs all get trained twice a week. If you train a fifth or sixth night, just go on to the next day in the order; if you log five or more nights two weeks running, I add sets back.",
+      "evidence": [
+        "2026-12-10:leg-press-low",
+        "2026-12-12:smith-incline-press",
+        "2026-12-14:deadlift",
+        "2026-12-16:leg-press-low"
+      ]
+    },
+    {
+      "version": 32,
+      "date": "2026-12-20",
+      "session": "UpperA",
+      "kind": "New day: Upper A",
+      "before": null,
+      "after": {
+        "exercises": [
+          {
+            "id": "smith-incline-press",
+            "sets": 4
+          },
+          {
+            "id": "lat-pulldown-wide",
+            "sets": 3
+          },
+          {
+            "id": "db-lateral-raise",
+            "sets": 3
+          },
+          {
+            "id": "seated-cable-row-wide",
+            "sets": 3
+          },
+          {
+            "id": "cable-crossover-low-high",
+            "sets": 3
+          },
+          {
+            "id": "reverse-pec-deck",
+            "sets": 2
+          },
+          {
+            "id": "db-curl",
+            "sets": 3
+          },
+          {
+            "id": "db-overhead-triceps-extension",
+            "sets": 3
+          }
+        ]
+      },
+      "why": "Upper A is new: 24 sets of chest, back, side shoulders, rear shoulders and arms. It takes the best lifts from Push A and Pull A, plus the rear pec deck and overhead dumbbell extension from Push B. The curls and the triceps extension are paired, so the night should run about an hour, a little more the first time. If the Smith or the cable row is taken, the card offers a swap.",
+      "evidence": [
+        "2026-12-12:smith-incline-press",
+        "2026-12-14:lat-pulldown-wide",
+        "2026-11-28:seated-cable-row-wide"
+      ]
+    },
+    {
+      "version": 32,
+      "date": "2026-12-20",
+      "session": "UpperB",
+      "kind": "New day: Upper B",
+      "before": null,
+      "after": {
+        "exercises": [
+          {
+            "id": "db-shoulder-press",
+            "sets": 3
+          },
+          {
+            "id": "machine-chest-press",
+            "sets": 4
+          },
+          {
+            "id": "chest-supported-db-row",
+            "sets": 3
+          },
+          {
+            "id": "lat-pulldown-close",
+            "sets": 3
+          },
+          {
+            "id": "db-lateral-raise",
+            "sets": 3
+          },
+          {
+            "id": "reverse-pec-deck",
+            "sets": 3
+          },
+          {
+            "id": "rope-pushdown",
+            "sets": 3
+          },
+          {
+            "id": "cable-hammer-curl",
+            "sets": 2
+          }
+        ]
+      },
+      "why": "Upper B is new: 24 sets. Shoulder press, chest press, chest-supported row, close pulldown, side raises, rear pec deck, rope pushdown and hammer curl, taken from Push B, Pull B and Pull A. Chest press goes to four sets, because it is now the main chest lift of the night.",
+      "evidence": [
+        "2026-12-08:machine-chest-press",
+        "2026-12-09:chest-supported-db-row"
+      ]
+    },
+    {
+      "version": 32,
+      "date": "2026-12-20",
+      "session": "PushA",
+      "kind": "Day dropped: Push A",
+      "before": {
+        "exercises": [
+          {
+            "id": "smith-incline-press",
+            "sets": 4
+          },
+          {
+            "id": "db-lateral-raise",
+            "sets": 3
+          },
+          {
+            "id": "machine-chest-press",
+            "sets": 3
+          },
+          {
+            "id": "cable-crossover-low-high",
+            "sets": 3
+          },
+          {
+            "id": "chest-dip",
+            "sets": 3
+          },
+          {
+            "id": "cable-overhead-rope-extension",
+            "sets": 2
+          },
+          {
+            "id": "plate-neck-flexion",
+            "sets": 2
+          }
+        ]
+      },
+      "after": null,
+      "why": "Push A is gone as its own day. Its incline press, side raise and crossover move to Upper A; neck flexion moves to Legs A. Dips and the overhead rope extension come out, because the presses and the other triceps lifts cover them.",
+      "evidence": [
+        "2026-12-12:chest-dip",
+        "2026-12-12:cable-overhead-rope-extension"
+      ]
+    },
+    {
+      "version": 32,
+      "date": "2026-12-20",
+      "session": "PullA",
+      "kind": "Day dropped: Pull A",
+      "before": {
+        "exercises": [
+          {
+            "id": "deadlift",
+            "sets": 4
+          },
+          {
+            "id": "lat-pulldown-wide",
+            "sets": 3
+          },
+          {
+            "id": "cable-lateral-raise",
+            "sets": 3
+          },
+          {
+            "id": "seated-cable-row-wide",
+            "sets": 4
+          },
+          {
+            "id": "db-curl",
+            "sets": 3
+          },
+          {
+            "id": "cable-hammer-curl",
+            "sets": 3
+          }
+        ]
+      },
+      "after": null,
+      "why": "Pull A is gone as its own day. The wide pulldown, cable row and dumbbell curl move to Upper A, the hammer curl to Upper B, the cable side raise to Legs A. The deadlift comes out until after the show: you are eating less, it is the most tiring lift you do, and the Romanian deadlift, the rows and the split squat train the same muscles for less. It is not out because you were doing it badly; 250 for 5 on all four sets on 14 December was solid.",
+      "evidence": [
+        "2026-12-14:deadlift",
+        "2026-12-10:barbell-rdl"
+      ]
+    },
+    {
+      "version": 32,
+      "date": "2026-12-20",
+      "session": "PushB",
+      "kind": "Day dropped: Push B",
+      "before": {
+        "exercises": [
+          {
+            "id": "db-shoulder-press",
+            "sets": 3
+          },
+          {
+            "id": "machine-chest-press",
+            "sets": 3
+          },
+          {
+            "id": "db-lateral-raise",
+            "sets": 3
+          },
+          {
+            "id": "reverse-pec-deck",
+            "sets": 3
+          },
+          {
+            "id": "rope-pushdown",
+            "sets": 3
+          },
+          {
+            "id": "db-overhead-triceps-extension",
+            "sets": 2
+          }
+        ]
+      },
+      "after": null,
+      "why": "Push B is gone as its own day. Its chest press, shoulder press, side raise, rear pec deck and rope pushdown are now Upper B; the overhead dumbbell extension moves to Upper A.",
+      "evidence": [
+        "2026-12-08:machine-chest-press"
+      ]
+    },
+    {
+      "version": 32,
+      "date": "2026-12-20",
+      "session": "PullB",
+      "kind": "Day dropped: Pull B",
+      "before": {
+        "exercises": [
+          {
+            "id": "chest-supported-db-row",
+            "sets": 3
+          },
+          {
+            "id": "lat-pulldown-close",
+            "sets": 3
+          },
+          {
+            "id": "straight-arm-pulldown",
+            "sets": 3
+          },
+          {
+            "id": "db-shrug",
+            "sets": 3
+          },
+          {
+            "id": "plate-neck-extension",
+            "sets": 2
+          },
+          {
+            "id": "incline-db-curl",
+            "sets": 2
+          },
+          {
+            "id": "cable-reverse-curl",
+            "sets": 2
+          },
+          {
+            "id": "face-pulls",
+            "sets": 2
+          }
+        ]
+      },
+      "after": null,
+      "why": "Pull B is gone as its own day. The chest-supported row and close pulldown move to Upper B and the shrugs and neck extension to Legs B. The straight-arm pulldown, incline curl, reverse curl and face pulls come out: with four nights the sets go to the bigger lifts, which work the same muscles.",
+      "evidence": [
+        "2026-12-09:db-shrug",
+        "2026-12-09:straight-arm-pulldown",
+        "2026-12-09:face-pulls"
+      ]
+    },
+    {
+      "version": 32,
+      "date": "2026-12-20",
+      "session": "LegsA",
+      "exercise": "cable-lateral-raise",
+      "kind": "add",
+      "before": null,
+      "after": {
+        "id": "cable-lateral-raise",
+        "sets": 3,
+        "repMin": 12,
+        "repMax": 15
+      },
+      "why": "Three sets of cable side raises go into Legs A. With the raises on Upper A and Upper B that makes 9 direct sets for the side shoulders on three of your four nights. This is deliberate: you have been doing fewer than planned, and they give you width on stage. It sits fourth so that your legs rest while you do it.",
+      "evidence": [
+        "2026-12-14:cable-lateral-raise",
+        "2026-12-12:db-lateral-raise"
+      ]
+    },
+    {
+      "version": 32,
+      "date": "2026-12-20",
+      "session": "LegsA",
+      "exercise": "plate-neck-flexion",
+      "kind": "add",
+      "before": null,
+      "after": {
+        "id": "plate-neck-flexion",
+        "sets": 2,
+        "repMin": 10,
+        "repMax": 12
+      },
+      "why": "Neck flexion moves here from Push A, same two sets of 10 to 12, so the upper nights stay at 24 sets.",
+      "evidence": [
+        "2026-12-12:plate-neck-flexion"
+      ]
+    },
+    {
+      "version": 32,
+      "date": "2026-12-20",
+      "session": "LegsA",
+      "exercise": "hip-adductor",
+      "kind": "remove",
+      "before": {
+        "sets": 2
+      },
+      "after": null,
+      "why": "The inner-thigh machine comes off Legs A to make room. The leg press already works that muscle on both leg nights.",
+      "evidence": [
+        "2026-12-16:hip-adductor"
+      ]
+    },
+    {
+      "version": 32,
+      "date": "2026-12-20",
+      "session": "LegsA",
+      "exercise": "hip-abductor",
+      "kind": "remove",
+      "before": {
+        "sets": 2
+      },
+      "after": null,
+      "why": "The outer-hip machine comes off Legs A to make room. It is the smallest return of anything on the leg nights; the split squat makes the same muscle steady you.",
+      "evidence": [
+        "2026-12-16:hip-abductor"
+      ]
+    },
+    {
+      "version": 32,
+      "date": "2026-12-20",
+      "session": "LegsB",
+      "exercise": "leg-extension",
+      "kind": "remove",
+      "before": {
+        "sets": 4
+      },
+      "after": null,
+      "why": "Leg extension comes off Legs B and stays on Legs A. Your quads then get 12 direct sets a week, close to the 10.8 you have averaged, so leg work does not take over the four nights before I know your division.",
+      "evidence": [
+        "2026-12-10:leg-extension"
+      ]
+    },
+    {
+      "version": 32,
+      "date": "2026-12-20",
+      "session": "LegsB",
+      "exercise": "leg-press-low",
+      "kind": "sets",
+      "before": {
+        "sets": 4
+      },
+      "after": {
+        "sets": 3
+      },
+      "why": "The Legs B leg press goes from four sets to three, which is what you did on 10 December.",
+      "evidence": [
+        "2026-12-10:leg-press-low"
+      ]
+    },
+    {
+      "version": 32,
+      "date": "2026-12-20",
+      "session": "LegsB",
+      "exercise": "standing-calf-raise",
+      "kind": "sets",
+      "before": {
+        "sets": 3
+      },
+      "after": {
+        "sets": 4
+      },
+      "why": "The calf press goes from three sets to four and the single-leg calf raise comes out: one calf lift a night, four sets, on both leg nights.",
+      "evidence": [
+        "2026-12-10:standing-calf-raise",
+        "2026-12-03:note"
+      ]
+    },
+    {
+      "version": 32,
+      "date": "2026-12-20",
+      "session": "LegsB",
+      "exercise": "single-leg-calf-raise",
+      "kind": "remove",
+      "before": {
+        "sets": 2
+      },
+      "after": null,
+      "why": "The single-leg calf raise comes out. You asked on 3 December whether five calf sets in a night was deliberate; it is now four, all on the calf press, where you can load it properly.",
+      "evidence": [
+        "2026-12-03:note",
+        "2026-12-10:single-leg-calf-raise"
+      ]
+    },
+    {
+      "version": 32,
+      "date": "2026-12-20",
+      "session": "LegsB",
+      "exercise": "ab-wheel-rollout",
+      "kind": "sets",
+      "before": {
+        "sets": 2
+      },
+      "after": {
+        "sets": 3
+      },
+      "why": "The ab wheel goes from two sets to three and becomes the only ab lift on Legs B. The crunch machine stays on Legs A.",
+      "evidence": [
+        "2026-12-10:ab-wheel-rollout"
+      ]
+    },
+    {
+      "version": 32,
+      "date": "2026-12-20",
+      "session": "LegsB",
+      "exercise": "ab-crunch-machine",
+      "kind": "remove",
+      "before": {
+        "sets": 2
+      },
+      "after": null,
+      "why": "The crunch machine comes off Legs B; the ab wheel takes the third set there. Legs A keeps three sets of crunches.",
+      "evidence": [
+        "2026-12-10:ab-crunch-machine"
+      ]
+    },
+    {
+      "version": 32,
+      "date": "2026-12-20",
+      "session": "LegsB",
+      "exercise": "plate-neck-extension",
+      "kind": "add",
+      "before": null,
+      "after": {
+        "id": "plate-neck-extension",
+        "sets": 2,
+        "repMin": 15,
+        "repMax": 20
+      },
+      "why": "Neck extension moves here from Pull B, same two sets of 15 to 20, so the upper nights stay at 24 sets.",
+      "evidence": [
+        "2026-12-09:plate-neck-extension"
+      ]
+    },
+    {
+      "version": 32,
+      "date": "2026-12-20",
+      "session": "LegsB",
+      "exercise": "db-shrug",
+      "kind": "add",
+      "before": null,
+      "after": {
+        "id": "db-shrug",
+        "sets": 3,
+        "repMin": 12,
+        "repMax": 20
+      },
+      "why": "Shrugs move here from Pull B, same three sets. With the deadlift out they are the main work your traps get.",
+      "evidence": [
+        "2026-12-09:db-shrug"
+      ]
+    },
+    {
+      "version": 32,
+      "date": "2026-12-20",
+      "kind": "conditioning",
+      "before": {
+        "weigh_in": "Every morning: after the bathroom, before you eat or drink, same scale, light clothes or none. Enter it on the weigh station here. One number a day; I read the 7-day average, not any single morning. Once a week, on Monday morning at the same weigh-in: measure your waist with a tape at the navel, relaxed, and put it in a workout note; and take four photos in the same spot and light, front relaxed, side, back relaxed, front with abs tight. Keep the photos yourself; the number goes in the note.",
+        "note": "Food, from 16 December: take about 300 calories a day off what you normally eat, from carbs and fats, and keep protein at about 200 g a day. If someone else sets your diet, follow them and tell me in a workout note. Cardio: three sessions a week. On 30 December I compare your weights, mornings only with mornings, and gym weights only with gym weights from a similar time of day. Losing about 1 to 1.5 lb a week: nothing changes. Slower: about 250 more calories a day come off, again from carbs and fats, and cardio goes to four sessions. Too few weights to tell: cardio goes to four, and food stays as it is until I have a week of morning weights. Faster than 2 lb a week, or your main lifts drop: food goes back up. Posing: 10 minutes every day in front of a mirror, barefoot. Front relaxed, quarter turn right, back relaxed, quarter turn left; hold each 20 seconds, breathing, abs drawn in. When you tell me your division I add its mandatory poses."
+      },
+      "after": {
+        "weigh_in": "Every morning: after the bathroom, before you eat or drink, same scale, light clothes or none. Enter it on the weigh station here. If you miss the morning, enter your weight with your workout at the gym instead. One number a day; I read the 7-day average, not any single morning. Once a week, on Monday morning at the same weigh-in: measure your waist with a tape at the navel, relaxed, and put it in a workout note; and take four photos in the same spot and light, front relaxed, side, back relaxed, front with abs tight. Keep the photos yourself; the number goes in the note.",
+        "note": "Food, from 16 December: take about 300 calories a day off what you normally eat, from carbs and fats, and keep protein at about 200 g a day. If someone else sets your diet, follow them and tell me in a workout note. Cardio: three sessions a week. On 30 December I compare your weights, mornings only with mornings, and gym weights only with gym weights from a similar time of day. Losing about 1 to 1.5 lb a week: nothing changes. Slower: about 250 more calories a day come off, again from carbs and fats, and cardio goes to four sessions. Too few weights to tell: I go by your waist. If it has not come down between 21 and 28 December, I treat it as too slow. If there is no waist number either, steps go to 12,000 a day and cardio to four sessions, and food stays as it is. Faster than 2 lb a week, or your main lifts drop: food goes back up. Posing: 10 minutes every day in front of a mirror, barefoot. Front relaxed, quarter turn right, back relaxed, quarter turn left; hold each 20 seconds, breathing, abs drawn in. When you tell me your division I add its mandatory poses."
+      },
+      "why": "Two changes so that the 30 December check can work. If you miss the morning weigh-in, enter your weight with your workout at the gym; you have done that three times this month, and no morning weight is logged since I asked on 9 December. And if there are still too few weights on the 30th, I now decide from your waist, measured on 21 and 28 December. Before, the only step in that case was a fourth cardio session, which by my estimate is worth under 0.1 lb a week. Nothing changes in what you eat today.",
+      "evidence": [
+        "2026-12-08:bodyweight",
+        "2026-12-10:bodyweight",
+        "2026-12-12:bodyweight"
+      ]
+    },
+    {
+      "version": 32,
+      "date": "2026-12-20",
+      "kind": "targets",
+      "before": {
+        "chest": {
+          "min": 12,
+          "max": 20
+        },
+        "triceps": {
+          "min": 10,
+          "max": 20
+        },
+        "biceps": {
+          "min": 10,
+          "max": 20
+        },
+        "lats": {
+          "min": 12,
+          "max": 20
+        },
+        "upper-back": {
+          "min": 10,
+          "max": 20
+        },
+        "side-delts": {
+          "min": 10,
+          "max": 20
+        },
+        "front-delts": {
+          "min": 6,
+          "max": 16
+        },
+        "traps": {
+          "min": 4,
+          "max": 10
+        },
+        "lower-back": {
+          "min": 2,
+          "max": 8
+        },
+        "forearms": {
+          "min": 4,
+          "max": 10
+        },
+        "abductors": {
+          "min": 2,
+          "max": 6
+        },
+        "quads": {
+          "min": 12,
+          "max": 20
+        },
+        "glutes": {
+          "min": 6,
+          "max": 14
+        },
+        "neck": {
+          "min": 4,
+          "max": 12
+        },
+        "abs": {
+          "min": 4,
+          "max": 10
+        },
+        "calves": {
+          "min": 8,
+          "max": 16
+        },
+        "hamstrings": {
+          "min": 8,
+          "max": 16
+        },
+        "rear-delts": {
+          "min": 6,
+          "max": 14
+        },
+        "adductors": {
+          "min": 2,
+          "max": 8
+        }
+      },
+      "after": {
+        "chest": {
+          "min": 10,
+          "max": 16
+        },
+        "triceps": {
+          "min": 8,
+          "max": 16
+        },
+        "biceps": {
+          "min": 8,
+          "max": 16
+        },
+        "lats": {
+          "min": 10,
+          "max": 18
+        },
+        "upper-back": {
+          "min": 8,
+          "max": 16
+        },
+        "side-delts": {
+          "min": 9,
+          "max": 16
+        },
+        "front-delts": {
+          "min": 6,
+          "max": 14
+        },
+        "traps": {
+          "min": 2,
+          "max": 8
+        },
+        "lower-back": {
+          "min": 1,
+          "max": 6
+        },
+        "forearms": {
+          "min": 3,
+          "max": 10
+        },
+        "abductors": {
+          "min": 0,
+          "max": 4
+        },
+        "quads": {
+          "min": 10,
+          "max": 18
+        },
+        "glutes": {
+          "min": 5,
+          "max": 14
+        },
+        "neck": {
+          "min": 4,
+          "max": 8
+        },
+        "abs": {
+          "min": 4,
+          "max": 10
+        },
+        "calves": {
+          "min": 8,
+          "max": 14
+        },
+        "hamstrings": {
+          "min": 8,
+          "max": 14
+        },
+        "rear-delts": {
+          "min": 6,
+          "max": 14
+        },
+        "adductors": {
+          "min": 2,
+          "max": 8
+        }
+      },
+      "why": "My weekly set ranges per muscle now fit four nights a week instead of six. They are my own guide for checking the plan; nothing on your card depends on them."
     }
   ],
   "phases": [
@@ -3582,8 +4164,8 @@
   },
   "conditioning": {
     "steps_per_day": 10000,
-    "weigh_in": "Every morning: after the bathroom, before you eat or drink, same scale, light clothes or none. Enter it on the weigh station here. One number a day; I read the 7-day average, not any single morning. Once a week, on Monday morning at the same weigh-in: measure your waist with a tape at the navel, relaxed, and put it in a workout note; and take four photos in the same spot and light, front relaxed, side, back relaxed, front with abs tight. Keep the photos yourself; the number goes in the note.",
-    "note": "Food, from 16 December: take about 300 calories a day off what you normally eat, from carbs and fats, and keep protein at about 200 g a day. If someone else sets your diet, follow them and tell me in a workout note. Cardio: three sessions a week. On 30 December I compare your weights, mornings only with mornings, and gym weights only with gym weights from a similar time of day. Losing about 1 to 1.5 lb a week: nothing changes. Slower: about 250 more calories a day come off, again from carbs and fats, and cardio goes to four sessions. Too few weights to tell: cardio goes to four, and food stays as it is until I have a week of morning weights. Faster than 2 lb a week, or your main lifts drop: food goes back up. Posing: 10 minutes every day in front of a mirror, barefoot. Front relaxed, quarter turn right, back relaxed, quarter turn left; hold each 20 seconds, breathing, abs drawn in. When you tell me your division I add its mandatory poses.",
+    "weigh_in": "Every morning: after the bathroom, before you eat or drink, same scale, light clothes or none. Enter it on the weigh station here. If you miss the morning, enter your weight with your workout at the gym instead. One number a day; I read the 7-day average, not any single morning. Once a week, on Monday morning at the same weigh-in: measure your waist with a tape at the navel, relaxed, and put it in a workout note; and take four photos in the same spot and light, front relaxed, side, back relaxed, front with abs tight. Keep the photos yourself; the number goes in the note.",
+    "note": "Food, from 16 December: take about 300 calories a day off what you normally eat, from carbs and fats, and keep protein at about 200 g a day. If someone else sets your diet, follow them and tell me in a workout note. Cardio: three sessions a week. On 30 December I compare your weights, mornings only with mornings, and gym weights only with gym weights from a similar time of day. Losing about 1 to 1.5 lb a week: nothing changes. Slower: about 250 more calories a day come off, again from carbs and fats, and cardio goes to four sessions. Too few weights to tell: I go by your waist. If it has not come down between 21 and 28 December, I treat it as too slow. If there is no waist number either, steps go to 12,000 a day and cardio to four sessions, and food stays as it is. Faster than 2 lb a week, or your main lifts drop: food goes back up. Posing: 10 minutes every day in front of a mirror, barefoot. Front relaxed, quarter turn right, back relaxed, quarter turn left; hold each 20 seconds, breathing, abs drawn in. When you tell me your division I add its mandatory poses.",
     "cardio": [
       {
         "what": "Easy steady cardio: elliptical, bike or a brisk walk, at a pace where you can still talk",
@@ -3592,5 +4174,12 @@
         "note": "From 16 December, after an upper-body night or on a rest day, not before leg work. It is on top of the steps. Log each one."
       }
     ]
-  }
+  },
+  "rotation": [
+    "UpperA",
+    "LegsB",
+    "UpperB",
+    "LegsA"
+  ],
+  "sessions_per_week": 4
 }
