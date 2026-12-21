@@ -1,6 +1,6 @@
 {
-  "version": 32,
-  "date": "2026-12-20",
+  "version": 33,
+  "date": "2026-12-21",
   "written_by": "daily-training-brief",
   "note": "v1 is the snapshot of plan.json with every decision the athlete accepted through 2026-10-13. From here the daily review owns this file.",
   "sessions": {
@@ -4065,6 +4065,23 @@
         }
       },
       "why": "My weekly set ranges per muscle now fit four nights a week instead of six. They are my own guide for checking the plan; nothing on your card depends on them."
+    },
+    {
+      "version": 33,
+      "date": "2026-12-21",
+      "kind": "conditioning",
+      "before": {
+        "weigh_in": "Every morning: after the bathroom, before you eat or drink, same scale, light clothes or none. Enter it on the weigh station here. If you miss the morning, enter your weight with your workout at the gym instead. One number a day; I read the 7-day average, not any single morning. Once a week, on Monday morning at the same weigh-in: measure your waist with a tape at the navel, relaxed, and put it in a workout note; and take four photos in the same spot and light, front relaxed, side, back relaxed, front with abs tight. Keep the photos yourself; the number goes in the note.",
+        "note": "Food, from 16 December: take about 300 calories a day off what you normally eat, from carbs and fats, and keep protein at about 200 g a day. If someone else sets your diet, follow them and tell me in a workout note. Cardio: three sessions a week. On 30 December I compare your weights, mornings only with mornings, and gym weights only with gym weights from a similar time of day. Losing about 1 to 1.5 lb a week: nothing changes. Slower: about 250 more calories a day come off, again from carbs and fats, and cardio goes to four sessions. Too few weights to tell: I go by your waist. If it has not come down between 21 and 28 December, I treat it as too slow. If there is no waist number either, steps go to 12,000 a day and cardio to four sessions, and food stays as it is. Faster than 2 lb a week, or your main lifts drop: food goes back up. Posing: 10 minutes every day in front of a mirror, barefoot. Front relaxed, quarter turn right, back relaxed, quarter turn left; hold each 20 seconds, breathing, abs drawn in. When you tell me your division I add its mandatory poses."
+      },
+      "after": {
+        "weigh_in": "Every morning: after the bathroom, before you eat or drink, same scale, light clothes or none. Enter it on the weigh station here. If you miss the morning, enter your weight with your workout at the gym instead. One number a day; I read the 7-day average, not any single morning. Once a week, on Monday morning at the same weigh-in: measure your waist with a tape at the navel, relaxed, and put it in a workout note; and take four photos in the same spot and light, front relaxed, side, back relaxed, front with abs tight. Keep the photos yourself; I cannot see them. Put the waist number in the note with one line on what the photos show: can you see your upper abs relaxed, your lower abs, and is there still fat over your lower back?",
+        "note": "Food, from 16 December: take about 300 calories a day off what you normally eat, from carbs and fats, and keep protein at about 200 g a day. If someone else sets your diet, follow them and tell me in a workout note. Cardio: three sessions a week. On 30 December I compare your weights, mornings only with mornings, and gym weights only with gym weights from a similar time of day. Losing about 1 to 1.5 lb a week: nothing changes. Slower: about 250 more calories a day come off, again from carbs and fats, and cardio goes to four sessions. Too few weights to tell: I go by your waist. If it is not down from 21 to 28 December, or there is no waist number, steps go to 12,000 a day and cardio to four sessions, and food stays as it is. If it is still not down on 4 January from 21 December, about 250 calories a day come off then. Faster than 2 lb a week, or your main lifts drop: food goes back up. Posing: 10 minutes every day in front of a mirror, barefoot. Front relaxed, quarter turn right, back relaxed, quarter turn left; hold each 20 seconds, breathing, abs drawn in. When you tell me your division I add its mandatory poses."
+      },
+      "why": "Two changes to the checks, none to what you eat or train today. I cannot see your photos, so with your waist number I now ask for one line on what they show: upper abs, lower abs, lower back. That tells me whether losing 1 to 1.5 lb a week is fast enough for 1 March. And one week of waist change is small enough to be hidden by how you hold the tape or by a big holiday meal, so a flat number on 28 December now adds steps and cardio only. Food waits for a third measurement on 4 January.",
+      "evidence": [
+        "2026-12-12:bodyweight"
+      ]
     }
   ],
   "phases": [
@@ -4164,8 +4181,8 @@
   },
   "conditioning": {
     "steps_per_day": 10000,
-    "weigh_in": "Every morning: after the bathroom, before you eat or drink, same scale, light clothes or none. Enter it on the weigh station here. If you miss the morning, enter your weight with your workout at the gym instead. One number a day; I read the 7-day average, not any single morning. Once a week, on Monday morning at the same weigh-in: measure your waist with a tape at the navel, relaxed, and put it in a workout note; and take four photos in the same spot and light, front relaxed, side, back relaxed, front with abs tight. Keep the photos yourself; the number goes in the note.",
-    "note": "Food, from 16 December: take about 300 calories a day off what you normally eat, from carbs and fats, and keep protein at about 200 g a day. If someone else sets your diet, follow them and tell me in a workout note. Cardio: three sessions a week. On 30 December I compare your weights, mornings only with mornings, and gym weights only with gym weights from a similar time of day. Losing about 1 to 1.5 lb a week: nothing changes. Slower: about 250 more calories a day come off, again from carbs and fats, and cardio goes to four sessions. Too few weights to tell: I go by your waist. If it has not come down between 21 and 28 December, I treat it as too slow. If there is no waist number either, steps go to 12,000 a day and cardio to four sessions, and food stays as it is. Faster than 2 lb a week, or your main lifts drop: food goes back up. Posing: 10 minutes every day in front of a mirror, barefoot. Front relaxed, quarter turn right, back relaxed, quarter turn left; hold each 20 seconds, breathing, abs drawn in. When you tell me your division I add its mandatory poses.",
+    "weigh_in": "Every morning: after the bathroom, before you eat or drink, same scale, light clothes or none. Enter it on the weigh station here. If you miss the morning, enter your weight with your workout at the gym instead. One number a day; I read the 7-day average, not any single morning. Once a week, on Monday morning at the same weigh-in: measure your waist with a tape at the navel, relaxed, and put it in a workout note; and take four photos in the same spot and light, front relaxed, side, back relaxed, front with abs tight. Keep the photos yourself; I cannot see them. Put the waist number in the note with one line on what the photos show: can you see your upper abs relaxed, your lower abs, and is there still fat over your lower back?",
+    "note": "Food, from 16 December: take about 300 calories a day off what you normally eat, from carbs and fats, and keep protein at about 200 g a day. If someone else sets your diet, follow them and tell me in a workout note. Cardio: three sessions a week. On 30 December I compare your weights, mornings only with mornings, and gym weights only with gym weights from a similar time of day. Losing about 1 to 1.5 lb a week: nothing changes. Slower: about 250 more calories a day come off, again from carbs and fats, and cardio goes to four sessions. Too few weights to tell: I go by your waist. If it is not down from 21 to 28 December, or there is no waist number, steps go to 12,000 a day and cardio to four sessions, and food stays as it is. If it is still not down on 4 January from 21 December, about 250 calories a day come off then. Faster than 2 lb a week, or your main lifts drop: food goes back up. Posing: 10 minutes every day in front of a mirror, barefoot. Front relaxed, quarter turn right, back relaxed, quarter turn left; hold each 20 seconds, breathing, abs drawn in. When you tell me your division I add its mandatory poses.",
     "cardio": [
       {
         "what": "Easy steady cardio: elliptical, bike or a brisk walk, at a pace where you can still talk",
