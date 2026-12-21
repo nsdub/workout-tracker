@@ -1,0 +1,199 @@
+{
+  "date": "2026-12-21",
+  "session_type": "UpperA",
+  "phase": "meso3",
+  "week": 13,
+  "exercises": [
+    {
+      "id": "smith-incline-press",
+      "name": "Smith Incline Press",
+      "sets": [
+        {
+          "weight": 190,
+          "reps": 8,
+          "at": 1797891999599
+        },
+        {
+          "weight": 190,
+          "reps": 8,
+          "at": 1797892260157,
+          "restEndedAt": 1797892179666
+        },
+        {
+          "weight": 190,
+          "reps": 7,
+          "at": 1797892436784
+        },
+        {
+          "weight": 190,
+          "reps": 7,
+          "at": 1797892732794,
+          "restEndedAt": 1797892616799
+        }
+      ]
+    },
+    {
+      "id": "lat-pulldown-wide",
+      "name": "Lat Pulldown (wide)",
+      "sets": [
+        {
+          "weight": 142.5,
+          "reps": 8,
+          "at": 1797892868799
+        },
+        {
+          "weight": 142.5,
+          "reps": 8,
+          "at": 1797893026431,
+          "restEndedAt": 1797892988814
+        },
+        {
+          "weight": 142.5,
+          "reps": 9,
+          "at": 1797893192674,
+          "restEndedAt": 1797893146477
+        }
+      ]
+    },
+    {
+      "id": "db-lateral-raise",
+      "name": "DB Lateral Raise",
+      "sets": [
+        {
+          "weight": 20,
+          "reps": 12,
+          "at": 1797893333033,
+          "restEndedAt": 1797893312682
+        },
+        {
+          "weight": 20,
+          "reps": 12,
+          "at": 1797893645799,
+          "restEndedAt": 1797893408046
+        },
+        {
+          "weight": 20,
+          "reps": 12,
+          "at": 1797893781010,
+          "restEndedAt": 1797893720814
+        }
+      ]
+    },
+    {
+      "id": "seated-cable-row-wide",
+      "name": "Seated Cable Row (wide)",
+      "sets": [
+        {
+          "weight": 112.5,
+          "reps": 11,
+          "at": 1797893988238,
+          "restEndedAt": 1797893856020
+        },
+        {
+          "weight": 112.5,
+          "reps": 12,
+          "at": 1797894183808,
+          "restEndedAt": 1797894108304
+        },
+        {
+          "weight": 112.5,
+          "reps": 12,
+          "at": 1797894426618,
+          "restEndedAt": 1797894303821
+        }
+      ]
+    },
+    {
+      "id": "cable-crossover-low-high",
+      "name": "Cable Crossover (low→high)",
+      "sets": [
+        {
+          "weight": 17.5,
+          "reps": 13,
+          "at": 1797894609041,
+          "restEndedAt": 1797894546638
+        },
+        {
+          "weight": 17.5,
+          "reps": 12,
+          "at": 1797894726790,
+          "restEndedAt": 1797894684054
+        },
+        {
+          "weight": 17.5,
+          "reps": 12,
+          "at": 1797894899808,
+          "restEndedAt": 1797894801801
+        }
+      ]
+    },
+    {
+      "id": "reverse-pec-deck",
+      "name": "Reverse Pec Deck",
+      "sets": [
+        {
+          "weight": 112.5,
+          "reps": 12,
+          "at": 1797895018158,
+          "restEndedAt": 1797894974819
+        },
+        {
+          "weight": 112.5,
+          "reps": 12,
+          "at": 1797895120612,
+          "restEndedAt": 1797895093169
+        }
+      ]
+    },
+    {
+      "id": "db-curl",
+      "name": "DB Curl",
+      "sets": [
+        {
+          "weight": 35,
+          "reps": 10,
+          "at": 1797895215545,
+          "restEndedAt": 1797895195628
+        },
+        {
+          "weight": 35,
+          "reps": 10,
+          "at": 1797895389422
+        },
+        {
+          "weight": 35,
+          "reps": 9,
+          "at": 1797895500325
+        }
+      ]
+    },
+    {
+      "id": "db-overhead-triceps-extension",
+      "name": "Overhead DB Triceps Extension",
+      "sets": [
+        {
+          "weight": 60,
+          "reps": 12,
+          "at": 1797895606601
+        },
+        {
+          "weight": 60,
+          "reps": 12,
+          "at": 1797895694528,
+          "restEndedAt": 1797895681616
+        },
+        {
+          "weight": 60,
+          "reps": 12,
+          "at": 1797895793102,
+          "restEndedAt": 1797895769541
+        }
+      ]
+    }
+  ],
+  "world": "whalefall",
+  "gym": "NYC",
+  "bodyweight": 200,
+  "mins": 63,
+  "startedAt": 1797891092731
+}
