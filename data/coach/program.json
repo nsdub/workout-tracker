@@ -1,6 +1,6 @@
 {
-  "version": 33,
-  "date": "2026-12-21",
+  "version": 34,
+  "date": "2026-12-22",
   "written_by": "daily-training-brief",
   "note": "v1 is the snapshot of plan.json with every decision the athlete accepted through 2026-10-13. From here the daily review owns this file.",
   "sessions": {
@@ -67,19 +67,16 @@
           "repMin": 8,
           "repMax": 10,
           "rest": 75,
-          "seed": 30,
-          "superset": "arms",
-          "note": "Pair with the overhead triceps extension: one set of curls, one set of extensions, then rest."
+          "seed": 30
         },
         {
           "id": "db-overhead-triceps-extension",
           "sets": 3,
           "repMin": 10,
-          "repMax": 12,
+          "repMax": 15,
           "rest": 75,
           "seed": 50,
-          "seedNote": "One dumbbell held in both hands, lowered behind your head. Start at 50.",
-          "superset": "arms"
+          "seedNote": "One dumbbell held in both hands, lowered behind your head. Start at 50."
         }
       ]
     },
@@ -4082,6 +4079,65 @@
       "evidence": [
         "2026-12-12:bodyweight"
       ]
+    },
+    {
+      "version": 34,
+      "date": "2026-12-22",
+      "session": "UpperA",
+      "exercise": "db-curl",
+      "kind": "superset",
+      "before": {
+        "superset": "arms",
+        "note": "Pair with the overhead triceps extension: one set of curls, one set of extensions, then rest."
+      },
+      "after": {
+        "superset": null,
+        "note": null
+      },
+      "why": "Curls and the overhead triceps extension on Upper A are no longer a pair. On 21 December you did all the curls first and then all the extensions, and the night still finished in 63 minutes, so pairing them would save little. Do them one after the other, with the normal rest.",
+      "evidence": [
+        "2026-12-21:db-curl",
+        "2026-12-21:db-overhead-triceps-extension"
+      ]
+    },
+    {
+      "version": 34,
+      "date": "2026-12-22",
+      "session": "UpperA",
+      "exercise": "db-overhead-triceps-extension",
+      "kind": "reprange",
+      "before": {
+        "repMin": 10,
+        "repMax": 12,
+        "superset": "arms"
+      },
+      "after": {
+        "repMin": 10,
+        "repMax": 15,
+        "superset": null
+      },
+      "why": "The overhead triceps extension now runs from 10 to 15 reps instead of 10 to 12. You got 60 for 12 on all three sets on 21 December, and the next dumbbell in your rack is 70. Going to 70 now would probably leave you at 6 or 7 reps with a heavy dumbbell behind your head, so build 60 up to 15 on all three first. It is also no longer paired with the curls.",
+      "evidence": [
+        "2026-12-21:db-overhead-triceps-extension",
+        "2026-12-08:db-overhead-triceps-extension"
+      ]
+    },
+    {
+      "version": 34,
+      "date": "2026-12-22",
+      "kind": "conditioning",
+      "before": {
+        "weigh_in": "Every morning: after the bathroom, before you eat or drink, same scale, light clothes or none. Enter it on the weigh station here. If you miss the morning, enter your weight with your workout at the gym instead. One number a day; I read the 7-day average, not any single morning. Once a week, on Monday morning at the same weigh-in: measure your waist with a tape at the navel, relaxed, and put it in a workout note; and take four photos in the same spot and light, front relaxed, side, back relaxed, front with abs tight. Keep the photos yourself; I cannot see them. Put the waist number in the note with one line on what the photos show: can you see your upper abs relaxed, your lower abs, and is there still fat over your lower back?",
+        "note": "Food, from 16 December: take about 300 calories a day off what you normally eat, from carbs and fats, and keep protein at about 200 g a day. If someone else sets your diet, follow them and tell me in a workout note. Cardio: three sessions a week. On 30 December I compare your weights, mornings only with mornings, and gym weights only with gym weights from a similar time of day. Losing about 1 to 1.5 lb a week: nothing changes. Slower: about 250 more calories a day come off, again from carbs and fats, and cardio goes to four sessions. Too few weights to tell: I go by your waist. If it is not down from 21 to 28 December, or there is no waist number, steps go to 12,000 a day and cardio to four sessions, and food stays as it is. If it is still not down on 4 January from 21 December, about 250 calories a day come off then. Faster than 2 lb a week, or your main lifts drop: food goes back up. Posing: 10 minutes every day in front of a mirror, barefoot. Front relaxed, quarter turn right, back relaxed, quarter turn left; hold each 20 seconds, breathing, abs drawn in. When you tell me your division I add its mandatory poses."
+      },
+      "after": {
+        "weigh_in": "Every morning, after the bathroom and before you eat or drink: same scale, light clothes or none, and enter the number here. If you miss it, enter your weight with that day's workout instead. Once a week: measure your waist with a tape at the navel, relaxed, and take four photos in the same spot and light: front relaxed, side, back relaxed, front with abs tight. Do the first one on 23 December, then every Wednesday: 30 December, 6 January and so on. Put the waist number in a workout note with one line on what the photos show, because I cannot see them: can you see your upper abs relaxed, your lower abs, and is there still fat over your lower back?",
+        "note": "Food: about 300 calories a day less than you normally eat, taken from carbs and fats, with about 200 g of protein. If someone else sets your diet, follow them and tell me in a workout note. On 30 December I check how fast you are losing. If the food cut or the cardio has not really been done, the targets stay and the job is to do them. If they have: about 1 to 1.5 lb a week, nothing changes; slower, about 250 fewer calories a day and a fourth cardio session. If there are too few weights I use your waist: not down since 23 December means 12,000 steps and a fourth cardio session. Faster than 2 lb a week, or your main lifts drop: more food. Posing: 10 minutes every day in front of a mirror, barefoot. Front relaxed, quarter turn right, back relaxed, quarter turn left; hold each 20 seconds, breathing, abs drawn in. When you tell me your division I add its mandatory poses."
+      },
+      "why": "Today's targets are the same: food, steps and cardio do not change. The text is shorter, and three things in it are different. One: no waist number is logged for 21 December, so the first measurement moves to 23 December, then every Wednesday. Two: on 30 December I first ask whether the food cut and the cardio were done. If they were not, adding more would fix nothing, so the targets stay. Three: a missing waist number no longer adds steps and cardio by itself, and the later food check moves from 4 to 6 January.",
+      "evidence": [
+        "2026-12-21:bodyweight"
+      ]
     }
   ],
   "phases": [
@@ -4181,8 +4237,8 @@
   },
   "conditioning": {
     "steps_per_day": 10000,
-    "weigh_in": "Every morning: after the bathroom, before you eat or drink, same scale, light clothes or none. Enter it on the weigh station here. If you miss the morning, enter your weight with your workout at the gym instead. One number a day; I read the 7-day average, not any single morning. Once a week, on Monday morning at the same weigh-in: measure your waist with a tape at the navel, relaxed, and put it in a workout note; and take four photos in the same spot and light, front relaxed, side, back relaxed, front with abs tight. Keep the photos yourself; I cannot see them. Put the waist number in the note with one line on what the photos show: can you see your upper abs relaxed, your lower abs, and is there still fat over your lower back?",
-    "note": "Food, from 16 December: take about 300 calories a day off what you normally eat, from carbs and fats, and keep protein at about 200 g a day. If someone else sets your diet, follow them and tell me in a workout note. Cardio: three sessions a week. On 30 December I compare your weights, mornings only with mornings, and gym weights only with gym weights from a similar time of day. Losing about 1 to 1.5 lb a week: nothing changes. Slower: about 250 more calories a day come off, again from carbs and fats, and cardio goes to four sessions. Too few weights to tell: I go by your waist. If it is not down from 21 to 28 December, or there is no waist number, steps go to 12,000 a day and cardio to four sessions, and food stays as it is. If it is still not down on 4 January from 21 December, about 250 calories a day come off then. Faster than 2 lb a week, or your main lifts drop: food goes back up. Posing: 10 minutes every day in front of a mirror, barefoot. Front relaxed, quarter turn right, back relaxed, quarter turn left; hold each 20 seconds, breathing, abs drawn in. When you tell me your division I add its mandatory poses.",
+    "weigh_in": "Every morning, after the bathroom and before you eat or drink: same scale, light clothes or none, and enter the number here. If you miss it, enter your weight with that day's workout instead. Once a week: measure your waist with a tape at the navel, relaxed, and take four photos in the same spot and light: front relaxed, side, back relaxed, front with abs tight. Do the first one on 23 December, then every Wednesday: 30 December, 6 January and so on. Put the waist number in a workout note with one line on what the photos show, because I cannot see them: can you see your upper abs relaxed, your lower abs, and is there still fat over your lower back?",
+    "note": "Food: about 300 calories a day less than you normally eat, taken from carbs and fats, with about 200 g of protein. If someone else sets your diet, follow them and tell me in a workout note. On 30 December I check how fast you are losing. If the food cut or the cardio has not really been done, the targets stay and the job is to do them. If they have: about 1 to 1.5 lb a week, nothing changes; slower, about 250 fewer calories a day and a fourth cardio session. If there are too few weights I use your waist: not down since 23 December means 12,000 steps and a fourth cardio session. Faster than 2 lb a week, or your main lifts drop: more food. Posing: 10 minutes every day in front of a mirror, barefoot. Front relaxed, quarter turn right, back relaxed, quarter turn left; hold each 20 seconds, breathing, abs drawn in. When you tell me your division I add its mandatory poses.",
     "cardio": [
       {
         "what": "Easy steady cardio: elliptical, bike or a brisk walk, at a pace where you can still talk",
