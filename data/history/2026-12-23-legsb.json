@@ -1,0 +1,175 @@
+{
+  "date": "2026-12-23",
+  "session_type": "LegsB",
+  "phase": "meso3",
+  "week": 13,
+  "exercises": [
+    {
+      "id": "barbell-rdl",
+      "name": "Barbell RDL",
+      "sets": [
+        {
+          "weight": 195,
+          "reps": 10,
+          "at": 1798054503505
+        },
+        {
+          "weight": 195,
+          "reps": 10,
+          "at": 1798054667080
+        },
+        {
+          "weight": 195,
+          "reps": 10,
+          "at": 1798054840652
+        }
+      ]
+    },
+    {
+      "id": "leg-press-low",
+      "name": "Leg Press (feet low)",
+      "sets": [
+        {
+          "weight": 220,
+          "reps": 11,
+          "at": 1798055000045
+        },
+        {
+          "weight": 220,
+          "reps": 11,
+          "at": 1798055227159,
+          "restEndedAt": 1798055180059
+        },
+        {
+          "weight": 220,
+          "reps": 11,
+          "at": 1798055372695
+        }
+      ]
+    },
+    {
+      "id": "leg-curl",
+      "name": "Leg Curl",
+      "sets": [
+        {
+          "weight": 172.5,
+          "reps": 12,
+          "at": 1798055490804
+        },
+        {
+          "weight": 172.5,
+          "reps": 12,
+          "at": 1798055659346,
+          "restEndedAt": 1798055580818
+        },
+        {
+          "weight": 172.5,
+          "reps": 12,
+          "at": 1798055773073,
+          "restEndedAt": 1798055749355
+        }
+      ]
+    },
+    {
+      "id": "standing-calf-raise",
+      "name": "Calf Press (leg press)",
+      "sets": [
+        {
+          "weight": 320,
+          "reps": 13,
+          "at": 1798055951676,
+          "restEndedAt": 1798055863087
+        },
+        {
+          "weight": 320,
+          "reps": 13,
+          "at": 1798056034596,
+          "restEndedAt": 1798056026739
+        },
+        {
+          "weight": 320,
+          "reps": 13,
+          "at": 1798056131645,
+          "restEndedAt": 1798056109609
+        },
+        {
+          "weight": 320,
+          "reps": 13,
+          "at": 1798056234114,
+          "restEndedAt": 1798056206668
+        }
+      ]
+    },
+    {
+      "id": "ab-wheel-rollout",
+      "name": "Ab Wheel Rollout",
+      "sets": [
+        {
+          "weight": 0,
+          "reps": 10,
+          "at": 1798056321567,
+          "restEndedAt": 1798056309187
+        },
+        {
+          "weight": 0,
+          "reps": 10,
+          "at": 1798056480343,
+          "restEndedAt": 1798056381586
+        },
+        {
+          "weight": 0,
+          "reps": 10,
+          "at": 1798056614371,
+          "restEndedAt": 1798056540355
+        }
+      ]
+    },
+    {
+      "id": "db-shrug",
+      "name": "DB Shrug",
+      "as": "Barbell behind the back shrug",
+      "sets": [
+        {
+          "weight": 185,
+          "reps": 11,
+          "at": 1798056712368,
+          "restEndedAt": 1798056674389
+        },
+        {
+          "weight": 185,
+          "reps": 11,
+          "at": 1798056804040,
+          "restEndedAt": 1798056787383
+        },
+        {
+          "weight": 185,
+          "reps": 11,
+          "at": 1798056913110,
+          "restEndedAt": 1798056885905
+        }
+      ]
+    },
+    {
+      "id": "plate-neck-extension",
+      "name": "Lying Plate Neck Extension",
+      "sets": [
+        {
+          "weight": 12.5,
+          "reps": 15,
+          "at": 1798057145291,
+          "restEndedAt": 1798056988120
+        },
+        {
+          "weight": 12.5,
+          "reps": 15,
+          "at": 1798057208909,
+          "restEndedAt": 1798057205344
+        }
+      ]
+    }
+  ],
+  "world": "aurora",
+  "gym": "NYC",
+  "mins": 45,
+  "startedAt": 1798053916577
+}
