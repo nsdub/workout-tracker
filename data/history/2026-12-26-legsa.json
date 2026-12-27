@@ -1,0 +1,199 @@
+{
+  "date": "2026-12-26",
+  "session_type": "LegsA",
+  "phase": "meso3",
+  "week": 13,
+  "exercises": [
+    {
+      "id": "leg-press-low",
+      "name": "Leg Press (feet low)",
+      "sets": [
+        {
+          "weight": 200,
+          "reps": 9,
+          "at": 1798328997349
+        },
+        {
+          "weight": 220,
+          "reps": 9,
+          "at": 1798329834608
+        },
+        {
+          "weight": 240,
+          "reps": 9,
+          "at": 1798330051375,
+          "restEndedAt": 1798330014621
+        },
+        {
+          "weight": 240,
+          "reps": 9,
+          "at": 1798330262318,
+          "restEndedAt": 1798330231389
+        }
+      ]
+    },
+    {
+      "id": "standing-calf-raise",
+      "name": "Calf Press (leg press)",
+      "sets": [
+        {
+          "weight": 320,
+          "reps": 13,
+          "at": 1798330346828
+        },
+        {
+          "weight": 320,
+          "reps": 13,
+          "at": 1798330432159,
+          "restEndedAt": 1798330421842
+        },
+        {
+          "weight": 320,
+          "reps": 13,
+          "at": 1798330516029,
+          "restEndedAt": 1798330507170
+        },
+        {
+          "weight": 320,
+          "reps": 13,
+          "at": 1798330618644,
+          "restEndedAt": 1798330591044
+        }
+      ]
+    },
+    {
+      "id": "db-bulgarian-split-squat",
+      "name": "DB Bulgarian Split Squat",
+      "as": "Single leg lunge",
+      "sets": [
+        {
+          "weight": 30,
+          "reps": 6,
+          "at": 1798330945740,
+          "restEndedAt": 1798330693653
+        },
+        {
+          "weight": 30,
+          "reps": 8,
+          "at": 1798330948484
+        }
+      ]
+    },
+    {
+      "id": "cable-lateral-raise",
+      "name": "Cable Lateral Raise",
+      "sets": [
+        {
+          "weight": 15,
+          "reps": 12,
+          "at": 1798331111612,
+          "restEndedAt": 1798331068491
+        },
+        {
+          "weight": 15,
+          "reps": 10,
+          "at": 1798331263605,
+          "restEndedAt": 1798331171623
+        },
+        {
+          "weight": 15,
+          "reps": 10,
+          "at": 1798331435913,
+          "restEndedAt": 1798331323614
+        }
+      ]
+    },
+    {
+      "id": "leg-curl",
+      "name": "Leg Curl",
+      "sets": [
+        {
+          "weight": 110,
+          "reps": 12,
+          "at": 1798331795016,
+          "restEndedAt": 1798331495925
+        },
+        {
+          "weight": 115,
+          "reps": 12,
+          "at": 1798331906819,
+          "restEndedAt": 1798331885040
+        },
+        {
+          "weight": 115,
+          "reps": 11,
+          "at": 1798332096798,
+          "restEndedAt": 1798331996827
+        }
+      ]
+    },
+    {
+      "id": "leg-extension",
+      "name": "Leg Extension",
+      "sets": [
+        {
+          "weight": 165,
+          "reps": 12,
+          "at": 1798332236928,
+          "restEndedAt": 1798332186810
+        },
+        {
+          "weight": 160,
+          "reps": 12,
+          "at": 1798332376433,
+          "restEndedAt": 1798332326941
+        },
+        {
+          "weight": 160,
+          "reps": 12,
+          "at": 1798332520731,
+          "restEndedAt": 1798332466441
+        }
+      ]
+    },
+    {
+      "id": "ab-crunch-machine",
+      "name": "Ab Crunch Machine",
+      "sets": [
+        {
+          "weight": 80,
+          "reps": 11,
+          "at": 1798332703121,
+          "restEndedAt": 1798332610740
+        },
+        {
+          "weight": 120,
+          "reps": 12,
+          "at": 1798332709646
+        },
+        {
+          "weight": 130,
+          "reps": 12,
+          "at": 1798332806069
+        }
+      ]
+    },
+    {
+      "id": "plate-neck-flexion",
+      "name": "Lying Plate Neck Flexion",
+      "sets": [
+        {
+          "weight": 15,
+          "reps": 12,
+          "at": 1798332985373,
+          "restEndedAt": 1798332866084
+        },
+        {
+          "weight": 15,
+          "reps": 10,
+          "at": 1798333099930,
+          "restEndedAt": 1798333045385
+        }
+      ]
+    }
+  ],
+  "world": "marina",
+  "gym": "Planet Fitness SF",
+  "mins": 68,
+  "startedAt": 1798328995101
+}
