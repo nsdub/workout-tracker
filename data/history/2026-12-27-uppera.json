@@ -1,0 +1,187 @@
+{
+  "date": "2026-12-27",
+  "session_type": "UpperA",
+  "phase": "meso3",
+  "week": 13,
+  "exercises": [
+    {
+      "id": "smith-incline-press",
+      "name": "Smith Incline Press",
+      "sets": [
+        {
+          "weight": 190,
+          "reps": 8,
+          "at": 1798430303325
+        },
+        {
+          "weight": 190,
+          "reps": 8,
+          "at": 1798430464812
+        },
+        {
+          "weight": 195,
+          "reps": 8,
+          "at": 1798430620098
+        },
+        {
+          "weight": 195,
+          "reps": 7,
+          "at": 1798430796805
+        }
+      ]
+    },
+    {
+      "id": "lat-pulldown-wide",
+      "name": "Lat Pulldown (wide)",
+      "sets": [
+        {
+          "weight": 140,
+          "reps": 9,
+          "at": 1798431445965,
+          "restEndedAt": 1798431409492
+        },
+        {
+          "weight": 145,
+          "reps": 8,
+          "at": 1798431564076
+        },
+        {
+          "weight": 145,
+          "reps": 8,
+          "at": 1798431701567,
+          "restEndedAt": 1798431684084
+        }
+      ]
+    },
+    {
+      "id": "db-lateral-raise",
+      "name": "DB Lateral Raise",
+      "sets": [
+        {
+          "weight": 20,
+          "reps": 13,
+          "at": 1798431024723,
+          "restEndedAt": 1798430976820
+        },
+        {
+          "weight": 20,
+          "reps": 13,
+          "at": 1798431178832,
+          "restEndedAt": 1798431099747
+        },
+        {
+          "weight": 20,
+          "reps": 13,
+          "at": 1798431334480,
+          "restEndedAt": 1798431253844
+        }
+      ]
+    },
+    {
+      "id": "seated-cable-row-wide",
+      "name": "Seated Cable Row (wide)",
+      "sets": [
+        {
+          "weight": 110,
+          "reps": 10,
+          "at": 1798431863230,
+          "restEndedAt": 1798431821578
+        },
+        {
+          "weight": 110,
+          "reps": 10,
+          "at": 1798432007750,
+          "restEndedAt": 1798431983244
+        },
+        {
+          "weight": 110,
+          "reps": 10,
+          "at": 1798432168554
+        }
+      ]
+    },
+    {
+      "id": "cable-crossover-low-high",
+      "name": "Cable Crossover (low→high)",
+      "as": "Db crossover raise",
+      "sets": [
+        {
+          "weight": 15,
+          "reps": 13,
+          "at": 1798432379338,
+          "restEndedAt": 1798432288607
+        },
+        {
+          "weight": 15,
+          "reps": 13,
+          "at": 1798432543682,
+          "restEndedAt": 1798432454354
+        },
+        {
+          "weight": 15,
+          "reps": 13,
+          "at": 1798432970759,
+          "restEndedAt": 1798432618715
+        }
+      ]
+    },
+    {
+      "id": "reverse-pec-deck",
+      "name": "Reverse Pec Deck",
+      "sets": [
+        {
+          "weight": 100,
+          "reps": 12,
+          "at": 1798433070401,
+          "restEndedAt": 1798433045820
+        },
+        {
+          "weight": 100,
+          "reps": 13,
+          "at": 1798433277095,
+          "restEndedAt": 1798433145411
+        }
+      ]
+    },
+    {
+      "id": "db-curl",
+      "name": "DB Curl",
+      "sets": [
+        {
+          "weight": 35,
+          "reps": 10,
+          "at": 1798433371037,
+          "restEndedAt": 1798433352122
+        },
+        {
+          "weight": 35,
+          "reps": 10,
+          "at": 1798433518174,
+          "restEndedAt": 1798433446048
+        }
+      ]
+    },
+    {
+      "id": "db-overhead-triceps-extension",
+      "name": "Overhead DB Triceps Extension",
+      "sets": [
+        {
+          "weight": 65,
+          "reps": 10,
+          "at": 1798433666197,
+          "restEndedAt": 1798433593204
+        },
+        {
+          "weight": 65,
+          "reps": 10,
+          "at": 1798433841217,
+          "restEndedAt": 1798433741214
+        }
+      ]
+    }
+  ],
+  "world": "kelp",
+  "gym": "Planet Fitness SF",
+  "mins": 59,
+  "startedAt": 1798429667470
+}
