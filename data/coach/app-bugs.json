@@ -99,5 +99,13 @@
     "where": "when: 'night' is a fixed value in scripts/coach-dossier.mjs (bodyweight_trend), js/body.js and scripts/coach-ledger.mjs",
     "consequence": "The trainer reads afternoon and evening weights as the same kind of weight. Food and water can move a weight by more in a day than the 1 to 1.5 lb a week being measured, so a fat-loss check could come out wrong.",
     "status": "open"
+  },
+  {
+    "id": "brief-line-breaks-lost",
+    "found": "2026-12-28",
+    "what": "The trainer's brief is shown with its line breaks collapsed: paragraphs and one-line-per-lift lists run together into a single block of text.",
+    "where": "styles.css .pv-brief-b and .pv-why (no white-space rule); js/views/preview.js line 314 and js/views/session.js line 1502 print esc(brief) with no line handling",
+    "consequence": "He reads a wall of text on his phone in the gym instead of a short list of lifts and numbers, however the trainer lays it out.",
+    "status": "open"
   }
 ]

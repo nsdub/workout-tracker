@@ -1,0 +1,915 @@
+{
+  "date": "2026-12-28",
+  "reviewed_through": "2026-12-26",
+  "generated_at": "2026-12-28T14:16:30.938Z",
+  "produced_by": "scheduled-task",
+  "reviewer": "daily-training-brief (autonomous 6 AM run)",
+  "session_expected": "UpperA",
+  "program_version": 36,
+  "brief": "Today is 28 December, 63 days from the show on 1 March. Tonight is Upper A: 24 sets, then 30 minutes of easy cardio. Last week was what I wanted: four nights, every day of the plan, every set done. The four-night plan stays.\n\nOne thing changes. Two of your three weekly cardio sessions are now on the card, at the end of Upper A and Upper B: any machine or a brisk walk. None is logged since 16 December; if you have been doing it, tell me.\n\nEvery machine weight below is a New York number. If you are still in San Francisco, read the line under each lift: it says what to do there.\nSmith incline press: 190 for 8, four sets.\nWide pulldown: 142.5 for 9, three sets.\nDumbbell side raise: 20 for 13, 12, 12.\nSeated cable row: 112.5 for 12, three sets.\nLow-to-high crossover: 17.5 for 13, three sets.\nRear pec deck: 112.5 for 13, two sets.\nDumbbell curl: 35 for 10, three sets.\nOverhead triceps extension: 60 for 13, three sets.\nEasy cardio: 30 minutes.\n\nYour weight went from 202 on 8 December to 200 on 21 December. That is the right direction, though part of it may be water. Food moves it more than cardio does, so please answer in tonight’s workout note: have you started eating about 300 calories a day less, yes or no? And which division are you entering? Enter your bodyweight with the workout too. Tomorrow morning, before you eat or drink: weigh yourself, measure your waist at the navel and take the four photos. On 5 January I decide whether food or cardio changes, with whatever is logged by then.",
+  "flags": [
+    {
+      "kind": "program",
+      "note": "New tonight: 30 minutes of easy cardio closes Upper A, and Upper B too. The lifting is unchanged."
+    },
+    {
+      "kind": "nights",
+      "note": "Four nights logged from 21 to 27 December, every set done. The four-night plan stays."
+    },
+    {
+      "kind": "gym",
+      "note": "Every machine weight on tonight’s card is a New York number. In San Francisco, read the line under each lift."
+    },
+    {
+      "kind": "bodyweight",
+      "note": "202, 202.2 and 202.2 on 8, 10 and 12 December, then 200 on 21 December: the right direction, though part of it may be water. Enter one with tonight’s workout, and every morning from tomorrow."
+    },
+    {
+      "kind": "open",
+      "note": "No waist number, steps, cardio or food information has reached me yet. I decide on 5 January either way: with nothing logged, steps go to 12,000 and cardio to four sessions a week."
+    },
+    {
+      "kind": "question",
+      "note": "Which division are you entering? It decides how much leg work stays and which poses you practise."
+    }
+  ],
+  "review": {
+    "block": {
+      "verdict": "prep week 3 of 5: the lifting is on course; the fat loss I can barely see, so cardio goes on the card and I decide on 5 January",
+      "why": "You trained Upper A, Legs B, Upper B and Legs A on 21, 23, 24 and 26 December: the first full pass through the four-night plan, 93 sets of 93. I said I would count your nights on 30 December and look at three nights if you were well under four. You were at four, so that question is closed and four stays. At New York the lifts are climbing: incline press 190 up to 8, 8, 7, 7, Romanian deadlift 195 for 10 on every set, leg curl 172.5 for 12 on every set, calf press up a rep. On 24 and 26 December you were at a Planet Fitness in San Francisco. The chest press at 115 and leg curl at 115 there are not losses; those machines read differently, and I keep the two gyms apart. Your weight went from 202, 202.2 and 202.2 on 8, 10 and 12 December to 200 on the 21st: the right direction, but one low reading, and part of it may be water. The weak point is how little I can see. No weight since then, no morning weights, no waist, and no cardio logged since I asked for it on 16 December. You do everything that is on the card, so two cardio sessions a week are now on it. Calendar: prep to 10 January, a lighter week 11 to 17 January, prep 18 January to 21 February, the final week 22 February to 1 March. The January lighter week stands unless your nights fall well under four a week and the lifts are holding, because the empty days would already have rested you. I confirm it by 10 January.",
+      "evidence": [
+        "2026-12-21:smith-incline-press",
+        "2026-12-23:barbell-rdl",
+        "2026-12-23:leg-curl",
+        "2026-12-24:machine-chest-press",
+        "2026-12-26:leg-curl",
+        "2026-12-26:standing-calf-raise",
+        "2026-12-21:bodyweight",
+        "2026-12-08:bodyweight",
+        "2026-12-10:bodyweight",
+        "2026-12-12:bodyweight"
+      ]
+    },
+    "muscles": {
+      "chest": {
+        "planned_weekly_sets": 11,
+        "direct_weekly_sets": 11,
+        "done_4wk_avg": 11.3,
+        "verdict": "hold",
+        "why": "11 direct sets, and you did all 11 last week. The average of 11.3 covers weeks of 18, 16, 0 and 11. The incline press went up at New York on 21 December, so 11 is doing its job so far.",
+        "evidence": [
+          "2026-12-21:smith-incline-press",
+          "2026-12-24:machine-chest-press"
+        ],
+        "acts": false
+      },
+      "front-delts": {
+        "planned_weekly_sets": 10.5,
+        "direct_weekly_sets": 7,
+        "done_4wk_avg": 9.4,
+        "verdict": "hold",
+        "why": "7 direct sets, 10.5 with the chest press and crossover at half, all done last week. The incline press climbing covers them too.",
+        "evidence": [
+          "2026-12-24:db-shoulder-press",
+          "2026-12-21:smith-incline-press"
+        ],
+        "acts": false
+      },
+      "side-delts": {
+        "planned_weekly_sets": 10.5,
+        "direct_weekly_sets": 9,
+        "done_4wk_avg": 7.9,
+        "verdict": "hold at three nights a week",
+        "why": "9 direct sets, 10.5 with the shoulder press at half, all done last week, more than the 7.9 average. That average is a little high: it counts two sets on 8 December that you did as a crossover. The side raise has now stopped at 12 reps twice, so tonight asks for one more rep on one set, not on all three.",
+        "evidence": [
+          "2026-12-24:db-lateral-raise",
+          "2026-12-26:cable-lateral-raise",
+          "2026-12-08:cable-lateral-raise"
+        ],
+        "acts": false
+      },
+      "rear-delts": {
+        "planned_weekly_sets": 9.5,
+        "direct_weekly_sets": 5,
+        "done_4wk_avg": 7.5,
+        "verdict": "hold",
+        "why": "5 direct sets, 9.5 with the rows and wide pulldown at half, all done last week. Three of them were a single-arm cable fly in San Francisco, which trains the same muscle.",
+        "evidence": [
+          "2026-12-24:reverse-pec-deck",
+          "2026-12-21:reverse-pec-deck"
+        ],
+        "acts": false
+      },
+      "lats": {
+        "planned_weekly_sets": 13.5,
+        "direct_weekly_sets": 12,
+        "done_4wk_avg": 11.6,
+        "verdict": "hold",
+        "why": "12 direct sets, 13.5 counted, all done last week, against an average of 11.6. The wide pulldown moved up to 142.5 at New York on 21 December.",
+        "evidence": [
+          "2026-12-21:lat-pulldown-wide",
+          "2026-12-24:lat-pulldown-close"
+        ],
+        "acts": false
+      },
+      "upper-back": {
+        "planned_weekly_sets": 13,
+        "direct_weekly_sets": 6,
+        "done_4wk_avg": 11.1,
+        "verdict": "hold",
+        "why": "6 direct sets, 13 counted, all done last week, against an average of 11.1. The cable row gained reps on 21 December.",
+        "evidence": [
+          "2026-12-21:seated-cable-row-wide",
+          "2026-12-24:chest-supported-db-row"
+        ],
+        "acts": false
+      },
+      "traps": {
+        "planned_weekly_sets": 4,
+        "direct_weekly_sets": 3,
+        "done_4wk_avg": 4.8,
+        "verdict": "hold",
+        "why": "3 direct sets, 4 counted, against an average of 4.8 that still holds weeks with the deadlift. You did them as a barbell shrug behind the back on 23 December, 185 for 11.",
+        "evidence": [
+          "2026-12-23:db-shrug"
+        ],
+        "acts": false
+      },
+      "neck": {
+        "planned_weekly_sets": 4,
+        "direct_weekly_sets": 4,
+        "done_4wk_avg": 3,
+        "verdict": "hold",
+        "why": "4 direct sets, all done last week. Extension reached 15 on both sets, and flexion went to 15 lb.",
+        "evidence": [
+          "2026-12-23:plate-neck-extension",
+          "2026-12-26:plate-neck-flexion"
+        ],
+        "acts": false
+      },
+      "lower-back": {
+        "planned_weekly_sets": 1.5,
+        "direct_weekly_sets": 0,
+        "done_4wk_avg": 2.1,
+        "verdict": "hold; low on purpose until the show",
+        "why": "No direct sets, 1.5 counted from the Romanian deadlift, against an average of 2.1. The Romanian deadlift hit 195 for 10 on every set, so this muscle is still loaded once a week.",
+        "evidence": [
+          "2026-12-23:barbell-rdl"
+        ],
+        "acts": false
+      },
+      "biceps": {
+        "planned_weekly_sets": 11,
+        "direct_weekly_sets": 5,
+        "done_4wk_avg": 10.4,
+        "verdict": "hold",
+        "why": "5 direct sets, 11 counted with the pulldowns and rows at half, all done last week, against an average of 10.4.",
+        "evidence": [
+          "2026-12-21:db-curl",
+          "2026-12-24:cable-hammer-curl"
+        ],
+        "acts": false
+      },
+      "triceps": {
+        "planned_weekly_sets": 11.5,
+        "direct_weekly_sets": 6,
+        "done_4wk_avg": 11.1,
+        "verdict": "hold",
+        "why": "6 direct sets, 11.5 counted with the presses at half, all done last week, against an average of 11.1.",
+        "evidence": [
+          "2026-12-21:db-overhead-triceps-extension",
+          "2026-12-24:rope-pushdown"
+        ],
+        "acts": false
+      },
+      "forearms": {
+        "planned_weekly_sets": 6.5,
+        "direct_weekly_sets": 2,
+        "done_4wk_avg": 6,
+        "verdict": "hold",
+        "why": "2 direct sets, 6.5 counted, all done last week, against an average of 6.",
+        "evidence": [
+          "2026-12-24:cable-hammer-curl",
+          "2026-12-23:barbell-rdl"
+        ],
+        "acts": false
+      },
+      "quads": {
+        "planned_weekly_sets": 12,
+        "direct_weekly_sets": 12,
+        "done_4wk_avg": 12.8,
+        "verdict": "hold until I know your division",
+        "why": "12 direct sets, all done last week, against an average of 12.8. If you enter Men’s Physique, where board shorts cover the thighs, this comes down and the time goes to the upper body.",
+        "evidence": [
+          "2026-12-23:leg-press-low",
+          "2026-12-26:leg-press-low",
+          "2026-12-26:leg-extension"
+        ],
+        "acts": false
+      },
+      "hamstrings": {
+        "planned_weekly_sets": 10,
+        "direct_weekly_sets": 9,
+        "done_4wk_avg": 10.5,
+        "verdict": "hold",
+        "why": "9 direct sets, 10 counted, all done last week, against an average of 10.5. Both New York lifts reached the top of their range on 23 December.",
+        "evidence": [
+          "2026-12-23:barbell-rdl",
+          "2026-12-23:leg-curl"
+        ],
+        "acts": false
+      },
+      "glutes": {
+        "planned_weekly_sets": 8.5,
+        "direct_weekly_sets": 5,
+        "done_4wk_avg": 10,
+        "verdict": "hold",
+        "why": "5 direct sets, 8.5 counted, all done last week, against an average of 10 that still holds weeks with more leg sets.",
+        "evidence": [
+          "2026-12-23:barbell-rdl",
+          "2026-12-26:db-bulgarian-split-squat"
+        ],
+        "acts": false
+      },
+      "adductors": {
+        "planned_weekly_sets": 4.5,
+        "direct_weekly_sets": 0,
+        "done_4wk_avg": 5.5,
+        "verdict": "hold; the leg press covers them",
+        "why": "No direct sets, 4.5 counted from the leg press and split squat, against an average of 5.5.",
+        "evidence": [
+          "2026-12-26:leg-press-low"
+        ],
+        "acts": false
+      },
+      "abductors": {
+        "planned_weekly_sets": 0,
+        "direct_weekly_sets": 0,
+        "done_4wk_avg": 1.5,
+        "verdict": "no direct sets",
+        "why": "Nothing planned since 20 December. The average of 1.5 is the outer-hip machine that came off then.",
+        "evidence": [
+          "2026-12-16:hip-abductor"
+        ],
+        "acts": false
+      },
+      "calves": {
+        "planned_weekly_sets": 11,
+        "direct_weekly_sets": 8,
+        "done_4wk_avg": 9.6,
+        "verdict": "hold at four sets on each leg night",
+        "why": "8 direct sets, 11 with the leg curls at half, all done last week, against an average of 9.6. 320 went from 12 to 13 reps on every set.",
+        "evidence": [
+          "2026-12-23:standing-calf-raise",
+          "2026-12-26:standing-calf-raise"
+        ],
+        "acts": false
+      },
+      "abs": {
+        "planned_weekly_sets": 6,
+        "direct_weekly_sets": 6,
+        "done_4wk_avg": 6,
+        "verdict": "hold",
+        "why": "6 direct sets, all done last week, the same as the average. How they look on stage comes mostly from how lean you are.",
+        "evidence": [
+          "2026-12-23:ab-wheel-rollout",
+          "2026-12-26:ab-crunch-machine"
+        ],
+        "acts": false
+      }
+    },
+    "lifts": {
+      "smith-incline-press": {
+        "trend": "New York: 190 for 7 on all four on 12 December; 8, 8, 7, 7 on 21 December",
+        "verdict": "190 for 8 on all four on the New York Smith",
+        "acts": false,
+        "why": "Two sets are still one rep short. The weight goes up when all four reach 8. On another Smith, find a new weight.",
+        "evidence": [
+          "2026-12-21:smith-incline-press",
+          "2026-12-12:smith-incline-press"
+        ]
+      },
+      "lat-pulldown-wide": {
+        "trend": "New York: 135 for 10 on all three on 14 December; 142.5 for 8, 8, 9 on 21 December",
+        "verdict": "142.5 for 9 at New York; 130 for 8 on the San Francisco pulldown",
+        "acts": false,
+        "why": "You have not done the wide grip in San Francisco. The pulldown there gave you 130 for 10, 9, 9 on 24 December, so 130 for 8 is a fair start for the wider grip.",
+        "evidence": [
+          "2026-12-21:lat-pulldown-wide",
+          "2026-12-14:lat-pulldown-wide"
+        ]
+      },
+      "db-lateral-raise": {
+        "trend": "20 for 12, 12 on 12 December; 12 on all three on 21 and again on 24 December",
+        "verdict": "20 for 13 on the first set, 12 on the other two",
+        "acts": false,
+        "why": "Two visits in a row stopped at 12 on every set. One more rep on one set is progress you can get. Build to 15 before 25.",
+        "evidence": [
+          "2026-12-24:db-lateral-raise",
+          "2026-12-21:db-lateral-raise",
+          "2026-12-12:db-lateral-raise"
+        ]
+      },
+      "seated-cable-row-wide": {
+        "trend": "New York: 112.5 for 10 on all four on 14 December; 11, 12, 12 on 21 December",
+        "verdict": "112.5 for 12 on all three at New York, then 120",
+        "acts": false,
+        "why": "One set was one rep short of the top of the range. Not logged in San Francisco.",
+        "evidence": [
+          "2026-12-21:seated-cable-row-wide",
+          "2026-12-14:seated-cable-row-wide"
+        ]
+      },
+      "cable-crossover-low-high": {
+        "trend": "New York: 17.5 for 12 on all three on 12 December; 13, 12, 12 on 21 December",
+        "verdict": "17.5 for 13 on all three",
+        "acts": false,
+        "why": "One of the three sets got 13. Same ask again.",
+        "evidence": [
+          "2026-12-21:cable-crossover-low-high",
+          "2026-12-12:cable-crossover-low-high"
+        ]
+      },
+      "reverse-pec-deck": {
+        "trend": "New York: 112.5 for 12, 11, 11 on 8 December and 12, 12 on 21 December; a single-arm cable fly in San Francisco on 24 December, 10 lb for 10, 10, and a third set of 12 entered on 26 December",
+        "verdict": "112.5 for 13 on the New York machine; the cable fly at 10 lb for 11 a side in San Francisco",
+        "acts": false,
+        "why": "Both sets reached 12 at New York, so a rep more. The cable fly is a different lift with its own numbers.",
+        "evidence": [
+          "2026-12-24:reverse-pec-deck",
+          "2026-12-21:reverse-pec-deck",
+          "2026-12-08:reverse-pec-deck"
+        ]
+      },
+      "db-curl": {
+        "trend": "35 for 10 on all three on 14 December; 10, 10, 9 on 21 December",
+        "verdict": "35 for 10 on all three, then 40",
+        "acts": false,
+        "why": "One rep short on the last set. You have not written about your wrist since 28 November; if it hurts, use the hammer grip and tell me.",
+        "evidence": [
+          "2026-12-21:db-curl",
+          "2026-12-14:db-curl",
+          "2026-11-28:db-curl"
+        ]
+      },
+      "db-overhead-triceps-extension": {
+        "trend": "60 for 11, 11 on 8 December; 60 for 12 on all three on 21 December",
+        "verdict": "60 for 13, building to 15",
+        "acts": false,
+        "why": "All three sets got 12, so a rep more. The next pair at New York is 70, too big a jump from 12.",
+        "evidence": [
+          "2026-12-21:db-overhead-triceps-extension",
+          "2026-12-08:db-overhead-triceps-extension"
+        ]
+      },
+      "barbell-rdl": {
+        "trend": "195 for 9 on all three on 10 December; 195 for 10 on all three on 23 December",
+        "verdict": "200 for 8 or more next Legs B",
+        "acts": false,
+        "why": "Every set reached the top of the range, so the weight goes up, by a small step because you are eating less.",
+        "evidence": [
+          "2026-12-23:barbell-rdl",
+          "2026-12-10:barbell-rdl"
+        ]
+      },
+      "leg-press-low": {
+        "trend": "Legs B at New York: 220 for 10 on 10 December, 220 for 11 on 23 December. Legs A: 240 for 8 on all four at New York on 16 December; 200, 220, 240, 240 for 9 in San Francisco on 26 December",
+        "verdict": "220 for 12 next Legs B; 240 for 9 on all four next Legs A",
+        "acts": false,
+        "why": "Legs B is one rep from the top of its range. The two leg presses are different machines, so I do not read 240 for 9 in San Francisco as a gain over New York.",
+        "evidence": [
+          "2026-12-26:leg-press-low",
+          "2026-12-23:leg-press-low",
+          "2026-12-16:leg-press-low",
+          "2026-12-10:leg-press-low"
+        ]
+      },
+      "leg-curl": {
+        "trend": "New York: 172.5 for 11 on all three on 16 December, for 12 on all three on 23 December. San Francisco, 26 December: 110 for 12, then 115 for 12 and 11",
+        "verdict": "180 for 10 next time at New York; 115 for 12 in San Francisco",
+        "acts": false,
+        "why": "Not a drop: the San Francisco machine reads on a different scale. At New York every set reached the top of the range, so it goes up one step.",
+        "evidence": [
+          "2026-12-26:leg-curl",
+          "2026-12-23:leg-curl",
+          "2026-12-16:leg-curl"
+        ]
+      },
+      "standing-calf-raise": {
+        "trend": "320 for 12 on all four on 16 December; 320 for 13 on all four on 23 December at New York and on 26 December in San Francisco",
+        "verdict": "320 for 14 next Legs B at New York",
+        "acts": false,
+        "why": "A rep gained on every set on 23 December, then 13s again on a different machine. 14 is the New York target.",
+        "evidence": [
+          "2026-12-26:standing-calf-raise",
+          "2026-12-23:standing-calf-raise",
+          "2026-12-16:standing-calf-raise"
+        ]
+      },
+      "ab-wheel-rollout": {
+        "trend": "12, 12 on 10 December; 10, 10, 10 with a slow roll out asked on 23 December",
+        "verdict": "three sets of 11, still slow, next Legs B",
+        "acts": false,
+        "why": "All three sets done at the harder tempo.",
+        "evidence": [
+          "2026-12-23:ab-wheel-rollout",
+          "2026-12-10:ab-wheel-rollout"
+        ]
+      },
+      "db-shrug": {
+        "trend": "80 for 15 on all three on 9 December; a barbell shrug behind the back instead on 23 December, 185 for 11 on all three",
+        "verdict": "either lift next Legs B: dumbbells 80 for 16, or the barbell 185 for 12",
+        "acts": false,
+        "why": "You swapped it once and did not say why. The program still says dumbbells, and the barbell is a good answer to 80 being the heaviest pair. Tell me if you want the barbell to stay.",
+        "evidence": [
+          "2026-12-23:db-shrug",
+          "2026-12-09:db-shrug"
+        ]
+      },
+      "plate-neck-extension": {
+        "trend": "12.5 for 14, 15 on 9 December; 15, 15 on 23 December",
+        "verdict": "12.5 for 16 next Legs B",
+        "acts": false,
+        "why": "15 on both, the bottom of 15 to 20. Reps before weight on the neck.",
+        "evidence": [
+          "2026-12-23:plate-neck-extension",
+          "2026-12-09:plate-neck-extension"
+        ]
+      },
+      "db-shoulder-press": {
+        "trend": "50 for 10 on all three on 1 and 8 December; 45 for 12 on all three on 24 December because the 50s were taken",
+        "verdict": "50 for 11 next Upper B, or 45 for 13 if they are taken",
+        "acts": false,
+        "why": "45 for 12 is a full night’s work, not a step back, but it does not show whether 50 for 11 is there yet.",
+        "evidence": [
+          "2026-12-24:db-shoulder-press",
+          "2026-12-08:db-shoulder-press",
+          "2026-12-01:db-shoulder-press"
+        ]
+      },
+      "machine-chest-press": {
+        "trend": "New York: 180 for 8, 8, 9 on 8 December, 172.5 for 12 on all three on 12 December. San Francisco, 24 December: 115 for 8, 8, 8, 9",
+        "verdict": "115 for 9 on all four in San Francisco; 180 for 9 at New York",
+        "acts": false,
+        "why": "Not a drop: the two machines read on different scales. Each is compared only with itself.",
+        "evidence": [
+          "2026-12-24:machine-chest-press",
+          "2026-12-12:machine-chest-press",
+          "2026-12-08:machine-chest-press"
+        ]
+      },
+      "chest-supported-db-row": {
+        "trend": "60 for 12 on all three on 9 December; the MTS row machine instead on 24 December, 70 for 11, then 80 for 8 and 9",
+        "verdict": "MTS row 80 for 9 on all three in San Francisco; the 70 dumbbells for 8 at New York",
+        "acts": false,
+        "why": "A machine row, not the dumbbell row, so its numbers stand alone. At New York the dumbbell row had earned the 70s.",
+        "evidence": [
+          "2026-12-24:chest-supported-db-row",
+          "2026-12-09:chest-supported-db-row"
+        ]
+      },
+      "lat-pulldown-close": {
+        "trend": "New York: 142.5 for 8 on all three on 2 December, for 9 on 9 December. San Francisco, 24 December: 130 for 10, 9, 9",
+        "verdict": "130 for 10 on all three in San Francisco; 142.5 for 10 at New York",
+        "acts": false,
+        "why": "Different machines, each climbing from its own number.",
+        "evidence": [
+          "2026-12-24:lat-pulldown-close",
+          "2026-12-09:lat-pulldown-close",
+          "2026-12-02:lat-pulldown-close"
+        ]
+      },
+      "rope-pushdown": {
+        "trend": "New York: 52.5 for 12, then 57.5 for 10, 10 on 8 December. San Francisco, 24 December: 50 for 12, 8, 9",
+        "verdict": "50 for 10 on all three in San Francisco; 57.5 for 10 at New York",
+        "acts": false,
+        "why": "The last two sets fell under 10 on 24 December, so 50 stays until all three hold 10.",
+        "evidence": [
+          "2026-12-24:rope-pushdown",
+          "2026-12-08:rope-pushdown"
+        ]
+      },
+      "cable-hammer-curl": {
+        "trend": "44 for 11 on all three on 14 December; dumbbell hammer curls instead on 24 December, 40 for 12 and 45 for 7",
+        "verdict": "44 for 12 on the cable, or 40 for 12 with dumbbells",
+        "acts": false,
+        "why": "45 was too heavy for 10 to 12 reps. If you use dumbbells, stay at 40 for both sets.",
+        "evidence": [
+          "2026-12-24:cable-hammer-curl",
+          "2026-12-14:cable-hammer-curl"
+        ]
+      },
+      "db-bulgarian-split-squat": {
+        "trend": "30 for 9, 9 on 16 December; a single-leg lunge instead on 26 December, 30 for 6 and 8",
+        "verdict": "30 for 10 next Legs A; if you lunge, 30 for 8 on both",
+        "acts": false,
+        "why": "A different lift, so I do not read 6 and 8 as a loss of strength.",
+        "evidence": [
+          "2026-12-26:db-bulgarian-split-squat",
+          "2026-12-16:db-bulgarian-split-squat"
+        ]
+      },
+      "cable-lateral-raise": {
+        "trend": "New York: 12.5 for 11 on all three on 14 December. San Francisco, 26 December: 15 for 12, 10, 10",
+        "verdict": "15 for 11 in San Francisco next Legs A; 12.5 for 12 at New York",
+        "acts": false,
+        "why": "The last two sets were under 12, so 15 stays until all three get there.",
+        "evidence": [
+          "2026-12-26:cable-lateral-raise",
+          "2026-12-14:cable-lateral-raise"
+        ]
+      },
+      "leg-extension": {
+        "trend": "New York: 165 for 13, 12, 10 on 16 December. San Francisco, 26 December: 165 for 12, 160 for 12, 12",
+        "verdict": "160 for 13 in San Francisco; 165 for 13 at New York",
+        "acts": false,
+        "why": "All three sets held 12 on 26 December, after the leg press.",
+        "evidence": [
+          "2026-12-26:leg-extension",
+          "2026-12-16:leg-extension"
+        ]
+      },
+      "ab-crunch-machine": {
+        "trend": "New York: 80 for 10 on all three on 16 December. San Francisco, 26 December: 80 for 11, 120 for 12, 130 for 12",
+        "verdict": "130 for 12 on all three in San Francisco; 80 for 11 at New York",
+        "acts": false,
+        "why": "Not a 50 lb jump: the San Francisco machine is easier at the same number. 130 is where to start there.",
+        "evidence": [
+          "2026-12-26:ab-crunch-machine",
+          "2026-12-16:ab-crunch-machine"
+        ]
+      },
+      "plate-neck-flexion": {
+        "trend": "12.5 for 10, 12 on 12 December; 15 for 12, 10 on 26 December",
+        "verdict": "15 for 12 on both next Legs A",
+        "acts": false,
+        "why": "You went up a step before both sets had 12 at 12.5, and it held inside 10 to 12. Stay at 15.",
+        "evidence": [
+          "2026-12-26:plate-neck-flexion",
+          "2026-12-12:plate-neck-flexion"
+        ]
+      },
+      "easy-cardio": {
+        "trend": "new on the card today; never logged as a slot. None is logged since I asked for three sessions a week on 16 December",
+        "verdict": "added: 30 minutes at the end of Upper A and Upper B",
+        "acts": true,
+        "why": "You do what is on the card. Cardio was not on it, and I could not tell whether it was happening.",
+        "evidence": [
+          "2026-12-21:smith-incline-press",
+          "2026-12-24:machine-chest-press"
+        ]
+      }
+    },
+    "prep": {
+      "weeks_out": 9,
+      "bodyweight_last": "2026-12-21",
+      "plan": "Training: four nights a week, Upper A, Legs B, Upper B, Legs A, with 30 minutes of easy cardio closing both upper nights. While you get leaner, holding a weight at the same reps is a win; weight goes up when every set reaches the top of its range. Calendar: prep to 10 January; a lighter week 11 to 17 January, dropped only if your nights fall well under four a week and the lifts are holding; prep 18 January to 21 February; the final week 22 February to 1 March, with its own lighter sessions written before it starts. Fat loss: about 300 calories a day less than you normally eat, from carbs and fats, with about 200 g of protein, unless someone else sets your diet; 10,000 steps a day; three 30-minute cardio sessions a week, two on the card and one on a rest day. On 5 January I decide with whatever is logged: morning weights first, then gym weights, then your waist. From 200 on 21 December, 196 to 198 is on track and nothing changes. Higher, with the food cut really being done: about 250 fewer calories a day and a fourth cardio session. Higher because the food cut has not started: the job is to start it. Under 196, or your main lifts drop: more food. No weight and no waist number: I assume it is too slow, and steps go to 12,000 and cardio to four sessions. Where this ends: from 200 on 21 December, 1 to 1.5 lb a week until 1 March is about 185 to 190. I cannot say whether that is lean enough until you tell me what your photos show.",
+      "next_step": "Tonight: Upper A, the cardio, and your bodyweight entered with the workout. Tomorrow morning: the first morning weight, your waist and the four photos.",
+      "data_missing": [
+        "your division",
+        "a bodyweight since 21 December, and any morning weight",
+        "a waist measurement and one line on your photos",
+        "steps and cardio (none logged this prep)",
+        "what you eat on a normal day, whether the food cut has started, and whether someone else sets your diet",
+        "how long you are in San Francisco, and what that gym has"
+      ]
+    }
+  },
+  "answers": [
+    {
+      "key": "2026-12-24:db-shoulder-press",
+      "date": "2026-12-24",
+      "scope": "db-shoulder-press",
+      "note": "50s were taken",
+      "status": "answered",
+      "answer": "Right call. 45 for 12 on all three sets is a full night’s work and does not count against you. It changes nothing in the program: next Upper B still asks 50 for 11. If the 50s are taken again, do 45 for 13."
+    }
+  ],
+  "changes_today": [
+    {
+      "version": 36,
+      "date": "2026-12-28",
+      "session": "UpperA",
+      "exercise": "easy-cardio",
+      "kind": "add",
+      "before": null,
+      "after": {
+        "id": "easy-cardio",
+        "sets": 1,
+        "repMin": 30,
+        "repMax": 30,
+        "repUnit": "min",
+        "rest": 60,
+        "note": "Any easy machine or a brisk walk, at a pace where you can still talk. Doing it later? Finish this workout now and use Log cardio on Mission Control instead. Log it in one place only."
+      },
+      "why": "You did every set on your card on all four nights last week. The three cardio sessions a week I asked for on 16 December are not on your card, and none is logged. So two of them move onto it: 30 easy minutes as the last line of Upper A, after the lifting. Losing fat is what decides how you look on 1 March, and it is the part I can see least. The lifting itself does not change.",
+      "evidence": [
+        "2026-12-21:smith-incline-press",
+        "2026-12-23:barbell-rdl",
+        "2026-12-24:machine-chest-press",
+        "2026-12-26:leg-press-low"
+      ]
+    },
+    {
+      "version": 36,
+      "date": "2026-12-28",
+      "session": "UpperB",
+      "exercise": "easy-cardio",
+      "kind": "add",
+      "before": null,
+      "after": {
+        "id": "easy-cardio",
+        "sets": 1,
+        "repMin": 30,
+        "repMax": 30,
+        "repUnit": "min",
+        "rest": 60,
+        "note": "Any easy machine or a brisk walk, at a pace where you can still talk. Doing it later? Finish this workout now and use Log cardio on Mission Control instead. Log it in one place only."
+      },
+      "why": "The same 30 easy minutes close Upper B. Upper nights, not leg nights, so your legs stay fresh for the leg press.",
+      "evidence": [
+        "2026-12-24:machine-chest-press",
+        "2026-12-26:leg-press-low"
+      ]
+    },
+    {
+      "version": 36,
+      "date": "2026-12-28",
+      "kind": "conditioning",
+      "before": {
+        "steps_per_day": 10000,
+        "weigh_in": "Every morning, after the bathroom and before you eat or drink: same scale, light clothes or none, and enter the number here. If you miss it, enter your weight with that day's workout instead. Once a week: measure your waist with a tape at the navel, relaxed, and take four photos in the same spot and light: front relaxed, side, back relaxed, front with abs tight. If you did not do the first one on 23 December, do it the next morning you can. Then repeat it every seven days. Put the waist number in a workout note with one line on what the photos show, because I cannot see them: can you see your upper abs relaxed, your lower abs, and is there still fat over your lower back?",
+        "note": "Food: about 300 calories a day less than you normally eat, taken from carbs and fats, with about 200 g of protein. If someone else sets your diet, follow them and tell me in a workout note. On 30 December I check whether the food cut, the steps and the cardio are being done, and count your gym nights. If they are not being done, the targets stay and the job is to do them. I judge how fast you are losing only from two full weeks of morning weights, at least four mornings in each, so about 7 January if you start on 25 December. About 1 to 1.5 lb a week: nothing changes. Slower: about 250 fewer calories a day and a fourth cardio session. Faster than 2 lb a week, or your main lifts drop: more food. Your waist can decide sooner: two measurements a full week apart with no drop means 12,000 steps and a fourth cardio session. Posing: 10 minutes every day in front of a mirror, barefoot. Front relaxed, quarter turn right, back relaxed, quarter turn left; hold each 20 seconds, breathing, abs drawn in. When you tell me your division I add its mandatory poses.",
+        "cardio": [
+          {
+            "what": "Easy steady cardio: elliptical, bike or a brisk walk, at a pace where you can still talk",
+            "minutes": 30,
+            "per_week": 3,
+            "note": "From 16 December, after an upper-body night or on a rest day, not before leg work. It is on top of the steps. Log each one."
+          }
+        ]
+      },
+      "after": {
+        "steps_per_day": 10000,
+        "weigh_in": "Every morning, after the bathroom and before you eat or drink: weigh yourself and enter the number here. While you travel use one scale there, and switch back at home. If you miss a morning, enter your weight with that day's workout. Once a week, in the morning: measure your waist with a tape at the navel, relaxed, and take four photos in the same light: front, side, back, and front with abs tight. I cannot see the photos, so put the waist number in a workout note with one line: can you see your upper abs, your lower abs, and is there still fat over your lower back?",
+        "note": "Food: about 300 calories a day less than you normally eat, from carbs and fats, with about 200 g of protein. If someone else sets your diet, follow them and tell me in a workout note. On 5 January I decide with whatever you have logged by then. From 200 on 21 December, 196 to 198 means nothing changes. Higher than that, with the food cut really being done: about 250 fewer calories a day and a fourth cardio session. Under 196, or your main lifts drop: more food. No weight and no waist number: I assume it is too slow, and steps go to 12,000 and cardio to four sessions. Posing: 10 minutes a day in front of a mirror, barefoot. Front, quarter turn right, back, quarter turn left; hold each 20 seconds, breathing, abs drawn in. When you tell me your division I add its poses.",
+        "cardio": [
+          {
+            "what": "Easy steady cardio: any machine or a brisk walk, at a pace where you can still talk",
+            "minutes": 30,
+            "per_week": 3,
+            "note": "Two of the three are now the last line of Upper A and Upper B. Do the third on a rest day and log it. It is on top of the steps.",
+            "exercise": "easy-cardio"
+          }
+        ]
+      },
+      "why": "The targets are the same: 10,000 steps, three cardio sessions, about 300 calories less a day. Cardio is now counted from your Upper A and Upper B cards. The text is shorter, the dates that had passed are gone, and it says what to do about scales while you travel. The check on your fat loss is now fixed for 5 January, with whatever weights exist, because waiting for two perfect weeks of mornings kept pushing it back. It also says what happens if nothing is logged.",
+      "evidence": [
+        "2026-12-21:bodyweight",
+        "2026-12-12:bodyweight"
+      ]
+    }
+  ],
+  "deferred": [],
+  "overrides": [
+    {
+      "exercise": "smith-incline-press",
+      "session": "UpperA",
+      "reason": "190 for 8, 8, 7, 7 at New York on 21 December, so 8 on all four tonight. That is the New York Smith. On another one, start light and find the weight where 8 is hard; with no Smith, do incline dumbbell press.",
+      "sets": [
+        {
+          "weight": 190,
+          "reps": 8
+        },
+        {
+          "weight": 190,
+          "reps": 8
+        },
+        {
+          "weight": 190,
+          "reps": 8
+        },
+        {
+          "weight": 190,
+          "reps": 8
+        }
+      ]
+    },
+    {
+      "exercise": "lat-pulldown-wide",
+      "session": "UpperA",
+      "reason": "142.5 for 8, 8, 9 at New York on 21 December, so 9 on all three. In San Francisco: 130 for 8, because the pulldown there gave you 130 for 10, 9, 9 with the close grip.",
+      "sets": [
+        {
+          "weight": 142.5,
+          "reps": 9
+        },
+        {
+          "weight": 142.5,
+          "reps": 9
+        },
+        {
+          "weight": 142.5,
+          "reps": 9
+        }
+      ]
+    },
+    {
+      "exercise": "db-lateral-raise",
+      "session": "UpperA",
+      "reason": "20 for 12 on all three on 21 and 24 December. One more rep on the first set tonight.",
+      "sets": [
+        {
+          "weight": 20,
+          "reps": 13
+        },
+        {
+          "weight": 20,
+          "reps": 12
+        },
+        {
+          "weight": 20,
+          "reps": 12
+        }
+      ]
+    },
+    {
+      "exercise": "seated-cable-row-wide",
+      "session": "UpperA",
+      "reason": "112.5 for 11, 12, 12 at New York on 21 December, so 12 on all three. No cable row in San Francisco? Use the MTS row at 80 for 9 and log it as that.",
+      "sets": [
+        {
+          "weight": 112.5,
+          "reps": 12
+        },
+        {
+          "weight": 112.5,
+          "reps": 12
+        },
+        {
+          "weight": 112.5,
+          "reps": 12
+        }
+      ]
+    },
+    {
+      "exercise": "cable-crossover-low-high",
+      "session": "UpperA",
+      "reason": "17.5 for 13, 12, 12 at New York on 21 December, so 13 on all three. If the cables only offer 15, do 15 reps.",
+      "sets": [
+        {
+          "weight": 17.5,
+          "reps": 13
+        },
+        {
+          "weight": 17.5,
+          "reps": 13
+        },
+        {
+          "weight": 17.5,
+          "reps": 13
+        }
+      ]
+    },
+    {
+      "exercise": "reverse-pec-deck",
+      "session": "UpperA",
+      "reason": "112.5 for 12, 12 at New York on 21 December, so 13. In San Francisco, the single-arm cable fly you did on 24 December: 10 for 11 a side.",
+      "sets": [
+        {
+          "weight": 112.5,
+          "reps": 13
+        },
+        {
+          "weight": 112.5,
+          "reps": 13
+        }
+      ]
+    },
+    {
+      "exercise": "db-curl",
+      "session": "UpperA",
+      "reason": "35 for 10, 10, 9 on 21 December. 10 on all three tonight, then 40 next time.",
+      "sets": [
+        {
+          "weight": 35,
+          "reps": 10
+        },
+        {
+          "weight": 35,
+          "reps": 10
+        },
+        {
+          "weight": 35,
+          "reps": 10
+        }
+      ]
+    },
+    {
+      "exercise": "db-overhead-triceps-extension",
+      "session": "UpperA",
+      "reason": "60 for 12 on all three on 21 December, so 13 tonight. No 60? Use 50 for 15.",
+      "sets": [
+        {
+          "weight": 60,
+          "reps": 13
+        },
+        {
+          "weight": 60,
+          "reps": 13
+        },
+        {
+          "weight": 60,
+          "reps": 13
+        }
+      ]
+    },
+    {
+      "exercise": "easy-cardio",
+      "session": "UpperA",
+      "reason": "New on the card: 30 easy minutes after lifting. If you do it later, finish the workout now and use Log cardio on Mission Control.",
+      "sets": [
+        {
+          "weight": 0,
+          "reps": 30
+        }
+      ]
+    }
+  ],
+  "audit": {
+    "reviewer_ran": true,
+    "findings": [
+      {
+        "finding": "The card mixed two gyms: the wide pulldown was loaded for San Francisco and every other machine for New York, and the brief was a long list of swaps.",
+        "disposition": "fixed",
+        "why": "Every machine number is now a New York number, where each of these lifts has a history. The San Francisco option is in the line under each lift, and the brief is one line per lift.",
+        "evidence": [
+          "2026-12-21:lat-pulldown-wide",
+          "2026-12-24:lat-pulldown-close"
+        ]
+      },
+      {
+        "finding": "The calf press entry said a rep was gained twice. It was gained once, at New York; 26 December repeated 13 on a different machine.",
+        "disposition": "fixed",
+        "why": "Corrected, and 320 for 14 is now named as the New York target.",
+        "evidence": [
+          "2026-12-16:standing-calf-raise",
+          "2026-12-23:standing-calf-raise",
+          "2026-12-26:standing-calf-raise"
+        ]
+      },
+      {
+        "finding": "The cardio line said to do it later and log it on the card, which would leave the workout open. The 24 December workout has a set entered on 26 December.",
+        "disposition": "fixed",
+        "why": "The card now says to finish the workout and use Log cardio on Mission Control if he does it later, and to log it in one place only, because both would count as two sessions.",
+        "evidence": [
+          "2026-12-24:reverse-pec-deck"
+        ]
+      },
+      {
+        "finding": "The San Francisco cable fly target of 12 a side rested on one set entered two days later.",
+        "disposition": "fixed",
+        "why": "The target is now 11 a side, and the trend says when that third set was entered.",
+        "evidence": [
+          "2026-12-24:reverse-pec-deck"
+        ]
+      },
+      {
+        "finding": "The brief gave cardio as the fat-loss step and never asked about food, which matters more, or named tomorrow’s weight and waist.",
+        "disposition": "fixed",
+        "why": "The brief now asks yes or no whether the 300-calorie cut has started, says food moves the weight more than cardio, and names tomorrow’s weigh-in, waist and photos.",
+        "evidence": [
+          "2026-12-21:bodyweight"
+        ]
+      },
+      {
+        "finding": "The fat-loss decision had slid from 30 December to 7 January to 12 January, with nothing decided if no weights came in.",
+        "disposition": "fixed",
+        "why": "It is fixed at 5 January with whatever is logged. The weights that count as on track are written down, and so is what happens if nothing is logged: 12,000 steps and four cardio sessions.",
+        "evidence": [
+          "2026-12-12:bodyweight",
+          "2026-12-21:bodyweight"
+        ]
+      },
+      {
+        "finding": "The review said the fat loss could not be seen and left out the weights he has logged: about 202 on 8 to 12 December, 200 on 21 December.",
+        "disposition": "fixed",
+        "why": "The brief, a flag and the block review now give that drop, and say part of it may be water.",
+        "evidence": [
+          "2026-12-08:bodyweight",
+          "2026-12-10:bodyweight",
+          "2026-12-12:bodyweight",
+          "2026-12-21:bodyweight"
+        ]
+      },
+      {
+        "finding": "The January lighter week had two different rules.",
+        "disposition": "fixed",
+        "why": "One rule in both places: it stands unless his nights fall well under four a week and the lifts are holding.",
+        "evidence": [
+          "2026-12-26:leg-press-low"
+        ]
+      }
+    ]
+  }
+}

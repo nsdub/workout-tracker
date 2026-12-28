@@ -40,5 +40,29 @@
     },
     "photos": "His photos of the whole gym, sent in chat 2026-07-23. He said on 2026-11-18: \"i even gave you fucking pictures of everything in the gym\". This list was missing them until 2026-11-18.",
     "note": "This is his New York building gym: the photos he sent on 2026-07-23 plus what the log proves. Program only what is under known. Never program anything under absent, and never ask him about it again. Equipment not in either list: assume it is not there."
+  },
+  "Planet Fitness SF": {
+    "known": {
+      "chest-press-machine": "logged 2026-12-24 (115 for 8, 8, 8, 9); a different scale from New York, where he had done 180 for 8, 8, 9",
+      "mts-row": "logged as \"Mts row\" 2026-12-24 in the chest-supported row slot (70 for 11, 80 for 8, 80 for 9)",
+      "pulldown": "logged as \"Life fitness pulldown machine\" 2026-12-24 (130 for 10, 9, 9)",
+      "cable-station": "rope pushdown 50 and single-arm rear delt fly 10 on 2026-12-24; cable lateral raise 15 on 2026-12-26",
+      "dumbbells-logged": "20, 40 and 45 on 2026-12-24, 30 on 2026-12-26; his note of 2026-12-24 \"50s were taken\" says there are 50s",
+      "leg-press": "logged 2026-12-26 (200, 220, 240, 240 for 9; calf press 320 for 13 on four sets)",
+      "leg-curl": "logged 2026-12-26 (110 for 12, 115 for 12, 115 for 11); a different scale from New York, 172.5 for 12 on 2026-12-23",
+      "leg-extension": "logged 2026-12-26 (165 for 12, 160 for 12, 12)",
+      "ab-crunch-machine": "logged 2026-12-26 (80 for 11, 120 for 12, 130 for 12); a different scale from New York",
+      "weight-plates": "neck flexion with 15 on 2026-12-26"
+    },
+    "unknown": [
+      "Smith machine",
+      "seated cable row",
+      "rear pec deck (he did a cable rear delt fly in that slot on 2026-12-24 and did not say why)",
+      "barbell",
+      "dumbbells above 50",
+      "cardio machines"
+    ],
+    "absent": {},
+    "note": "Built only from two logged nights, 2026-12-24 and 2026-12-26. He has sent no photos of it. Its machines read differently from New York, so never carry a machine weight across."
   }
 }
