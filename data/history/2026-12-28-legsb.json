@@ -1,0 +1,145 @@
+{
+  "date": "2026-12-28",
+  "session_type": "LegsB",
+  "phase": "meso3",
+  "week": 14,
+  "exercises": [
+    {
+      "id": "barbell-rdl",
+      "name": "Barbell RDL",
+      "sets": [
+        {
+          "weight": 195,
+          "reps": 6,
+          "at": 1798503660977
+        },
+        {
+          "weight": 195,
+          "reps": 6,
+          "at": 1798503820649
+        },
+        {
+          "weight": 195,
+          "reps": 6,
+          "at": 1798503964729
+        }
+      ]
+    },
+    {
+      "id": "leg-press-low",
+      "name": "Leg Press (feet low)",
+      "as": "Glute machine",
+      "sets": [
+        {
+          "weight": 110,
+          "reps": 11,
+          "at": 1798504932780,
+          "restEndedAt": 1798504444612
+        },
+        {
+          "weight": 110,
+          "reps": 11,
+          "at": 1798505104159
+        }
+      ]
+    },
+    {
+      "id": "leg-curl",
+      "name": "Leg Curl",
+      "sets": [],
+      "note": "Not available"
+    },
+    {
+      "id": "standing-calf-raise",
+      "name": "Calf Press (leg press)",
+      "as": "Calf extension machine",
+      "sets": [
+        {
+          "weight": 240,
+          "reps": 13,
+          "at": 1798504087852
+        },
+        {
+          "weight": 240,
+          "reps": 12,
+          "at": 1798504195158,
+          "restEndedAt": 1798504162865
+        },
+        {
+          "weight": 240,
+          "reps": 12,
+          "at": 1798504252699
+        },
+        {
+          "weight": 240,
+          "reps": 13,
+          "at": 1798504369597,
+          "restEndedAt": 1798504327716
+        }
+      ]
+    },
+    {
+      "id": "ab-wheel-rollout",
+      "name": "Ab Wheel Rollout",
+      "sets": [
+        {
+          "weight": 0,
+          "reps": 10,
+          "at": 1798506646108
+        },
+        {
+          "weight": 0,
+          "reps": 10,
+          "at": 1798506853664,
+          "restEndedAt": 1798506706119
+        }
+      ]
+    },
+    {
+      "id": "db-shrug",
+      "name": "DB Shrug",
+      "sets": [
+        {
+          "weight": 75,
+          "reps": 14,
+          "at": 1798505267689
+        },
+        {
+          "weight": 75,
+          "reps": 14,
+          "at": 1798505393690,
+          "restEndedAt": 1798505342710
+        },
+        {
+          "weight": 75,
+          "reps": 14,
+          "at": 1798505505647,
+          "restEndedAt": 1798505468696
+        }
+      ],
+      "note": "No 80s in this gym"
+    },
+    {
+      "id": "plate-neck-extension",
+      "name": "Lying Plate Neck Extension",
+      "sets": [
+        {
+          "weight": 15,
+          "reps": 12,
+          "at": 1798505596251,
+          "restEndedAt": 1798505580659
+        },
+        {
+          "weight": 15,
+          "reps": 12,
+          "at": 1798506638062,
+          "restEndedAt": 1798505656264
+        }
+      ]
+    }
+  ],
+  "world": "groomer",
+  "gym": "Planet Fitness SF",
+  "mins": 53,
+  "startedAt": 1798501477403
+}
