@@ -45,24 +45,30 @@
     "known": {
       "chest-press-machine": "logged 2026-12-24 (115 for 8, 8, 8, 9); a different scale from New York, where he had done 180 for 8, 8, 9",
       "mts-row": "logged as \"Mts row\" 2026-12-24 in the chest-supported row slot (70 for 11, 80 for 8, 80 for 9)",
-      "pulldown": "logged as \"Life fitness pulldown machine\" 2026-12-24 (130 for 10, 9, 9)",
+      "pulldown": "logged as \"Life fitness pulldown machine\" 2026-12-24 (130 for 10, 9, 9); wide pulldown 2026-12-27 (140 for 9, 145 for 8, 8), logged without naming the machine",
       "cable-station": "rope pushdown 50 and single-arm rear delt fly 10 on 2026-12-24; cable lateral raise 15 on 2026-12-26",
-      "dumbbells-logged": "20, 40 and 45 on 2026-12-24, 30 on 2026-12-26; his note of 2026-12-24 \"50s were taken\" says there are 50s",
+      "dumbbells-logged": "15, 20, 35 and 65 on 2026-12-27, 75 on 2026-12-28, 30 on 2026-12-26, 20, 40 and 45 on 2026-12-24; his note of 2026-12-24 \"50s were taken\" says there are 50s",
       "leg-press": "logged 2026-12-26 (200, 220, 240, 240 for 9; calf press 320 for 13 on four sets)",
-      "leg-curl": "logged 2026-12-26 (110 for 12, 115 for 12, 115 for 11); a different scale from New York, 172.5 for 12 on 2026-12-23",
+      "leg-curl": "logged 2026-12-26 (110 for 12, 115 for 12, 115 for 11); a different scale from New York, 172.5 for 12 on 2026-12-23; on 2026-12-28 he wrote \"Not available\", so it can be missing or taken",
       "leg-extension": "logged 2026-12-26 (165 for 12, 160 for 12, 12)",
       "ab-crunch-machine": "logged 2026-12-26 (80 for 11, 120 for 12, 130 for 12); a different scale from New York",
-      "weight-plates": "neck flexion with 15 on 2026-12-26"
+      "weight-plates": "neck flexion with 15 on 2026-12-26, neck extension with 15 on 2026-12-28",
+      "smith-machine": "smith incline press logged 2026-12-27 (190 for 8, 8, then 195 for 8, 7)",
+      "seated-cable-row": "logged 2026-12-27 (110 for 10 on all three)",
+      "reverse-pec-deck": "logged 2026-12-27 (100 for 12, 13)",
+      "barbell": "barbell RDL logged 2026-12-28 (195 for 6 on all three); New York was 195 for 10 on 2026-12-23, and he did not say what bar it was, so a free bar here is not confirmed; it could be the Smith",
+      "glute-machine": "logged as \"Glute machine\" 2026-12-28 in the Legs B leg press slot (110 for 11, 11)",
+      "calf-extension-machine": "logged as \"Calf extension machine\" 2026-12-28 (240 for 13, 12, 12, 13)",
+      "ab-wheel": "logged 2026-12-28 (10, 10)"
     },
     "unknown": [
-      "Smith machine",
-      "seated cable row",
-      "rear pec deck (he did a cable rear delt fly in that slot on 2026-12-24 and did not say why)",
-      "barbell",
-      "dumbbells above 50",
-      "cardio machines"
+      "cardio machines",
+      "whether there is a free barbell (see barbell)",
+      "whether the leg press was available on 2026-12-28 (he did a glute machine and a calf extension machine in its two slots)"
     ],
-    "absent": {},
-    "note": "Built only from two logged nights, 2026-12-24 and 2026-12-26. He has sent no photos of it. Its machines read differently from New York, so never carry a machine weight across."
+    "absent": {
+      "dumbbells-80": "he said on 2026-12-28: \"No 80s in this gym\""
+    },
+    "note": "Built only from the four logged nights of 24, 26, 27 and 28 December,. He has sent no photos of it. Its machines read differently from New York, so never carry a machine weight across."
   }
 }

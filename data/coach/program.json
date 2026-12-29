@@ -1,6 +1,6 @@
 {
-  "version": 36,
-  "date": "2026-12-28",
+  "version": 37,
+  "date": "2026-12-29",
   "written_by": "daily-training-brief",
   "note": "v1 is the snapshot of plan.json with every decision the athlete accepted through 2026-10-13. From here the daily review owns this file.",
   "sessions": {
@@ -106,7 +106,11 @@
           "repMin": 10,
           "repMax": 12,
           "rest": 180,
-          "seed": 190
+          "seed": 190,
+          "alternates": [
+            "leg-extension"
+          ],
+          "note": "If the leg press is taken or missing: leg extension, 12 to 15 reps. About 160 in San Francisco, 165 at New York."
         },
         {
           "id": "leg-curl",
@@ -114,7 +118,11 @@
           "repMin": 10,
           "repMax": 12,
           "rest": 90,
-          "seed": 135
+          "seed": 135,
+          "alternates": [
+            "db-leg-curl"
+          ],
+          "note": "If the machine is taken or missing: lying dumbbell leg curl, one dumbbell between your feet. Try 25 for 12 and adjust after the first set."
         },
         {
           "id": "standing-calf-raise",
@@ -142,8 +150,8 @@
         {
           "id": "plate-neck-extension",
           "sets": 2,
-          "repMin": 15,
-          "repMax": 20,
+          "repMin": 12,
+          "repMax": 15,
           "rest": 60,
           "seed": 10
         }
@@ -268,7 +276,11 @@
           "repMin": 10,
           "repMax": 12,
           "rest": 90,
-          "seed": 135
+          "seed": 135,
+          "alternates": [
+            "db-rdl"
+          ],
+          "note": "If the machine is taken or missing: dumbbell Romanian deadlift. Try 50 in each hand for 12 and adjust after the first set."
         },
         {
           "id": "leg-extension",
@@ -405,6 +417,26 @@
         "Pick any cardio machine that is free, or walk outside, and keep one steady pace for the whole time.",
         "The pace is right if you can still talk in full sentences; if you cannot, slow down.",
         "It is there to burn fat without tiring your legs for the next leg night, so harder is not better."
+      ]
+    },
+    "db-leg-curl": {
+      "name": "Lying Dumbbell Leg Curl",
+      "role": "hypertrophy",
+      "compound": false,
+      "muscles": {
+        "primary": [
+          "hamstrings"
+        ],
+        "secondary": [
+          "calves"
+        ]
+      },
+      "equipment": "dumbbell",
+      "pattern": "isolation",
+      "howto": [
+        "Lie face down on a flat bench with your knees just past the end, and hold one dumbbell upright between your feet, with the top plate resting on your soles.",
+        "Curl your heels toward your backside with your hips pressed into the bench, and stop just before your shins point straight up so the dumbbell stays secure.",
+        "Take three seconds to lower it until your legs are almost straight."
       ]
     }
   },
@@ -4270,6 +4302,182 @@
         "2026-12-21:bodyweight",
         "2026-12-12:bodyweight"
       ]
+    },
+    {
+      "version": 37,
+      "date": "2026-12-29",
+      "exercise": "db-leg-curl",
+      "kind": "add",
+      "before": null,
+      "after": {
+        "id": "db-leg-curl"
+      },
+      "why": "A new backup lift for nights when there is no leg curl machine: the same curl, lying on a flat bench with one dumbbell between your feet. It is not on your card unless you swap it in.",
+      "evidence": [
+        "2026-12-28:note"
+      ]
+    },
+    {
+      "version": 37,
+      "date": "2026-12-29",
+      "session": "LegsB",
+      "exercise": "leg-press-low",
+      "kind": "alternates",
+      "before": {
+        "id": "leg-press-low",
+        "sets": 3,
+        "repMin": 10,
+        "repMax": 12,
+        "rest": 180,
+        "seed": 190
+      },
+      "after": {
+        "id": "leg-press-low",
+        "sets": 3,
+        "repMin": 10,
+        "repMax": 12,
+        "rest": 180,
+        "seed": 190,
+        "alternates": [
+          "leg-extension"
+        ],
+        "note": "If the leg press is taken or missing: leg extension, 12 to 15 reps. About 160 in San Francisco, 165 at New York."
+      },
+      "why": "On 28 December a glute machine took the place of the leg press, so your thighs got no direct work that night. The leg press is the only thigh lift on Legs B, so the card now carries a backup that does train them: the leg extension.",
+      "evidence": [
+        "2026-12-28:leg-press-low",
+        "2026-12-26:leg-extension"
+      ]
+    },
+    {
+      "version": 37,
+      "date": "2026-12-29",
+      "session": "LegsB",
+      "exercise": "leg-curl",
+      "kind": "alternates",
+      "before": {
+        "id": "leg-curl",
+        "sets": 3,
+        "repMin": 10,
+        "repMax": 12,
+        "rest": 90,
+        "seed": 135
+      },
+      "after": {
+        "id": "leg-curl",
+        "sets": 3,
+        "repMin": 10,
+        "repMax": 12,
+        "rest": 90,
+        "seed": 135,
+        "alternates": [
+          "db-leg-curl"
+        ],
+        "note": "If the machine is taken or missing: lying dumbbell leg curl, one dumbbell between your feet. Try 25 for 12 and adjust after the first set."
+      },
+      "why": "The leg curl was not available on 28 December, so three hamstring sets were lost. The backup on Legs B is the same curl with a dumbbell, not another deadlift, because this night already opens with Romanian deadlifts.",
+      "evidence": [
+        "2026-12-28:note",
+        "2026-12-28:barbell-rdl"
+      ]
+    },
+    {
+      "version": 37,
+      "date": "2026-12-29",
+      "session": "LegsA",
+      "exercise": "leg-curl",
+      "kind": "alternates",
+      "before": {
+        "id": "leg-curl",
+        "sets": 3,
+        "repMin": 10,
+        "repMax": 12,
+        "rest": 90,
+        "seed": 135
+      },
+      "after": {
+        "id": "leg-curl",
+        "sets": 3,
+        "repMin": 10,
+        "repMax": 12,
+        "rest": 90,
+        "seed": 135,
+        "alternates": [
+          "db-rdl"
+        ],
+        "note": "If the machine is taken or missing: dumbbell Romanian deadlift. Try 50 in each hand for 12 and adjust after the first set."
+      },
+      "why": "A backup for the leg curl on Legs A too. This day has no deadlift, so here the backup is a dumbbell Romanian deadlift. The leg curl stays the plan.",
+      "evidence": [
+        "2026-12-28:note",
+        "2026-12-26:leg-curl"
+      ]
+    },
+    {
+      "version": 37,
+      "date": "2026-12-29",
+      "kind": "conditioning",
+      "before": {
+        "steps_per_day": 10000,
+        "weigh_in": "Every morning, after the bathroom and before you eat or drink: weigh yourself and enter the number here. While you travel use one scale there, and switch back at home. If you miss a morning, enter your weight with that day's workout. Once a week, in the morning: measure your waist with a tape at the navel, relaxed, and take four photos in the same light: front, side, back, and front with abs tight. I cannot see the photos, so put the waist number in a workout note with one line: can you see your upper abs, your lower abs, and is there still fat over your lower back?",
+        "note": "Food: about 300 calories a day less than you normally eat, from carbs and fats, with about 200 g of protein. If someone else sets your diet, follow them and tell me in a workout note. On 5 January I decide with whatever you have logged by then. From 200 on 21 December, 196 to 198 means nothing changes. Higher than that, with the food cut really being done: about 250 fewer calories a day and a fourth cardio session. Under 196, or your main lifts drop: more food. No weight and no waist number: I assume it is too slow, and steps go to 12,000 and cardio to four sessions. Posing: 10 minutes a day in front of a mirror, barefoot. Front, quarter turn right, back, quarter turn left; hold each 20 seconds, breathing, abs drawn in. When you tell me your division I add its poses.",
+        "cardio": [
+          {
+            "what": "Easy steady cardio: any machine or a brisk walk, at a pace where you can still talk",
+            "minutes": 30,
+            "per_week": 3,
+            "note": "Two of the three are now the last line of Upper A and Upper B. Do the third on a rest day and log it. It is on top of the steps.",
+            "exercise": "easy-cardio"
+          }
+        ]
+      },
+      "after": {
+        "steps_per_day": 10000,
+        "weigh_in": "Every morning, after the bathroom and before you eat or drink: weigh yourself and enter the number here. While you travel use one scale there, and switch back at home. If you miss a morning, enter your weight with that day's workout. Once a week, in the morning: measure your waist with a tape at the navel, relaxed, and take four photos in the same light: front, side, back, and front with abs tight. I cannot see the photos, so put the waist number in a workout note with one line: can you see your upper abs, your lower abs, and is there still fat over your lower back?",
+        "note": "Food: about 300 calories a day less than you normally eat, from carbs and fats, with about 200 g of protein. If someone else sets your diet, follow them and tell me in a workout note. On 5 January I decide with whatever you have logged by then. I compare morning weights only with morning weights, starting from your first one, and workout weights only with workout weights. A workout weight of 196 to 198, or mornings and waist going down, means nothing changes. Neither going down, with the food cut really being done: 12,000 steps and a fourth cardio session, and about 250 fewer calories a day if a second week shows the same. A workout weight under 196, or your main lifts drop at New York: more food. Nothing logged: I assume it is too slow, and steps go to 12,000 and cardio to four sessions. Posing: 10 minutes a day in front of a mirror, barefoot. Front, quarter turn right, back, quarter turn left; hold each 20 seconds, breathing, abs drawn in. When you tell me your division I add its poses.",
+        "cardio": [
+          {
+            "what": "Easy steady cardio: any machine or a brisk walk, at a pace where you can still talk",
+            "minutes": 30,
+            "per_week": 3,
+            "note": "Two of the three are now the last line of Upper A and Upper B. Do the third on a rest day and log it. It is on top of the steps.",
+            "exercise": "easy-cardio"
+          }
+        ]
+      },
+      "why": "Food, steps and cardio targets are the same. What changes is how I read your weight on 5 January. A morning weight is usually lower than one taken at a workout, so comparing it with the 200 from your 21 December workout could look like fat loss that did not happen. Mornings are now compared with mornings, and workouts with workouts.",
+      "evidence": [
+        "2026-12-21:bodyweight",
+        "2026-12-08:bodyweight"
+      ]
+    },
+    {
+      "version": 37,
+      "date": "2026-12-29",
+      "session": "LegsB",
+      "exercise": "plate-neck-extension",
+      "kind": "reprange",
+      "before": {
+        "id": "plate-neck-extension",
+        "sets": 2,
+        "repMin": 15,
+        "repMax": 20,
+        "rest": 60,
+        "seed": 10
+      },
+      "after": {
+        "id": "plate-neck-extension",
+        "sets": 2,
+        "repMin": 12,
+        "repMax": 15,
+        "rest": 60,
+        "seed": 10
+      },
+      "why": "Neck extension now runs from 12 to 15 reps instead of 15 to 20. You took 15 lb for 12 on both sets on 28 December, and on 12 December you wrote that the high reps for neck seemed crazy. 15 lb for 12 to 15 trains the muscle just as well.",
+      "evidence": [
+        "2026-12-28:plate-neck-extension",
+        "2026-12-12:plate-neck-flexion"
+      ]
     }
   ],
   "phases": [
@@ -4370,7 +4578,7 @@
   "conditioning": {
     "steps_per_day": 10000,
     "weigh_in": "Every morning, after the bathroom and before you eat or drink: weigh yourself and enter the number here. While you travel use one scale there, and switch back at home. If you miss a morning, enter your weight with that day's workout. Once a week, in the morning: measure your waist with a tape at the navel, relaxed, and take four photos in the same light: front, side, back, and front with abs tight. I cannot see the photos, so put the waist number in a workout note with one line: can you see your upper abs, your lower abs, and is there still fat over your lower back?",
-    "note": "Food: about 300 calories a day less than you normally eat, from carbs and fats, with about 200 g of protein. If someone else sets your diet, follow them and tell me in a workout note. On 5 January I decide with whatever you have logged by then. From 200 on 21 December, 196 to 198 means nothing changes. Higher than that, with the food cut really being done: about 250 fewer calories a day and a fourth cardio session. Under 196, or your main lifts drop: more food. No weight and no waist number: I assume it is too slow, and steps go to 12,000 and cardio to four sessions. Posing: 10 minutes a day in front of a mirror, barefoot. Front, quarter turn right, back, quarter turn left; hold each 20 seconds, breathing, abs drawn in. When you tell me your division I add its poses.",
+    "note": "Food: about 300 calories a day less than you normally eat, from carbs and fats, with about 200 g of protein. If someone else sets your diet, follow them and tell me in a workout note. On 5 January I decide with whatever you have logged by then. I compare morning weights only with morning weights, starting from your first one, and workout weights only with workout weights. A workout weight of 196 to 198, or mornings and waist going down, means nothing changes. Neither going down, with the food cut really being done: 12,000 steps and a fourth cardio session, and about 250 fewer calories a day if a second week shows the same. A workout weight under 196, or your main lifts drop at New York: more food. Nothing logged: I assume it is too slow, and steps go to 12,000 and cardio to four sessions. Posing: 10 minutes a day in front of a mirror, barefoot. Front, quarter turn right, back, quarter turn left; hold each 20 seconds, breathing, abs drawn in. When you tell me your division I add its poses.",
     "cardio": [
       {
         "what": "Easy steady cardio: any machine or a brisk walk, at a pace where you can still talk",
