@@ -1,6 +1,6 @@
 {
-  "version": 37,
-  "date": "2026-12-29",
+  "version": 38,
+  "date": "2026-12-30",
   "written_by": "daily-training-brief",
   "note": "v1 is the snapshot of plan.json with every decision the athlete accepted through 2026-10-13. From here the daily review owns this file.",
   "sessions": {
@@ -4478,6 +4478,44 @@
         "2026-12-28:plate-neck-extension",
         "2026-12-12:plate-neck-flexion"
       ]
+    },
+    {
+      "version": 38,
+      "date": "2026-12-30",
+      "kind": "conditioning",
+      "before": {
+        "steps_per_day": 10000,
+        "weigh_in": "Every morning, after the bathroom and before you eat or drink: weigh yourself and enter the number here. While you travel use one scale there, and switch back at home. If you miss a morning, enter your weight with that day's workout. Once a week, in the morning: measure your waist with a tape at the navel, relaxed, and take four photos in the same light: front, side, back, and front with abs tight. I cannot see the photos, so put the waist number in a workout note with one line: can you see your upper abs, your lower abs, and is there still fat over your lower back?",
+        "note": "Food: about 300 calories a day less than you normally eat, from carbs and fats, with about 200 g of protein. If someone else sets your diet, follow them and tell me in a workout note. On 5 January I decide with whatever you have logged by then. I compare morning weights only with morning weights, starting from your first one, and workout weights only with workout weights. A workout weight of 196 to 198, or mornings and waist going down, means nothing changes. Neither going down, with the food cut really being done: 12,000 steps and a fourth cardio session, and about 250 fewer calories a day if a second week shows the same. A workout weight under 196, or your main lifts drop at New York: more food. Nothing logged: I assume it is too slow, and steps go to 12,000 and cardio to four sessions. Posing: 10 minutes a day in front of a mirror, barefoot. Front, quarter turn right, back, quarter turn left; hold each 20 seconds, breathing, abs drawn in. When you tell me your division I add its poses.",
+        "cardio": [
+          {
+            "what": "Easy steady cardio: any machine or a brisk walk, at a pace where you can still talk",
+            "minutes": 30,
+            "per_week": 3,
+            "note": "Two of the three are now the last line of Upper A and Upper B. Do the third on a rest day and log it. It is on top of the steps.",
+            "exercise": "easy-cardio"
+          }
+        ]
+      },
+      "after": {
+        "steps_per_day": 10000,
+        "weigh_in": "Every morning, after the bathroom and before you eat or drink: weigh yourself and enter the number here. While you travel use one scale there, and switch back at home. Until 5 January, enter your weight with every workout too: only that number compares with the 200 from your 21 December workout. Once a week, in the morning: measure your waist with a tape at the navel, relaxed, and take four photos in the same light: front, side, back, and front with abs tight. I cannot see the photos, so put the waist number in a workout note with one line: can you see your upper abs, your lower abs, and is there still fat over your lower back?",
+        "note": "Food: about 300 calories a day less than you normally eat, from carbs and fats, with about 200 g of protein. If someone else sets your diet, follow them and tell me in a workout note. On 5 January I decide with whatever you have logged by then. I compare morning weights only with morning weights, starting from your first one, and workout weights only with workout weights. Nothing changes if your workout weight is 196 to 198. With no workout weight, nothing changes if your mornings are down at least 1 lb from the first one, or your waist is smaller. A workout weight above 198, or no such drop, is too slow. If the food cut is really being done, that means 12,000 steps and a fourth cardio session, and about 250 fewer calories a day if a second week shows the same. A workout weight under 196, or your main lifts drop at New York: more food. Nothing logged: I assume it is too slow, and steps go to 12,000 and cardio to four sessions. Posing: 10 minutes a day in front of a mirror, barefoot. Front, quarter turn right, back, quarter turn left; hold each 20 seconds, breathing, abs drawn in. When you tell me your division I add its poses.",
+        "cardio": [
+          {
+            "what": "Easy steady cardio: any machine or a brisk walk, at a pace where you can still talk",
+            "minutes": 30,
+            "per_week": 3,
+            "note": "Two of the three are now the last line of Upper A and Upper B. Do the third on a rest day and log it. It is on top of the steps.",
+            "exercise": "easy-cardio"
+          }
+        ]
+      },
+      "why": "Food, steps and cardio targets are the same. Two things change in the 5 January check. It now says what happens if your workout weight is between 198 and 200: that is too slow, so steps and cardio go up. Yesterday’s text left that out. And until then I ask for a weight with each workout as well as in the morning, because only a workout weight compares with the 200 from 21 December.",
+      "evidence": [
+        "2026-12-21:bodyweight",
+        "2026-12-08:bodyweight"
+      ]
     }
   ],
   "phases": [
@@ -4577,8 +4615,8 @@
   },
   "conditioning": {
     "steps_per_day": 10000,
-    "weigh_in": "Every morning, after the bathroom and before you eat or drink: weigh yourself and enter the number here. While you travel use one scale there, and switch back at home. If you miss a morning, enter your weight with that day's workout. Once a week, in the morning: measure your waist with a tape at the navel, relaxed, and take four photos in the same light: front, side, back, and front with abs tight. I cannot see the photos, so put the waist number in a workout note with one line: can you see your upper abs, your lower abs, and is there still fat over your lower back?",
-    "note": "Food: about 300 calories a day less than you normally eat, from carbs and fats, with about 200 g of protein. If someone else sets your diet, follow them and tell me in a workout note. On 5 January I decide with whatever you have logged by then. I compare morning weights only with morning weights, starting from your first one, and workout weights only with workout weights. A workout weight of 196 to 198, or mornings and waist going down, means nothing changes. Neither going down, with the food cut really being done: 12,000 steps and a fourth cardio session, and about 250 fewer calories a day if a second week shows the same. A workout weight under 196, or your main lifts drop at New York: more food. Nothing logged: I assume it is too slow, and steps go to 12,000 and cardio to four sessions. Posing: 10 minutes a day in front of a mirror, barefoot. Front, quarter turn right, back, quarter turn left; hold each 20 seconds, breathing, abs drawn in. When you tell me your division I add its poses.",
+    "weigh_in": "Every morning, after the bathroom and before you eat or drink: weigh yourself and enter the number here. While you travel use one scale there, and switch back at home. Until 5 January, enter your weight with every workout too: only that number compares with the 200 from your 21 December workout. Once a week, in the morning: measure your waist with a tape at the navel, relaxed, and take four photos in the same light: front, side, back, and front with abs tight. I cannot see the photos, so put the waist number in a workout note with one line: can you see your upper abs, your lower abs, and is there still fat over your lower back?",
+    "note": "Food: about 300 calories a day less than you normally eat, from carbs and fats, with about 200 g of protein. If someone else sets your diet, follow them and tell me in a workout note. On 5 January I decide with whatever you have logged by then. I compare morning weights only with morning weights, starting from your first one, and workout weights only with workout weights. Nothing changes if your workout weight is 196 to 198. With no workout weight, nothing changes if your mornings are down at least 1 lb from the first one, or your waist is smaller. A workout weight above 198, or no such drop, is too slow. If the food cut is really being done, that means 12,000 steps and a fourth cardio session, and about 250 fewer calories a day if a second week shows the same. A workout weight under 196, or your main lifts drop at New York: more food. Nothing logged: I assume it is too slow, and steps go to 12,000 and cardio to four sessions. Posing: 10 minutes a day in front of a mirror, barefoot. Front, quarter turn right, back, quarter turn left; hold each 20 seconds, breathing, abs drawn in. When you tell me your division I add its poses.",
     "cardio": [
       {
         "what": "Easy steady cardio: any machine or a brisk walk, at a pace where you can still talk",

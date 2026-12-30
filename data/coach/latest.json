@@ -1,28 +1,28 @@
 {
- "date": "2026-12-29",
+ "date": "2026-12-30",
  "reviewed_through": "2026-12-28",
- "generated_at": "2026-12-29T16:08:49.513Z",
+ "generated_at": "2026-12-30T16:02:50.335Z",
  "produced_by": "scheduled-task",
  "reviewer": "daily-training-brief (autonomous 6 AM run)",
  "session_expected": "UpperB",
- "program_version": 37,
- "brief": "Today, 29 December, is a rest day from lifting. You trained the last three nights and six of the last eight. Do 30 minutes of easy cardio and log it with Log cardio on Mission Control, get your 10,000 steps, and practise posing for 10 minutes.\n\nTomorrow, 30 December: before you eat or drink, enter your weight, measure your waist at the navel and take the four photos. Then train Upper B. The card is already open with San Francisco numbers, and the line under a lift tells you when New York is different. If you can’t train tomorrow, do Upper B tonight instead.\n\nAfter that: Legs A on 31 December, Upper A on 2 January, Legs B on 4 January, and rest on the days between.\n\nYour Romanian deadlift was 195 for 6 on 28 December, against 195 for 10 at New York on 23 December. It was a new gym and only two days after Legs A, so I don’t read it as lost strength. Next time there it is 185 for 8. The leg press and leg curl on Legs B now have a backup for when the machine is not free.\n\nPlease answer three things in tomorrow’s workout note. Are you eating about 300 calories a day less, yes or no? Which division are you entering? Was the deadlift bar in San Francisco a free bar or a Smith? The show is 62 days away and your last weight is 200 on 21 December. I decide on food and cardio on 5 January. If nothing is logged by then, steps go to 12,000 and cardio to four sessions a week.",
+ "program_version": 38,
+ "brief": "Today, 30 December, is Upper B, and the card uses San Francisco numbers. Nothing new has been logged since Legs B on 28 December, so tonight’s numbers are the same as yesterday’s. If you already did Upper B yesterday and it has not synced yet, take today off from lifting.\n\nBefore you eat or drink, enter your weight, measure your waist at the navel and take the four photos. If you have already eaten, do the waist and photos tomorrow morning. Either way, enter your weight again with tonight’s workout: only that number compares with the 200 from 21 December.\n\nThree things to aim for tonight. Shoulder press: 50 for 11 on all three, or 45 for 13 if the 50s are taken again. Chest press: 115 for 9 on all four, one rep up on the first three sets. Dumbbell row: 65 for 10, or the MTS row at 80 for 9. Finish with 30 minutes of easy cardio, get your 10,000 steps and practise posing for 10 minutes.\n\nNext is Legs A on 31 December. Check the gym’s holiday hours before you go; if it is closed, do it on 1 January. Then Upper A on 2 January, the third 30 minutes of cardio on 3 January, and Legs B on 4 January.\n\nPlease put these in tonight’s workout note: your waist, one line on what the photos show, whether you are eating about 300 calories a day less, your division, the exact day of your show, and whether the deadlift bar in San Francisco was a free bar or a Smith. I count back from 1 March, which is a Monday; if the show is on another day, the final weeks move.\n\nI decide on food and cardio on 5 January. If nothing is logged by then, steps go to 12,000 and cardio to four sessions a week.",
  "flags": [
   {
-   "kind": "rest",
-   "note": "Rest from lifting today: three nights in a row, six in eight days. Upper B is tomorrow. The card is ready tonight if tomorrow is impossible."
-  },
-  {
-   "kind": "lift",
-   "note": "Romanian deadlift: 195 for 6 in San Francisco on 28 December, 195 for 10 at New York on 23 December. Next Legs B is 185 for 8 in San Francisco, not 200."
+   "kind": "today",
+   "note": "Upper B today. Tonight’s numbers are the same as yesterday’s, because nothing new has been logged since 28 December."
   },
   {
    "kind": "gym",
    "note": "The Upper B card uses San Francisco numbers. The New York number is in the line under each lift that differs."
   },
   {
+   "kind": "schedule",
+   "note": "Legs A is 31 December. If the gym is closed for the holiday, do it on 1 January."
+  },
+  {
    "kind": "bodyweight",
-   "note": "200 on 21 December is the last weight I have. Enter one tomorrow morning, before you eat or drink."
+   "note": "200 on 21 December is the last weight I have. Enter one this morning before you eat or drink, and one with tonight’s workout."
   },
   {
    "kind": "open",
@@ -30,13 +30,13 @@
   },
   {
    "kind": "question",
-   "note": "Which division are you entering? It decides how much leg work stays and which poses you practise."
+   "note": "Which division are you entering, and is 1 March the exact day of the show? The division decides how much leg work stays; the day decides when the final week starts."
   }
  ],
  "review": {
   "block": {
-   "verdict": "prep week 3 of 5: the lifting is on course, today is for rest, and the fat loss still has no new number",
-   "why": "You trained on 21, 23, 24, 26, 27 and 28 December: six nights in eight days, more than the four a week the plan is built on. Upper A on 27 December was good: incline press 195 for 8 and 7, side raise up a rep on every set. The end of the run was thinner: 22 of 24 lifting sets on 27 December and 16 of 21 on 28 December, when the leg curl was not available. The Romanian deadlift was 195 for 6 where New York gave 10 on 23 December; a new gym and only two days since Legs A could each explain it. So today is a rest day with easy cardio. Then Upper B on 30 December, Legs A on 31 December, Upper A on 2 January and Legs B on 4 January: four nights this week, never more than two in a row, and four days between the two leg nights. You have now done all four days in San Francisco, so the card uses San Francisco numbers and keeps the two gyms apart. Fat loss: 202 on 8 December, 200 on 21 December, nothing since. I decide on 5 January with whatever is logged, comparing mornings only with mornings. Calendar: prep to 10 January, a lighter week 11 to 17 January, prep 18 January to 21 February, the final week 22 February to 1 March. The lighter week stays the plan. I confirm it by 10 January from how many nights you train and whether the lifts hold.",
+   "verdict": "prep week 4 of 5: Upper B today, the lifting plan stays as it is, and the fat loss still has no new number",
+   "why": "Nothing has been logged since Legs B on 28 December, so I read the whole log again and came to the same plan. You trained on 21, 23, 24, 26, 27 and 28 December, six nights in eight days, and the end of that run was thinner: 22 of 24 lifting sets on 27 December and 16 of 21 on 28 December, when the leg curl was not available. That is why 29 December was set as a rest day. The lifting is holding: incline press 195 for 8 and 7 and side raise up a rep on every set on 27 December. The one clear drop on a free-weight lift is the Romanian deadlift, 195 for 6 against 195 for 10 at New York on 23 December; a new gym, only two days since Legs A, and a third night in a row could each explain it. The rope pushdown and seated row also read lower in San Francisco, but those are different machines and a first reading there. Next: Upper B on 30 December, Legs A on 31 December, Upper A on 2 January and Legs B on 4 January, never more than two in a row and four days between the two leg nights, or three if a closed gym moves Legs A to 1 January. I change no lift today, because there is no new night to base a change on. Only the 5 January fat-loss check is clearer. Fat loss: 202 on 8 December, 200 on 21 December, nothing since. I decide on 5 January with whatever is logged, comparing mornings only with mornings. Calendar: prep to 10 January, a lighter week 11 to 17 January, prep 18 January to 21 February, the final week 22 February to 1 March. The lighter week stays the plan. I confirm it by 10 January from how many nights you train and whether the lifts hold.",
    "evidence": [
     "2026-12-28:barbell-rdl",
     "2026-12-27:smith-incline-press",
@@ -46,7 +46,9 @@
     "2026-12-24:machine-chest-press",
     "2026-12-23:barbell-rdl",
     "2026-12-21:bodyweight",
-    "2026-12-08:bodyweight"
+    "2026-12-08:bodyweight",
+    "2026-12-24:rope-pushdown",
+    "2026-12-27:seated-cable-row-wide"
    ]
   },
   "muscles": {
@@ -137,13 +139,13 @@
     "planned_weekly_sets": 4,
     "direct_weekly_sets": 4,
     "done_4wk_avg": 3,
-    "verdict": "hold the sets, change the reps on extension",
-    "why": "4 sets planned against an average of 3. Both neck lifts are now done with 15 lb. Extension moves to 12 to 15 reps to match what you do.",
+    "verdict": "hold",
+    "why": "4 sets planned against an average of 3. Both neck lifts are now done with 15 lb. Extension has run from 12 to 15 reps since yesterday’s change, which matches what you did on 28 December.",
     "evidence": [
      "2026-12-28:plate-neck-extension",
      "2026-12-26:plate-neck-flexion"
     ],
-    "acts": true
+    "acts": false
    },
    "lower-back": {
     "planned_weekly_sets": 1.5,
@@ -194,27 +196,27 @@
     "planned_weekly_sets": 12,
     "direct_weekly_sets": 12,
     "done_4wk_avg": 12.8,
-    "verdict": "hold the sets, add a backup for the leg press on Legs B",
-    "why": "12 sets planned against an average of 12.8. The glute machine took the leg press’s place on 28 December, so your thighs got no direct work that night, though the weekly table counts two sets. The leg extension is now the backup there. If you enter Men’s Physique, where board shorts cover the thighs, this comes down.",
+    "verdict": "hold",
+    "why": "12 sets planned against an average of 12.8. The glute machine took the leg press’s place on 28 December, so your thighs got no direct work that night, though the weekly table counts two sets. Since yesterday the leg extension is the backup there. If you enter Men’s Physique, where board shorts cover the thighs, this comes down.",
     "evidence": [
      "2026-12-28:leg-press-low",
      "2026-12-26:leg-press-low",
      "2026-12-26:leg-extension"
     ],
-    "acts": true
+    "acts": false
    },
    "hamstrings": {
     "planned_weekly_sets": 10,
     "direct_weekly_sets": 9,
     "done_4wk_avg": 10.5,
-    "verdict": "hold the sets, add a backup for the leg curl",
-    "why": "10 sets planned against an average of 10.5. Legs B gave you 3 direct sets of the planned 6 on 28 December, and the deadlift itself was down in reps. A missing machine should not cost you half the hamstring work, so the backup is now on both leg cards.",
+    "verdict": "hold",
+    "why": "10 sets planned against an average of 10.5. Legs B gave you 3 direct sets of the planned 6 on 28 December, and the deadlift was down in reps. Since yesterday both leg cards name a backup for the leg curl, so a missing machine should not cost you those sets again.",
     "evidence": [
      "2026-12-28:barbell-rdl",
      "2026-12-28:note",
      "2026-12-26:leg-curl"
     ],
-    "acts": true
+    "acts": false
    },
    "glutes": {
     "planned_weekly_sets": 8.5,
@@ -362,7 +364,7 @@
     "trend": "New York: 195 for 10 on all three on 23 December. San Francisco, 28 December: 195 for 6 on all three",
     "verdict": "185 for 8 next Legs B in San Francisco; 195 for 10 at New York before any raise",
     "acts": false,
-    "why": "Four reps fewer on every set, for one of two reasons I cannot tell apart: it was your first time on that bar in San Francisco, and it came two days after Legs A, where your New York gaps were three days or more. It is under the 8 to 10 range either way, so the weight comes down there, and I drop the 200 I had planned. Tell me which bar you used: a free bar or a Smith.",
+    "why": "Four reps fewer on every set. Three things could explain it and I cannot tell them apart: your first time on that bar in San Francisco, only two days since Legs A, where your New York gaps were three days or more, and a third training night in a row. It is under the 8 to 10 range either way, so the weight comes down there. Tell me which bar you used: a free bar or a Smith.",
     "evidence": [
      "2026-12-28:barbell-rdl",
      "2026-12-23:barbell-rdl",
@@ -372,7 +374,7 @@
    "leg-press-low": {
     "trend": "Legs B at New York: 220 for 11 on 23 December. Legs A: 240 for 8 on all four at New York on 16 December; 200, 220, 240, 240 for 9 in San Francisco on 26 December. On 28 December you used a glute machine instead, 110 for 11, 11",
     "verdict": "Legs A: 240 for 9 on all four, at either gym. Legs B: 220 for 12 at New York, 220 for 11 in San Francisco, with the leg extension as backup",
-    "acts": true,
+    "acts": false,
     "why": "The glute machine is a different lift, so it says nothing about your leg press. You have not done a Legs B leg press in San Francisco, so 220 for 11 there is a starting guess from 240 for 9.",
     "evidence": [
      "2026-12-28:leg-press-low",
@@ -382,10 +384,10 @@
     ]
    },
    "leg-curl": {
-    "trend": "New York: 172.5 for 12 on all three on 23 December. San Francisco: 115 for 12, 11 on 26 December, not available on 28 December",
+    "trend": "New York: 172.5 for 12 on all three on 23 December. San Francisco: 110 for 12, then 115 for 12, 11 on 26 December, not available on 28 December",
     "verdict": "180 for 10 at New York; 115 for 12 in San Francisco; a dumbbell backup if there is no machine",
-    "acts": true,
-    "why": "The backup is new on both leg cards, so a taken machine no longer costs you the sets.",
+    "acts": false,
+    "why": "The backup on both leg cards, added yesterday, means a taken machine no longer costs you the sets.",
     "evidence": [
      "2026-12-28:note",
      "2026-12-26:leg-curl",
@@ -426,8 +428,8 @@
    },
    "plate-neck-extension": {
     "trend": "12.5 for 15, 15 on 23 December; 15 for 12, 12 on 28 December",
-    "verdict": "15 for 13 next Legs B, in a new range of 12 to 15",
-    "acts": true,
+    "verdict": "15 for 13 next Legs B, in the range of 12 to 15 set yesterday",
+    "acts": false,
     "why": "You moved the weight up yourself and it held for 12 on both. The range now fits.",
     "evidence": [
      "2026-12-28:plate-neck-extension",
@@ -438,7 +440,7 @@
     "trend": "50 for 10 on all three on 1 and 8 December; 45 for 12 on all three on 24 December because the 50s were taken",
     "verdict": "50 for 11 next Upper B, or 45 for 13 if they are taken",
     "acts": false,
-    "why": "45 for 12 is a full night’s work, not a step back, but it does not show whether 50 for 11 is there yet.",
+    "why": "The first two sets on 24 December were entered seconds apart, so I do not know how long you rested, and I do not build on that night. The 50 for 11 comes from 50 for 10 on 1 and 8 December.",
     "evidence": [
      "2026-12-24:db-shoulder-press",
      "2026-12-08:db-shoulder-press",
@@ -550,9 +552,9 @@
    },
    "easy-cardio": {
     "trend": "never logged as a slot. It went on the Upper cards on 28 December, and you have trained no upper night since",
-    "verdict": "30 minutes on today’s rest day and again at the end of Upper B",
+    "verdict": "30 minutes at the end of Upper B today",
     "acts": false,
-    "why": "The card for 27 December did not have it, so its absence that night is not a miss. Upper B is the first night that does.",
+    "why": "The card for 27 December did not have it, so its absence that night is not a miss. Today is the first night that does. The 30 minutes I asked for on 29 December are not logged either.",
     "evidence": [
      "2026-12-27:smith-incline-press",
      "2026-12-28:barbell-rdl"
@@ -562,9 +564,10 @@
   "prep": {
    "weeks_out": 8,
    "bodyweight_last": "2026-12-21",
-   "plan": "Training: four nights a week in the order Upper A, Legs B, Upper B, Legs A, never more than two in a row, with 30 minutes of easy cardio closing both upper nights. The next ones: Upper B 30 December, Legs A 31 December, Upper A 2 January, Legs B 4 January. While you get leaner, holding a weight at the same reps is a win; weight goes up when every set reaches the top of its range. Calendar: prep to 10 January; a lighter week 11 to 17 January, confirmed by 10 January; prep 18 January to 21 February; the final week 22 February to 1 March, with its own lighter sessions written before it starts. Fat loss: about 300 calories a day less than you normally eat, from carbs and fats, with about 200 g of protein, unless someone else sets your diet; 10,000 steps a day; three 30-minute cardio sessions a week, two on the card and one on a rest day. On 5 January I decide with whatever you have logged by then. I compare morning weights only with morning weights, starting from your first one, and workout weights only with workout weights. A workout weight of 196 to 198, or mornings and waist going down, means nothing changes. Neither going down, with the food cut really being done: 12,000 steps and a fourth cardio session, and about 250 fewer calories a day if a second week shows the same. A workout weight under 196, or your main lifts drop at New York: more food. Nothing logged: I assume it is too slow, and steps go to 12,000 and cardio to four sessions. Where this ends: from 200 on 21 December, 1 to 1.5 lb a week until 1 March is about 185 to 190. I cannot say whether that is lean enough until you tell me what your photos show.",
-   "next_step": "Today: rest from lifting, 30 minutes of easy cardio, 10,000 steps, 10 minutes of posing. Tomorrow: morning weight, waist and photos, then Upper B.",
+   "plan": "Training: four nights a week in the order Upper A, Legs B, Upper B, Legs A, never more than two in a row, with 30 minutes of easy cardio closing both upper nights. The next ones: Upper B 30 December, Legs A 31 December, Upper A 2 January, Legs B 4 January. While you get leaner, holding a weight at the same reps is a win; weight goes up when every set reaches the top of its range. Calendar: prep to 10 January; a lighter week 11 to 17 January, confirmed by 10 January; prep 18 January to 21 February; the final week 22 February to 1 March, with its own lighter sessions written before it starts. Fat loss: about 300 calories a day less than you normally eat, from carbs and fats, with about 200 g of protein, unless someone else sets your diet; 10,000 steps a day; three 30-minute cardio sessions a week, two on the card and one on a rest day; the next rest-day one is 3 January. On 5 January I decide with whatever you have logged by then. I compare morning weights only with morning weights, starting from your first one, and workout weights only with workout weights. Nothing changes if your workout weight is 196 to 198. With no workout weight, nothing changes if your mornings are down at least 1 lb from the first one, or your waist is smaller. A workout weight above 198, or no such drop, is too slow. If the food cut is really being done, that means 12,000 steps and a fourth cardio session, and about 250 fewer calories a day if a second week shows the same. A workout weight under 196, or your main lifts drop at New York: more food. Nothing logged: I assume it is too slow, and steps go to 12,000 and cardio to four sessions. Where this ends: from 200 on 21 December, 1 to 1.5 lb a week until 1 March is about 185 to 190. I cannot say whether that is lean enough until you tell me what your photos show.",
+   "next_step": "Today: weight, waist and the four photos before you eat, then Upper B with your weight entered again, 30 minutes of easy cardio, 10,000 steps, 10 minutes of posing. Legs A on 31 December. Third cardio session on 3 January.",
    "data_missing": [
+    "the exact day of the show: everything is counted back from 1 March 2027, a Monday",
     "your division",
     "a bodyweight since 21 December, and any morning weight",
     "a waist measurement and one line on your photos",
@@ -575,154 +578,13 @@
    ]
   }
  },
- "answers": [
-  {
-   "key": "2026-12-28:db-shrug",
-   "date": "2026-12-28",
-   "scope": "db-shrug",
-   "note": "No 80s in this gym",
-   "status": "answered",
-   "answer": "75 for 14 on all three was the right call, and I have noted that this gym has no 80s. Next time there: 75 for 16, holding 2 seconds at the top. The range goes to 20, so there is plenty of room before the weight matters. At New York it stays 80 for 16."
-  },
-  {
-   "key": "2026-12-28:leg-curl",
-   "date": "2026-12-28",
-   "scope": "leg-curl",
-   "note": "Not available",
-   "status": "answered",
-   "answer": "Skipping it was fine. It cost three hamstring sets, and Legs A has three more. So that a missing machine does not cost you the sets again, both leg cards now name a backup, three sets. On Legs B it is a lying dumbbell leg curl, starting around 25 for 12. On Legs A it is a dumbbell Romanian deadlift, starting around 50 in each hand for 12. Both weights are first guesses, because you have not logged either lift; adjust after the first set. The leg curl stays the plan when the machine is free: 115 for 12 in San Francisco, 180 for 10 at New York."
-  }
- ],
+ "answers": [],
  "changes_today": [
   {
-   "version": 37,
-   "date": "2026-12-29",
-   "exercise": "db-leg-curl",
-   "kind": "add",
-   "before": null,
-   "after": {
-    "id": "db-leg-curl"
-   },
-   "why": "A new backup lift for nights when there is no leg curl machine: the same curl, lying on a flat bench with one dumbbell between your feet. It is not on your card unless you swap it in.",
-   "evidence": [
-    "2026-12-28:note"
-   ]
-  },
-  {
-   "version": 37,
-   "date": "2026-12-29",
-   "session": "LegsB",
-   "exercise": "leg-press-low",
-   "kind": "alternates",
-   "before": {
-    "id": "leg-press-low",
-    "sets": 3,
-    "repMin": 10,
-    "repMax": 12,
-    "rest": 180,
-    "seed": 190
-   },
-   "after": {
-    "id": "leg-press-low",
-    "sets": 3,
-    "repMin": 10,
-    "repMax": 12,
-    "rest": 180,
-    "seed": 190,
-    "alternates": [
-     "leg-extension"
-    ],
-    "note": "If the leg press is taken or missing: leg extension, 12 to 15 reps. About 160 in San Francisco, 165 at New York."
-   },
-   "why": "On 28 December a glute machine took the place of the leg press, so your thighs got no direct work that night. The leg press is the only thigh lift on Legs B, so the card now carries a backup that does train them: the leg extension.",
-   "evidence": [
-    "2026-12-28:leg-press-low",
-    "2026-12-26:leg-extension"
-   ]
-  },
-  {
-   "version": 37,
-   "date": "2026-12-29",
-   "session": "LegsB",
-   "exercise": "leg-curl",
-   "kind": "alternates",
-   "before": {
-    "id": "leg-curl",
-    "sets": 3,
-    "repMin": 10,
-    "repMax": 12,
-    "rest": 90,
-    "seed": 135
-   },
-   "after": {
-    "id": "leg-curl",
-    "sets": 3,
-    "repMin": 10,
-    "repMax": 12,
-    "rest": 90,
-    "seed": 135,
-    "alternates": [
-     "db-leg-curl"
-    ],
-    "note": "If the machine is taken or missing: lying dumbbell leg curl, one dumbbell between your feet. Try 25 for 12 and adjust after the first set."
-   },
-   "why": "The leg curl was not available on 28 December, so three hamstring sets were lost. The backup on Legs B is the same curl with a dumbbell, not another deadlift, because this night already opens with Romanian deadlifts.",
-   "evidence": [
-    "2026-12-28:note",
-    "2026-12-28:barbell-rdl"
-   ]
-  },
-  {
-   "version": 37,
-   "date": "2026-12-29",
-   "session": "LegsA",
-   "exercise": "leg-curl",
-   "kind": "alternates",
-   "before": {
-    "id": "leg-curl",
-    "sets": 3,
-    "repMin": 10,
-    "repMax": 12,
-    "rest": 90,
-    "seed": 135
-   },
-   "after": {
-    "id": "leg-curl",
-    "sets": 3,
-    "repMin": 10,
-    "repMax": 12,
-    "rest": 90,
-    "seed": 135,
-    "alternates": [
-     "db-rdl"
-    ],
-    "note": "If the machine is taken or missing: dumbbell Romanian deadlift. Try 50 in each hand for 12 and adjust after the first set."
-   },
-   "why": "A backup for the leg curl on Legs A too. This day has no deadlift, so here the backup is a dumbbell Romanian deadlift. The leg curl stays the plan.",
-   "evidence": [
-    "2026-12-28:note",
-    "2026-12-26:leg-curl"
-   ]
-  },
-  {
-   "version": 37,
-   "date": "2026-12-29",
+   "version": 38,
+   "date": "2026-12-30",
    "kind": "conditioning",
    "before": {
-    "steps_per_day": 10000,
-    "weigh_in": "Every morning, after the bathroom and before you eat or drink: weigh yourself and enter the number here. While you travel use one scale there, and switch back at home. If you miss a morning, enter your weight with that day's workout. Once a week, in the morning: measure your waist with a tape at the navel, relaxed, and take four photos in the same light: front, side, back, and front with abs tight. I cannot see the photos, so put the waist number in a workout note with one line: can you see your upper abs, your lower abs, and is there still fat over your lower back?",
-    "note": "Food: about 300 calories a day less than you normally eat, from carbs and fats, with about 200 g of protein. If someone else sets your diet, follow them and tell me in a workout note. On 5 January I decide with whatever you have logged by then. From 200 on 21 December, 196 to 198 means nothing changes. Higher than that, with the food cut really being done: about 250 fewer calories a day and a fourth cardio session. Under 196, or your main lifts drop: more food. No weight and no waist number: I assume it is too slow, and steps go to 12,000 and cardio to four sessions. Posing: 10 minutes a day in front of a mirror, barefoot. Front, quarter turn right, back, quarter turn left; hold each 20 seconds, breathing, abs drawn in. When you tell me your division I add its poses.",
-    "cardio": [
-     {
-      "what": "Easy steady cardio: any machine or a brisk walk, at a pace where you can still talk",
-      "minutes": 30,
-      "per_week": 3,
-      "note": "Two of the three are now the last line of Upper A and Upper B. Do the third on a rest day and log it. It is on top of the steps.",
-      "exercise": "easy-cardio"
-     }
-    ]
-   },
-   "after": {
     "steps_per_day": 10000,
     "weigh_in": "Every morning, after the bathroom and before you eat or drink: weigh yourself and enter the number here. While you travel use one scale there, and switch back at home. If you miss a morning, enter your weight with that day's workout. Once a week, in the morning: measure your waist with a tape at the navel, relaxed, and take four photos in the same light: front, side, back, and front with abs tight. I cannot see the photos, so put the waist number in a workout note with one line: can you see your upper abs, your lower abs, and is there still fat over your lower back?",
     "note": "Food: about 300 calories a day less than you normally eat, from carbs and fats, with about 200 g of protein. If someone else sets your diet, follow them and tell me in a workout note. On 5 January I decide with whatever you have logged by then. I compare morning weights only with morning weights, starting from your first one, and workout weights only with workout weights. A workout weight of 196 to 198, or mornings and waist going down, means nothing changes. Neither going down, with the food cut really being done: 12,000 steps and a fourth cardio session, and about 250 fewer calories a day if a second week shows the same. A workout weight under 196, or your main lifts drop at New York: more food. Nothing logged: I assume it is too slow, and steps go to 12,000 and cardio to four sessions. Posing: 10 minutes a day in front of a mirror, barefoot. Front, quarter turn right, back, quarter turn left; hold each 20 seconds, breathing, abs drawn in. When you tell me your division I add its poses.",
@@ -736,38 +598,24 @@
      }
     ]
    },
-   "why": "Food, steps and cardio targets are the same. What changes is how I read your weight on 5 January. A morning weight is usually lower than one taken at a workout, so comparing it with the 200 from your 21 December workout could look like fat loss that did not happen. Mornings are now compared with mornings, and workouts with workouts.",
+   "after": {
+    "steps_per_day": 10000,
+    "weigh_in": "Every morning, after the bathroom and before you eat or drink: weigh yourself and enter the number here. While you travel use one scale there, and switch back at home. Until 5 January, enter your weight with every workout too: only that number compares with the 200 from your 21 December workout. Once a week, in the morning: measure your waist with a tape at the navel, relaxed, and take four photos in the same light: front, side, back, and front with abs tight. I cannot see the photos, so put the waist number in a workout note with one line: can you see your upper abs, your lower abs, and is there still fat over your lower back?",
+    "note": "Food: about 300 calories a day less than you normally eat, from carbs and fats, with about 200 g of protein. If someone else sets your diet, follow them and tell me in a workout note. On 5 January I decide with whatever you have logged by then. I compare morning weights only with morning weights, starting from your first one, and workout weights only with workout weights. Nothing changes if your workout weight is 196 to 198. With no workout weight, nothing changes if your mornings are down at least 1 lb from the first one, or your waist is smaller. A workout weight above 198, or no such drop, is too slow. If the food cut is really being done, that means 12,000 steps and a fourth cardio session, and about 250 fewer calories a day if a second week shows the same. A workout weight under 196, or your main lifts drop at New York: more food. Nothing logged: I assume it is too slow, and steps go to 12,000 and cardio to four sessions. Posing: 10 minutes a day in front of a mirror, barefoot. Front, quarter turn right, back, quarter turn left; hold each 20 seconds, breathing, abs drawn in. When you tell me your division I add its poses.",
+    "cardio": [
+     {
+      "what": "Easy steady cardio: any machine or a brisk walk, at a pace where you can still talk",
+      "minutes": 30,
+      "per_week": 3,
+      "note": "Two of the three are now the last line of Upper A and Upper B. Do the third on a rest day and log it. It is on top of the steps.",
+      "exercise": "easy-cardio"
+     }
+    ]
+   },
+   "why": "Food, steps and cardio targets are the same. Two things change in the 5 January check. It now says what happens if your workout weight is between 198 and 200: that is too slow, so steps and cardio go up. Yesterday’s text left that out. And until then I ask for a weight with each workout as well as in the morning, because only a workout weight compares with the 200 from 21 December.",
    "evidence": [
     "2026-12-21:bodyweight",
     "2026-12-08:bodyweight"
-   ]
-  },
-  {
-   "version": 37,
-   "date": "2026-12-29",
-   "session": "LegsB",
-   "exercise": "plate-neck-extension",
-   "kind": "reprange",
-   "before": {
-    "id": "plate-neck-extension",
-    "sets": 2,
-    "repMin": 15,
-    "repMax": 20,
-    "rest": 60,
-    "seed": 10
-   },
-   "after": {
-    "id": "plate-neck-extension",
-    "sets": 2,
-    "repMin": 12,
-    "repMax": 15,
-    "rest": 60,
-    "seed": 10
-   },
-   "why": "Neck extension now runs from 12 to 15 reps instead of 15 to 20. You took 15 lb for 12 on both sets on 28 December, and on 12 December you wrote that the high reps for neck seemed crazy. 15 lb for 12 to 15 trains the muscle just as well.",
-   "evidence": [
-    "2026-12-28:plate-neck-extension",
-    "2026-12-12:plate-neck-flexion"
    ]
   }
  ],
@@ -917,11 +765,13 @@
    "sets": [
     {
      "weight": 40,
-     "reps": 12
+     "reps": 12,
+     "note": "dumbbells, 40 in each hand"
     },
     {
      "weight": 40,
-     "reps": 12
+     "reps": 12,
+     "note": "dumbbells, 40 in each hand"
     }
    ]
   },
@@ -941,115 +791,110 @@
   "reviewer_ran": true,
   "findings": [
    {
-    "finding": "The leg press was also replaced on 28 December, by a glute machine, so the night had no direct thigh work, and nothing on the card prevented a repeat.",
+    "finding": "The 5 January check did not say what happens at a workout weight between 198 and 200, or how much mornings must drop.",
     "disposition": "fixed",
-    "why": "The Legs B leg press now has the leg extension as its backup, with a note on the card. Whether the leg press was taken that night is listed as unknown.",
-    "evidence": [
-     "2026-12-28:leg-press-low",
-     "2026-12-26:leg-extension"
-    ]
-   },
-   {
-    "finding": "The leg curl backup on Legs B was a second Romanian deadlift on the same night as the barbell one.",
-    "disposition": "fixed",
-    "why": "On Legs B the backup is now a lying dumbbell leg curl. The dumbbell Romanian deadlift is the backup only on Legs A, which has no deadlift.",
-    "evidence": [
-     "2026-12-28:barbell-rdl",
-     "2026-12-28:note"
-    ]
-   },
-   {
-    "finding": "The brief called the deadlift drop tired hamstrings and did not say it was a different gym.",
-    "disposition": "fixed",
-    "why": "The brief and the review now name both possible causes, the new gym and only two days since Legs A, and ask which bar it was. The gym file no longer treats a free barbell there as confirmed.",
-    "evidence": [
-     "2026-12-28:barbell-rdl",
-     "2026-12-23:barbell-rdl"
-    ]
-   },
-   {
-    "finding": "The 5 January check compared morning weights with the 200 from the 21 December workout, which could show fat loss that did not happen.",
-    "disposition": "fixed",
-    "why": "Mornings are now compared only with mornings, starting from the first one, and workout weights only with workout weights. The waist counts too.",
+    "why": "Above 198 now counts as too slow, and mornings must be down at least 1 lb from the first one, or the waist smaller. This is program version 38.",
     "evidence": [
      "2026-12-21:bodyweight",
      "2026-12-08:bodyweight"
     ]
    },
    {
-    "finding": "Fat loss waits until 5 January with no data, the brief did not say what happens if nothing is logged, and 12,000 steps could start now.",
+    "finding": "The brief dropped the photos, the posing and where the waist number goes.",
     "disposition": "fixed",
-    "why": "The brief now says what happens on 5 January if nothing is logged. The steps stay at 10,000 until then: no steps have been logged against the current target, so a higher number would not show whether he is walking more.",
+    "why": "All three are back in today’s brief.",
     "evidence": [
      "2026-12-21:bodyweight"
     ]
    },
    {
-    "finding": "The hammer curl put a dumbbell number under a cable lift as if the two loads were the same.",
-    "disposition": "fixed",
-    "why": "The line under the lift now says the 40 is for dumbbells, one in each hand, and that 40 on the San Francisco cable is a first guess.",
-    "evidence": [
-     "2026-12-24:cable-hammer-curl"
-    ]
-   },
-   {
-    "finding": "The backup load of 50 in each hand was presented as a known number, though he has never logged that lift.",
-    "disposition": "fixed",
-    "why": "The card note and the answer now call both backup weights a first try, to adjust after the first set.",
-    "evidence": [
-     "2026-12-28:note"
-    ]
-   },
-   {
-    "finding": "The brief left out the waist, the photos and the posing.",
-    "disposition": "fixed",
-    "why": "The waist and photos are in tomorrow’s line and the posing is in today’s.",
+    "finding": "Raising steps and cardio on 5 January when nothing is logged adds to targets nobody has shown are being met; a food change would be the better lever.",
+    "disposition": "refuted",
+    "why": "A judgment call I stand by. Food matters more, and the brief asks about it today. But with no weight and no word on food, a further cut could be stacked on one already being done, while more easy walking is the safer default. Waiting without a default had already pushed this decision back more than once.",
     "evidence": [
      "2026-12-21:bodyweight"
     ]
    },
    {
-    "finding": "The brief was hard to read on a phone and repeated the card’s list of lifts.",
+    "finding": "The 5 January decision would rest on at most seven mornings, when only a workout weight compares with the 200 from 21 December.",
     "disposition": "fixed",
-    "why": "The list of lifts is gone. The order is today, tomorrow, the next days, what changed, then three questions, in sentences that still read if the line breaks are lost.",
+    "why": "I now ask for both: a morning weight, and a weight with every workout until 5 January.",
     "evidence": [
-     "2026-12-28:barbell-rdl"
+     "2026-12-21:bodyweight",
+     "2026-12-12:bodyweight"
     ]
    },
    {
-    "finding": "Four nights a week and one rest day after Legs A do not add up.",
+    "finding": "Tonight’s hammer curl shows a dumbbell weight under a cable lift’s name.",
     "disposition": "fixed",
-    "why": "The actual dates are now written down: Upper B 30 December, Legs A 31 December, Upper A 2 January, Legs B 4 January. That is four nights this week.",
+    "why": "Each set now says “dumbbells, 40 in each hand”, and the line under the lift explains the cable.",
     "evidence": [
-     "2026-12-26:leg-press-low",
-     "2026-12-28:barbell-rdl"
+     "2026-12-24:cable-hammer-curl",
+     "2026-12-14:cable-hammer-curl"
     ]
    },
    {
-    "finding": "The January lighter week was made certain on the strength of one busy run of nights.",
+    "finding": "The third weekly cardio session had no day.",
     "disposition": "fixed",
-    "why": "It stays the plan and is confirmed by 10 January, as before.",
+    "why": "It is on 3 January, a rest day whether Legs A falls on 31 December or 1 January.",
     "evidence": [
-     "2026-12-16:leg-press-low",
-     "2026-12-28:barbell-rdl"
+     "2026-12-27:smith-incline-press"
     ]
    },
    {
-    "finding": "The review named only one missed set on 28 December.",
+    "finding": "The deadlift drop was put down to one of two causes, leaving out a third training night in a row.",
     "disposition": "fixed",
-    "why": "The block review now gives the totals: 22 of 24 lifting sets on 27 December and 16 of 21 on 28 December.",
+    "why": "The review now names all three.",
     "evidence": [
-     "2026-12-28:ab-wheel-rollout",
-     "2026-12-28:leg-press-low"
+     "2026-12-28:barbell-rdl",
+     "2026-12-27:smith-incline-press",
+     "2026-12-26:leg-press-low"
     ]
    },
    {
-    "finding": "The leg press targets did not say which gym they were for.",
+    "finding": "The review called the deadlift the one drop, though rope pushdown and seated row also read lower in San Francisco.",
     "disposition": "fixed",
-    "why": "Both are now labelled, and the San Francisco number for Legs B is called a starting guess.",
+    "why": "It is now the one clear drop on a free-weight lift, and the two machine numbers are named as first readings.",
     "evidence": [
-     "2026-12-26:leg-press-low",
-     "2026-12-23:leg-press-low"
+     "2026-12-24:rope-pushdown",
+     "2026-12-08:rope-pushdown",
+     "2026-12-27:seated-cable-row-wide",
+     "2026-12-21:seated-cable-row-wide"
+    ]
+   },
+   {
+    "finding": "Four days between the leg nights is only true if the gym is open on 31 December.",
+    "disposition": "fixed",
+    "why": "The review now says three days if Legs A moves to 1 January, which is as short as your New York gaps have been.",
+    "evidence": [
+     "2026-12-07:leg-press-low",
+     "2026-12-10:barbell-rdl"
+    ]
+   },
+   {
+    "finding": "The review called 45 for 12 on the shoulder press a full night’s work, though the first two sets were entered seconds apart.",
+    "disposition": "fixed",
+    "why": "That claim is gone. The 50 for 11 rests on 50 for 10 on 8 December.",
+    "evidence": [
+     "2026-12-24:db-shoulder-press",
+     "2026-12-08:db-shoulder-press"
+    ]
+   },
+   {
+    "finding": "The San Francisco leg curl trend left out the first set.",
+    "disposition": "fixed",
+    "why": "It now reads 110 for 12, then 115 for 12, 11.",
+    "evidence": [
+     "2026-12-26:leg-curl"
+    ]
+   },
+   {
+    "finding": "1 March 2027 is a Monday, and the plan only calls it the March ’27 show, so it may not be the exact day.",
+    "disposition": "open",
+    "why": "I searched your typed messages, your notes and the plan’s history and found no exact day stated by you. The brief asks.",
+    "consequence": "If the show is on another day, the final week and the pace of fat loss are counted back from the wrong date.",
+    "evidence": [
+     "2026-12-21:bodyweight"
     ]
    }
   ]
