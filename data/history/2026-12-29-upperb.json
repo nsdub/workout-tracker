@@ -1,0 +1,199 @@
+{
+  "date": "2026-12-29",
+  "session_type": "UpperB",
+  "phase": "meso3",
+  "week": 14,
+  "exercises": [
+    {
+      "id": "db-shoulder-press",
+      "name": "DB Shoulder Press",
+      "as": "Smith Overhead Press",
+      "sets": [
+        {
+          "weight": 135,
+          "reps": 5,
+          "at": 1798590428209
+        },
+        {
+          "weight": 135,
+          "reps": 5,
+          "at": 1798590546266
+        },
+        {
+          "weight": 135,
+          "reps": 5,
+          "at": 1798590700439
+        }
+      ]
+    },
+    {
+      "id": "machine-chest-press",
+      "name": "Machine Chest Press",
+      "as": "Db bench press",
+      "sets": [
+        {
+          "weight": 60,
+          "reps": 10,
+          "at": 1798590974999,
+          "restEndedAt": 1798590880448
+        },
+        {
+          "weight": 65,
+          "reps": 9,
+          "at": 1798591143651,
+          "restEndedAt": 1798591095015
+        },
+        {
+          "weight": 70,
+          "reps": 8,
+          "at": 1798591338224,
+          "restEndedAt": 1798591272280
+        }
+      ]
+    },
+    {
+      "id": "chest-supported-db-row",
+      "name": "Chest-Supported DB Row",
+      "as": "Seated machine row",
+      "sets": [
+        {
+          "weight": 45,
+          "reps": 9,
+          "at": 1798591516576,
+          "restEndedAt": 1798591458231
+        },
+        {
+          "weight": 45,
+          "reps": 11,
+          "at": 1798591688579,
+          "restEndedAt": 1798591666592
+        },
+        {
+          "weight": 55,
+          "reps": 10,
+          "at": 1798591895095,
+          "restEndedAt": 1798591838587
+        }
+      ]
+    },
+    {
+      "id": "lat-pulldown-close",
+      "name": "Lat Pulldown (close)",
+      "sets": [
+        {
+          "weight": 130,
+          "reps": 10,
+          "at": 1798592063084,
+          "restEndedAt": 1798592045113
+        },
+        {
+          "weight": 130,
+          "reps": 10,
+          "at": 1798592210966,
+          "restEndedAt": 1798592183103
+        },
+        {
+          "weight": 130,
+          "reps": 10,
+          "at": 1798592335881,
+          "restEndedAt": 1798592330984
+        }
+      ]
+    },
+    {
+      "id": "db-lateral-raise",
+      "name": "DB Lateral Raise",
+      "sets": [
+        {
+          "weight": 22.5,
+          "reps": 10,
+          "at": 1798592543863,
+          "restEndedAt": 1798592455895
+        },
+        {
+          "weight": 22.5,
+          "reps": 10,
+          "at": 1798592718622,
+          "restEndedAt": 1798592618885
+        },
+        {
+          "weight": 22.5,
+          "reps": 10,
+          "at": 1798592989574,
+          "restEndedAt": 1798592793634
+        }
+      ]
+    },
+    {
+      "id": "reverse-pec-deck",
+      "name": "Reverse Pec Deck",
+      "as": "Cable Rear-Delt Fly",
+      "sets": [
+        {
+          "weight": 10,
+          "reps": 9,
+          "at": 1798593901692,
+          "restEndedAt": 1798593863693
+        },
+        {
+          "weight": 10,
+          "reps": 10,
+          "at": 1798594021512,
+          "restEndedAt": 1798593976708
+        },
+        {
+          "weight": 10,
+          "reps": 10,
+          "at": 1798594138874,
+          "restEndedAt": 1798594096520
+        }
+      ]
+    },
+    {
+      "id": "rope-pushdown",
+      "name": "Rope Pushdown",
+      "sets": [
+        {
+          "weight": 50,
+          "reps": 12,
+          "at": 1798593103354,
+          "restEndedAt": 1798593064583
+        },
+        {
+          "weight": 55,
+          "reps": 10,
+          "at": 1798593301090,
+          "restEndedAt": 1798593178366
+        },
+        {
+          "weight": 60,
+          "reps": 8,
+          "at": 1798593425599,
+          "restEndedAt": 1798593376102
+        }
+      ]
+    },
+    {
+      "id": "cable-hammer-curl",
+      "name": "Cable Hammer Curl",
+      "sets": [
+        {
+          "weight": 50,
+          "reps": 11,
+          "at": 1798593607134,
+          "restEndedAt": 1798593500605
+        },
+        {
+          "weight": 50,
+          "reps": 11,
+          "at": 1798593788679,
+          "restEndedAt": 1798593682143
+        }
+      ]
+    }
+  ],
+  "world": "trailhead",
+  "gym": "Planet Fitness SF",
+  "mins": 62,
+  "startedAt": 1798588877503
+}
