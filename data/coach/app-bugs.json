@@ -91,7 +91,7 @@
     "where": "js/engine.js doneByMuscle (comment: substitutes are credited to the slot’s own muscles); feeds the dossier muscle_week.weeks and avg_4wk_done",
     "consequence": "When he swaps a lift for one that trains a different muscle, the weekly table the trainer reads (and must copy into review.muscles) overstates the slot muscle and understates the one he actually trained; this week side delts read 2 sets high and chest 2 low, which could argue for cutting side-delt work he did not do.",
     "status": "open",
-    "seen_again": "2026-12-28: the Legs B leg press slot was done as \"Glute machine\"; the week of 28 December counts those 2 sets as quads."
+    "seen_again": "2026-12-28: the Legs B leg press slot was done as \"Glute machine\"; the week of 28 December counts those 2 sets as quads. 2026-12-30: the Legs A cable raise slot was done as \"Db pullover\"; those 2 sets count as side delts."
   },
   {
     "id": "gym-weight-always-labelled-night",

@@ -45,21 +45,25 @@
     "known": {
       "chest-press-machine": "logged 2026-12-24 (115 for 8, 8, 8, 9); a different scale from New York, where he had done 180 for 8, 8, 9",
       "mts-row": "logged as \"Mts row\" 2026-12-24 in the chest-supported row slot (70 for 11, 80 for 8, 80 for 9)",
-      "pulldown": "logged as \"Life fitness pulldown machine\" 2026-12-24 (130 for 10, 9, 9); wide pulldown 2026-12-27 (140 for 9, 145 for 8, 8), logged without naming the machine",
-      "cable-station": "rope pushdown 50 and single-arm rear delt fly 10 on 2026-12-24; cable lateral raise 15 on 2026-12-26",
-      "dumbbells-logged": "15, 20, 35 and 65 on 2026-12-27, 75 on 2026-12-28, 30 on 2026-12-26, 20, 40 and 45 on 2026-12-24; his note of 2026-12-24 \"50s were taken\" says there are 50s",
-      "leg-press": "logged 2026-12-26 (200, 220, 240, 240 for 9; calf press 320 for 13 on four sets)",
-      "leg-curl": "logged 2026-12-26 (110 for 12, 115 for 12, 115 for 11); a different scale from New York, 172.5 for 12 on 2026-12-23; on 2026-12-28 he wrote \"Not available\", so it can be missing or taken",
-      "leg-extension": "logged 2026-12-26 (165 for 12, 160 for 12, 12)",
+      "pulldown": "logged as \"Life fitness pulldown machine\" 2026-12-24 (130 for 10, 9, 9); wide pulldown 2026-12-27 (140 for 9, 145 for 8, 8), logged without naming the machine; close pulldown 130 for 10 on all three on 2026-12-29",
+      "cable-station": "rope pushdown 50 and single-arm rear delt fly 10 on 2026-12-24; cable lateral raise 15 on 2026-12-26; rope pushdown 50, 55, 60 and cable hammer curl 50 on 2026-12-29",
+      "dumbbells-logged": "15, 20, 35 and 65 on 2026-12-27, 75 on 2026-12-28, 30 on 2026-12-26, 20, 40 and 45 on 2026-12-24; his note of 2026-12-24 \"50s were taken\" says there are 50s; 22.5, 60, 65 and 70 on 2026-12-29, one 50 for pullovers on 2026-12-30",
+      "leg-press": "logged 2026-12-26 (200, 220, 240, 240 for 9; calf press 320 for 13 on four sets); 240 for 10 on all four on 2026-12-30",
+      "leg-curl": "logged 2026-12-26 (110 for 12, 115 for 12, 115 for 11); a different scale from New York, 172.5 for 12 on 2026-12-23; on 2026-12-28 he wrote \"Not available\", so it can be missing or taken; back on 2026-12-30 (115 for 10 on all three)",
+      "leg-extension": "logged 2026-12-26 (165 for 12, 160 for 12, 12); 160 for 13 on all three on 2026-12-30",
       "ab-crunch-machine": "logged 2026-12-26 (80 for 11, 120 for 12, 130 for 12); a different scale from New York",
       "weight-plates": "neck flexion with 15 on 2026-12-26, neck extension with 15 on 2026-12-28",
-      "smith-machine": "smith incline press logged 2026-12-27 (190 for 8, 8, then 195 for 8, 7)",
+      "smith-machine": "smith incline press logged 2026-12-27 (190 for 8, 8, then 195 for 8, 7); Smith overhead press 135 for 5, 5, 5 on 2026-12-29; Smith squat 95 for 8, 8 on 2026-12-30",
       "seated-cable-row": "logged 2026-12-27 (110 for 10 on all three)",
       "reverse-pec-deck": "logged 2026-12-27 (100 for 12, 13)",
       "barbell": "barbell RDL logged 2026-12-28 (195 for 6 on all three); New York was 195 for 10 on 2026-12-23, and he did not say what bar it was, so a free bar here is not confirmed; it could be the Smith",
       "glute-machine": "logged as \"Glute machine\" 2026-12-28 in the Legs B leg press slot (110 for 11, 11)",
       "calf-extension-machine": "logged as \"Calf extension machine\" 2026-12-28 (240 for 13, 12, 12, 13)",
-      "ab-wheel": "logged 2026-12-28 (10, 10)"
+      "ab-wheel": "logged 2026-12-28 (10, 10)",
+      "seated-machine-row": "logged as \"Seated machine row\" 2026-12-29 in the chest-supported row slot (45 for 9, 45 for 11, 55 for 10); a different scale from the Mts row",
+      "seated-calf-raise": "logged as \"Seated Calf Raise\" 2026-12-30 (90 for 13 on all four)",
+      "ab-rope-machine": "logged as \"Ab rope machine\" 2026-12-30 (80, 85, 95 for 12); not the crunch machine of 2026-12-26",
+      "flat-bench": "dumbbell bench press logged 2026-12-29 (60 for 10, 65 for 9, 70 for 8)"
     },
     "unknown": [
       "cardio machines",
@@ -69,6 +73,6 @@
     "absent": {
       "dumbbells-80": "he said on 2026-12-28: \"No 80s in this gym\""
     },
-    "note": "Built only from the four logged nights of 24, 26, 27 and 28 December,. He has sent no photos of it. Its machines read differently from New York, so never carry a machine weight across."
+    "note": "Built only from the six logged nights of 24, 26, 27, 28, 29 and 30 December. He has sent no photos of it. Its machines read differently from New York, so never carry a machine weight across."
   }
 }

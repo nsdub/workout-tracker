@@ -1,6 +1,6 @@
 {
-  "version": 38,
-  "date": "2026-12-30",
+  "version": 39,
+  "date": "2026-12-31",
   "written_by": "daily-training-brief",
   "note": "v1 is the snapshot of plan.json with every decision the athlete accepted through 2026-10-13. From here the daily review owns this file.",
   "sessions": {
@@ -32,7 +32,8 @@
           "repMin": 12,
           "repMax": 15,
           "rest": 75,
-          "seed": 12.5
+          "seed": 12.5,
+          "note": "Last set: keep going until you cannot do another clean rep."
         },
         {
           "id": "seated-cable-row-wide",
@@ -195,10 +196,11 @@
         {
           "id": "db-lateral-raise",
           "sets": 3,
-          "repMin": 12,
+          "repMin": 10,
           "repMax": 15,
           "rest": 75,
-          "seed": 15
+          "seed": 15,
+          "note": "Last set: go until you cannot do another clean rep, then do short half reps from the bottom until they stop."
         },
         {
           "id": "reverse-pec-deck",
@@ -261,14 +263,6 @@
           "repMax": 10,
           "rest": 120,
           "seed": 30
-        },
-        {
-          "id": "cable-lateral-raise",
-          "sets": 3,
-          "repMin": 12,
-          "repMax": 15,
-          "rest": 60,
-          "seed": 10
         },
         {
           "id": "leg-curl",
@@ -450,7 +444,7 @@
       "max": 14
     },
     "side-delts": {
-      "min": 9,
+      "min": 6,
       "max": 16
     },
     "rear-delts": {
@@ -4516,6 +4510,147 @@
         "2026-12-21:bodyweight",
         "2026-12-08:bodyweight"
       ]
+    },
+    {
+      "version": 39,
+      "date": "2026-12-31",
+      "session": "LegsA",
+      "exercise": "cable-lateral-raise",
+      "kind": "remove",
+      "before": {
+        "id": "cable-lateral-raise",
+        "sets": 3,
+        "repMin": 12,
+        "repMax": 15,
+        "rest": 60,
+        "seed": 10
+      },
+      "after": null,
+      "why": "You are right. The card put side raises in front of you on four of your last five nights: 26, 27, 29 and 30 December. They come off Legs A and stay on Upper A and Upper B only, three sets each. Leg nights are now legs, calves, abs and neck. Nothing replaces the slot, so Legs A drops from 24 sets to 21. Your side delts go from 9 direct sets a week to 6.",
+      "evidence": [
+        "2026-12-30:note",
+        "2026-12-29:db-lateral-raise",
+        "2026-12-27:db-lateral-raise",
+        "2026-12-26:cable-lateral-raise"
+      ]
+    },
+    {
+      "version": 39,
+      "date": "2026-12-31",
+      "session": "UpperA",
+      "exercise": "db-lateral-raise",
+      "kind": "note",
+      "before": {
+        "id": "db-lateral-raise",
+        "sets": 3,
+        "repMin": 12,
+        "repMax": 15,
+        "rest": 75,
+        "seed": 12.5
+      },
+      "after": {
+        "id": "db-lateral-raise",
+        "sets": 3,
+        "repMin": 12,
+        "repMax": 15,
+        "rest": 75,
+        "seed": 12.5,
+        "note": "Last set: keep going until you cannot do another clean rep."
+      },
+      "why": "With one raise day fewer, the last of the three sets on Upper A now goes until you cannot do another clean rep. The number of sets stays at three.",
+      "evidence": [
+        "2026-12-27:db-lateral-raise",
+        "2026-12-30:note"
+      ]
+    },
+    {
+      "version": 39,
+      "date": "2026-12-31",
+      "session": "UpperB",
+      "exercise": "db-lateral-raise",
+      "kind": "reprange",
+      "before": {
+        "id": "db-lateral-raise",
+        "sets": 3,
+        "repMin": 12,
+        "repMax": 15,
+        "rest": 75,
+        "seed": 15
+      },
+      "after": {
+        "id": "db-lateral-raise",
+        "sets": 3,
+        "repMin": 10,
+        "repMax": 15,
+        "rest": 75,
+        "seed": 15,
+        "note": "Last set: go until you cannot do another clean rep, then do short half reps from the bottom until they stop."
+      },
+      "why": "On 29 December you took the 22.5s for 10 on all three sets. That is a good heavier option, so on Upper B the range now starts at 10 instead of 12. Upper A stays lighter, at 12 to 15. The last set goes until you cannot do another clean rep, then short half reps from the bottom. That puts back some of the work Legs A loses, without another raise day.",
+      "evidence": [
+        "2026-12-29:db-lateral-raise",
+        "2026-12-27:db-lateral-raise"
+      ]
+    },
+    {
+      "version": 39,
+      "date": "2026-12-31",
+      "kind": "targets",
+      "before": {
+        "side-delts": {
+          "min": 9,
+          "max": 16
+        }
+      },
+      "after": {
+        "side-delts": {
+          "min": 6,
+          "max": 16
+        }
+      },
+      "why": "My own guide range for side delts now starts at 6 sets a week instead of 9, to match two raise nights. While you lose fat the job is to keep the muscle you have, and that takes less work than building it.",
+      "evidence": [
+        "2026-12-30:note"
+      ]
+    },
+    {
+      "version": 39,
+      "date": "2026-12-31",
+      "kind": "conditioning",
+      "before": {
+        "steps_per_day": 10000,
+        "weigh_in": "Every morning, after the bathroom and before you eat or drink: weigh yourself and enter the number here. While you travel use one scale there, and switch back at home. Until 5 January, enter your weight with every workout too: only that number compares with the 200 from your 21 December workout. Once a week, in the morning: measure your waist with a tape at the navel, relaxed, and take four photos in the same light: front, side, back, and front with abs tight. I cannot see the photos, so put the waist number in a workout note with one line: can you see your upper abs, your lower abs, and is there still fat over your lower back?",
+        "note": "Food: about 300 calories a day less than you normally eat, from carbs and fats, with about 200 g of protein. If someone else sets your diet, follow them and tell me in a workout note. On 5 January I decide with whatever you have logged by then. I compare morning weights only with morning weights, starting from your first one, and workout weights only with workout weights. Nothing changes if your workout weight is 196 to 198. With no workout weight, nothing changes if your mornings are down at least 1 lb from the first one, or your waist is smaller. A workout weight above 198, or no such drop, is too slow. If the food cut is really being done, that means 12,000 steps and a fourth cardio session, and about 250 fewer calories a day if a second week shows the same. A workout weight under 196, or your main lifts drop at New York: more food. Nothing logged: I assume it is too slow, and steps go to 12,000 and cardio to four sessions. Posing: 10 minutes a day in front of a mirror, barefoot. Front, quarter turn right, back, quarter turn left; hold each 20 seconds, breathing, abs drawn in. When you tell me your division I add its poses.",
+        "cardio": [
+          {
+            "what": "Easy steady cardio: any machine or a brisk walk, at a pace where you can still talk",
+            "minutes": 30,
+            "per_week": 3,
+            "note": "Two of the three are now the last line of Upper A and Upper B. Do the third on a rest day and log it. It is on top of the steps.",
+            "exercise": "easy-cardio"
+          }
+        ]
+      },
+      "after": {
+        "steps_per_day": 10000,
+        "weigh_in": "Every morning, after the bathroom and before you eat or drink: weigh yourself and enter the number here. While you travel use one scale there, and switch back at home. Your 200 from 21 December was at the New York gym, so weigh yourself at your first workout back there too. Once a week, in the morning: measure your waist with a tape at the navel, relaxed, and take four photos in the same light: front, side, back, and front with abs tight. I cannot see the photos, so put the waist number in a workout note with one line: can you see your upper abs, your lower abs, and is there still fat over your lower back?",
+        "note": "Food: about 300 calories a day less than you normally eat, from carbs and fats, with about 200 g of protein. If someone else sets your diet, follow them and tell me in a workout note. On 5 January I ask one thing: is that food cut really being done? If you tell me yes, nothing changes that day. If you tell me no, or I hear nothing, the target becomes about 2,200 calories a day with 200 g of protein. That is my estimate for losing 1 to 1.5 lb a week at about 200 lb. Steps stay at 10,000 and cardio at three sessions. On 12 January I judge the speed, from your morning weights on one scale and your waist. Slower than 1 lb a week and no smaller waist: about 250 fewer calories a day. Faster than 2 lb a week, or your main lifts drop at the same gym: more food. Posing: 10 minutes a day in front of a mirror, barefoot. Front, quarter turn right, back, quarter turn left; hold each 20 seconds, breathing, abs drawn in. When you tell me your division I add its poses.",
+        "cardio": [
+          {
+            "what": "Easy steady cardio: any machine or a brisk walk, at a pace where you can still talk",
+            "minutes": 30,
+            "per_week": 3,
+            "note": "Two of the three are now the last line of Upper A and Upper B. Do the third on a rest day and log it. It is on top of the steps.",
+            "exercise": "easy-cardio"
+          }
+        ]
+      },
+      "why": "Your targets today are the same: about 300 calories less a day, 10,000 steps, three cardio sessions. What changes is what happens next. The old plan compared your weight now with the 200 from New York, on a different scale, and answered silence with more steps and cardio, when no cardio is logged yet. Food decides most of this. So on 5 January, if the food cut is not being done or I hear nothing, you get a clear calorie number instead. I judge the speed on 12 January, from weights on one scale and your waist.",
+      "evidence": [
+        "2026-12-21:bodyweight",
+        "2026-12-08:bodyweight",
+        "2026-12-29:db-shoulder-press"
+      ]
     }
   ],
   "phases": [
@@ -4615,8 +4750,8 @@
   },
   "conditioning": {
     "steps_per_day": 10000,
-    "weigh_in": "Every morning, after the bathroom and before you eat or drink: weigh yourself and enter the number here. While you travel use one scale there, and switch back at home. Until 5 January, enter your weight with every workout too: only that number compares with the 200 from your 21 December workout. Once a week, in the morning: measure your waist with a tape at the navel, relaxed, and take four photos in the same light: front, side, back, and front with abs tight. I cannot see the photos, so put the waist number in a workout note with one line: can you see your upper abs, your lower abs, and is there still fat over your lower back?",
-    "note": "Food: about 300 calories a day less than you normally eat, from carbs and fats, with about 200 g of protein. If someone else sets your diet, follow them and tell me in a workout note. On 5 January I decide with whatever you have logged by then. I compare morning weights only with morning weights, starting from your first one, and workout weights only with workout weights. Nothing changes if your workout weight is 196 to 198. With no workout weight, nothing changes if your mornings are down at least 1 lb from the first one, or your waist is smaller. A workout weight above 198, or no such drop, is too slow. If the food cut is really being done, that means 12,000 steps and a fourth cardio session, and about 250 fewer calories a day if a second week shows the same. A workout weight under 196, or your main lifts drop at New York: more food. Nothing logged: I assume it is too slow, and steps go to 12,000 and cardio to four sessions. Posing: 10 minutes a day in front of a mirror, barefoot. Front, quarter turn right, back, quarter turn left; hold each 20 seconds, breathing, abs drawn in. When you tell me your division I add its poses.",
+    "weigh_in": "Every morning, after the bathroom and before you eat or drink: weigh yourself and enter the number here. While you travel use one scale there, and switch back at home. Your 200 from 21 December was at the New York gym, so weigh yourself at your first workout back there too. Once a week, in the morning: measure your waist with a tape at the navel, relaxed, and take four photos in the same light: front, side, back, and front with abs tight. I cannot see the photos, so put the waist number in a workout note with one line: can you see your upper abs, your lower abs, and is there still fat over your lower back?",
+    "note": "Food: about 300 calories a day less than you normally eat, from carbs and fats, with about 200 g of protein. If someone else sets your diet, follow them and tell me in a workout note. On 5 January I ask one thing: is that food cut really being done? If you tell me yes, nothing changes that day. If you tell me no, or I hear nothing, the target becomes about 2,200 calories a day with 200 g of protein. That is my estimate for losing 1 to 1.5 lb a week at about 200 lb. Steps stay at 10,000 and cardio at three sessions. On 12 January I judge the speed, from your morning weights on one scale and your waist. Slower than 1 lb a week and no smaller waist: about 250 fewer calories a day. Faster than 2 lb a week, or your main lifts drop at the same gym: more food. Posing: 10 minutes a day in front of a mirror, barefoot. Front, quarter turn right, back, quarter turn left; hold each 20 seconds, breathing, abs drawn in. When you tell me your division I add its poses.",
     "cardio": [
       {
         "what": "Easy steady cardio: any machine or a brisk walk, at a pace where you can still talk",
