@@ -1,0 +1,197 @@
+{
+  "date": "2026-12-30",
+  "session_type": "LegsA",
+  "phase": "meso3",
+  "week": 14,
+  "exercises": [
+    {
+      "id": "leg-press-low",
+      "name": "Leg Press (feet low)",
+      "sets": [
+        {
+          "weight": 240,
+          "reps": 10,
+          "at": 1798686483090
+        },
+        {
+          "weight": 240,
+          "reps": 10,
+          "at": 1798686612774
+        },
+        {
+          "weight": 240,
+          "reps": 10,
+          "at": 1798686756988
+        },
+        {
+          "weight": 240,
+          "reps": 10,
+          "at": 1798686961266,
+          "restEndedAt": 1798686936999
+        }
+      ]
+    },
+    {
+      "id": "standing-calf-raise",
+      "name": "Calf Press (leg press)",
+      "as": "Seated Calf Raise",
+      "sets": [
+        {
+          "weight": 90,
+          "reps": 13,
+          "at": 1798687085850
+        },
+        {
+          "weight": 90,
+          "reps": 13,
+          "at": 1798687163170,
+          "restEndedAt": 1798687160867
+        },
+        {
+          "weight": 90,
+          "reps": 13,
+          "at": 1798687253593,
+          "restEndedAt": 1798687238182
+        },
+        {
+          "weight": 90,
+          "reps": 13,
+          "at": 1798687376239,
+          "restEndedAt": 1798687328605
+        }
+      ]
+    },
+    {
+      "id": "db-bulgarian-split-squat",
+      "name": "DB Bulgarian Split Squat",
+      "as": "Smith Squat",
+      "sets": [
+        {
+          "weight": 95,
+          "reps": 8,
+          "at": 1798689330172,
+          "restEndedAt": 1798689059689
+        },
+        {
+          "weight": 95,
+          "reps": 8,
+          "at": 1798689332306
+        }
+      ]
+    },
+    {
+      "id": "cable-lateral-raise",
+      "name": "Cable Lateral Raise",
+      "as": "Db pullover",
+      "sets": [
+        {
+          "weight": 50,
+          "reps": 12,
+          "at": 1798689583206,
+          "restEndedAt": 1798689452316
+        },
+        {
+          "weight": 50,
+          "reps": 12,
+          "at": 1798689585205
+        }
+      ],
+      "note": "I'm doing these every single day..that seems crazy and unhealthy"
+    },
+    {
+      "id": "leg-curl",
+      "name": "Leg Curl",
+      "sets": [
+        {
+          "weight": 115,
+          "reps": 10,
+          "at": 1798687571107,
+          "restEndedAt": 1798687451249
+        },
+        {
+          "weight": 115,
+          "reps": 10,
+          "at": 1798687669838,
+          "restEndedAt": 1798687661122
+        },
+        {
+          "weight": 115,
+          "reps": 10,
+          "at": 1798687793242,
+          "restEndedAt": 1798687759848
+        }
+      ]
+    },
+    {
+      "id": "leg-extension",
+      "name": "Leg Extension",
+      "sets": [
+        {
+          "weight": 160,
+          "reps": 13,
+          "at": 1798687965033,
+          "restEndedAt": 1798687883262
+        },
+        {
+          "weight": 160,
+          "reps": 13,
+          "at": 1798688120214,
+          "restEndedAt": 1798688055053
+        },
+        {
+          "weight": 160,
+          "reps": 13,
+          "at": 1798688256617,
+          "restEndedAt": 1798688210261
+        }
+      ]
+    },
+    {
+      "id": "ab-crunch-machine",
+      "name": "Ab Crunch Machine",
+      "as": "Ab rope machine",
+      "sets": [
+        {
+          "weight": 80,
+          "reps": 12,
+          "at": 1798688476564,
+          "restEndedAt": 1798688346628
+        },
+        {
+          "weight": 85,
+          "reps": 12,
+          "at": 1798688580768,
+          "restEndedAt": 1798688536575
+        },
+        {
+          "weight": 95,
+          "reps": 12,
+          "at": 1798688719827,
+          "restEndedAt": 1798688640815
+        }
+      ]
+    },
+    {
+      "id": "plate-neck-flexion",
+      "name": "Lying Plate Neck Flexion",
+      "sets": [
+        {
+          "weight": 15,
+          "reps": 15,
+          "at": 1798688881862,
+          "restEndedAt": 1798688779883
+        },
+        {
+          "weight": 15,
+          "reps": 12,
+          "at": 1798688999679,
+          "restEndedAt": 1798688941874
+        }
+      ]
+    }
+  ],
+  "world": "meadow",
+  "gym": "Planet Fitness SF",
+  "mins": 52,
+  "startedAt": 1798685904858
+}
