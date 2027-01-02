@@ -1,6 +1,6 @@
 {
-  "version": 40,
-  "date": "2027-01-01",
+  "version": 41,
+  "date": "2027-01-02",
   "written_by": "daily-training-brief",
   "note": "v1 is the snapshot of plan.json with every decision the athlete accepted through 2026-10-13. From here the daily review owns this file.",
   "sessions": {
@@ -4689,6 +4689,44 @@
         "2026-12-21:bodyweight",
         "2026-12-08:bodyweight"
       ]
+    },
+    {
+      "version": 41,
+      "date": "2027-01-02",
+      "kind": "conditioning",
+      "before": {
+        "steps_per_day": 10000,
+        "weigh_in": "Every morning, after the bathroom and before you eat or drink: weigh yourself and enter the number here. While you travel use one scale there, and switch back at home. Your 200 from 21 December was at the New York gym, so weigh yourself at your first workout back there too. Once a week, in the morning: measure your waist with a tape at the navel, relaxed, and take four photos in the same light: front, side, back, and front with abs tight. I cannot see the photos, so put the waist number in a workout note with one line: can you see your upper abs, your lower abs, and is there still fat over your lower back?",
+        "note": "Food: from 2 January about 2,200 calories a day with about 200 g of protein. If you already eat less than that, stay where you are. If someone else sets your diet, follow them and tell me in a workout note. 2,200 is my estimate for losing 1 to 1.5 lb a week at about 200 lb. Steps stay at 10,000 and cardio at three sessions. On 12 January I judge the speed, from your morning weights on one scale and your waist. Slower than 1 lb a week and no smaller waist: about 250 fewer calories a day. Faster than 2 lb a week, or your main lifts drop at the same gym: more food. No weights by then: food stays at 2,200, because I will not cut further without a number, and I judge it seven days after your first morning weight. Posing: 10 minutes a day in front of a mirror, barefoot. Front, quarter turn right, back, quarter turn left; hold each 20 seconds, breathing, abs drawn in. When you tell me your division I add its poses.",
+        "cardio": [
+          {
+            "what": "Easy steady cardio: any machine or a brisk walk, at a pace where you can still talk",
+            "minutes": 30,
+            "per_week": 3,
+            "note": "Two of the three are now the last line of Upper A and Upper B. Do the third on a rest day and log it. It is on top of the steps.",
+            "exercise": "easy-cardio"
+          }
+        ]
+      },
+      "after": {
+        "steps_per_day": 10000,
+        "weigh_in": "Every morning, after the bathroom and before you eat or drink: weigh yourself and enter the number here. While you travel use one scale there, and switch back at home. Your 200 from 21 December was at the New York gym, so weigh yourself at your first workout back there too. Once a week, in the morning: measure your waist with a tape at the navel, relaxed, and take four photos in the same light: front, side, back, and front with abs tight. I cannot see the photos, so put the waist number in a workout note with one line: can you see your upper abs, your lower abs, and is there still fat over your lower back?",
+        "note": "Food: from 2 January about 2,200 calories a day with about 200 g of protein. If you already eat less than that, stay where you are. If someone else sets your diet, follow them and tell me in a workout note. 2,200 is my estimate for losing 1 to 1.5 lb a week at about 200 lb. Steps stay at 10,000 and cardio at three sessions. On 12 January I judge the speed, from your morning weights on one scale, your waist, and the steps and cardio you logged. Slower than 1 lb a week and no smaller waist: if steps or cardio were missed or not logged, those come first and food stays the same; if they were done, about 250 fewer calories a day. Faster than 2 lb a week: nothing changes that day, because the first week of eating less also drops water. More food only if your main lifts drop at the same gym, or the second week is still that fast. No weights by then: food stays at 2,200, because I will not cut further without a number, and I judge it seven days after your first morning weight. Posing: 10 minutes a day in front of a mirror, barefoot. Front, quarter turn right, back, quarter turn left; hold each 20 seconds, breathing, abs drawn in. When you tell me your division I add its poses.",
+        "cardio": [
+          {
+            "what": "Easy steady cardio: any machine or a brisk walk, at a pace where you can still talk",
+            "minutes": 30,
+            "per_week": 3,
+            "note": "Two of the three are now the last line of Upper A and Upper B. Do the third on a rest day and log it. It is on top of the steps.",
+            "exercise": "easy-cardio"
+          }
+        ]
+      },
+      "why": "Today’s targets are the same: about 2,200 calories, 10,000 steps, three cardio sessions. What changes is how I judge them on 12 January. If the loss is too slow, I first look at whether the steps and cardio were done, and only cut food if they were. If it is very fast in the first week, I do not add food for that alone, because part of it is water.",
+      "evidence": [
+        "2026-12-21:bodyweight",
+        "2026-12-08:bodyweight"
+      ]
     }
   ],
   "phases": [
@@ -4789,7 +4827,7 @@
   "conditioning": {
     "steps_per_day": 10000,
     "weigh_in": "Every morning, after the bathroom and before you eat or drink: weigh yourself and enter the number here. While you travel use one scale there, and switch back at home. Your 200 from 21 December was at the New York gym, so weigh yourself at your first workout back there too. Once a week, in the morning: measure your waist with a tape at the navel, relaxed, and take four photos in the same light: front, side, back, and front with abs tight. I cannot see the photos, so put the waist number in a workout note with one line: can you see your upper abs, your lower abs, and is there still fat over your lower back?",
-    "note": "Food: from 2 January about 2,200 calories a day with about 200 g of protein. If you already eat less than that, stay where you are. If someone else sets your diet, follow them and tell me in a workout note. 2,200 is my estimate for losing 1 to 1.5 lb a week at about 200 lb. Steps stay at 10,000 and cardio at three sessions. On 12 January I judge the speed, from your morning weights on one scale and your waist. Slower than 1 lb a week and no smaller waist: about 250 fewer calories a day. Faster than 2 lb a week, or your main lifts drop at the same gym: more food. No weights by then: food stays at 2,200, because I will not cut further without a number, and I judge it seven days after your first morning weight. Posing: 10 minutes a day in front of a mirror, barefoot. Front, quarter turn right, back, quarter turn left; hold each 20 seconds, breathing, abs drawn in. When you tell me your division I add its poses.",
+    "note": "Food: from 2 January about 2,200 calories a day with about 200 g of protein. If you already eat less than that, stay where you are. If someone else sets your diet, follow them and tell me in a workout note. 2,200 is my estimate for losing 1 to 1.5 lb a week at about 200 lb. Steps stay at 10,000 and cardio at three sessions. On 12 January I judge the speed, from your morning weights on one scale, your waist, and the steps and cardio you logged. Slower than 1 lb a week and no smaller waist: if steps or cardio were missed or not logged, those come first and food stays the same; if they were done, about 250 fewer calories a day. Faster than 2 lb a week: nothing changes that day, because the first week of eating less also drops water. More food only if your main lifts drop at the same gym, or the second week is still that fast. No weights by then: food stays at 2,200, because I will not cut further without a number, and I judge it seven days after your first morning weight. Posing: 10 minutes a day in front of a mirror, barefoot. Front, quarter turn right, back, quarter turn left; hold each 20 seconds, breathing, abs drawn in. When you tell me your division I add its poses.",
     "cardio": [
       {
         "what": "Easy steady cardio: any machine or a brisk walk, at a pace where you can still talk",
